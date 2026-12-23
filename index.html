@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apocryphics</title>
+<meta name="description" content="One plus one is 2. Drag the 2, and this page says which law of arithmetic each new answer gives up.">
+<meta property="og:title" content="Apocryphics">
+<meta property="og:description" content="One plus one is 2. Drag the 2, and this page says which law of arithmetic each new answer gives up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apocryphics.dev/">
+<link rel="canonical" href="https://apocryphics.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f5ee'/%3E%3Ctext x='16' y='25' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23c8102e'%3E2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* IDEA a printed plate with one bendable sentence. The answer is the only red thing on the page.
+   COLOUR each road owns one ink, after Byrne's Euclid. Blue ruler, red turn in space, yellow turn in time, black dimension.
+   TYPE Literata for reading and for the giant sentence, IBM Plex Mono for every number that moves.
+   LAYOUT desktop first. Sentence across the top, sliding ruler under it, then the price on the left and the roads on the right. */
+:root{
+  --paper:#f7f5ee; --ink:#14161b; --mute:#5d6270; --rule:#d6d2c4; --pane:#efece1;
+  --red:#c8102e; --blue:#0b4f8a; --yellow:#c99700; --yellowfill:#e3b505; --closed:#a9a79d;
+  --serif:Literata,Georgia,'Times New Roman',serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#111318; --ink:#e9e7df; --mute:#9aa0ae; --rule:#2b2f3a; --pane:#171a21;
+  --red:#ff5a66; --blue:#6fb0ff; --yellow:#e6b93c; --yellowfill:#e6b93c; --closed:#565b68}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#111318; --ink:#e9e7df; --mute:#9aa0ae; --rule:#2b2f3a; --pane:#171a21;
+  --red:#ff5a66; --blue:#6fb0ff; --yellow:#e6b93c; --yellowfill:#e6b93c; --closed:#565b68}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:18px/1.55 var(--serif);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,18px)}
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:22px 0 14px;border-bottom:1px solid var(--ink)}
+.mark{font-weight:600;font-size:22px;letter-spacing:.01em}
+.meta{font:13px/1.4 var(--mono);color:var(--mute)}
+.hero{padding:clamp(28px,6vw,72px) 0 8px}
+.plate{font:13px/1.4 var(--mono);color:var(--mute);margin:0 0 18px}
+h1{font-weight:400;font-size:clamp(44px,9.2vw,128px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+#num{display:inline-block;color:var(--red);font-weight:600;cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;
+  text-decoration:underline dashed var(--red) .035em;text-underline-offset:.12em;padding:0 .04em;border-radius:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#num:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+#num sup{font-size:.5em}
+a{color:var(--blue);text-underline-offset:.15em}
+.plate{position:relative;z-index:1}
+.plate a{color:inherit}
+.hint{margin:18px 0 0;color:var(--mute);font-size:16px;max-width:62ch}
+#strip{display:block;width:100%;height:74px;margin:26px 0 0;cursor:grab;touch-action:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--pane)}
+#strip:active{cursor:grabbing}
+#strip text{font:12px var(--mono);fill:var(--mute)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0;font:14px var(--mono);color:var(--mute)}
+button{font:14px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:3px;min-height:36px;min-width:40px;padding:4px 10px;cursor:pointer}
+button{-webkit-tap-highlight-color:transparent}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.home{border-color:var(--ink)}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);padding:clamp(28px,4vw,56px) 0}
+h2{font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;font-family:var(--mono)}
+.price{position:sticky;top:18px;align-self:start}
+#lead{font-size:clamp(21px,2vw,27px);line-height:1.38;margin:0;text-wrap:pretty}
+#count{margin:20px 0 0;color:var(--mute);font-size:16px}
+.claim{margin:14px 0 0;color:var(--mute);font-size:16px}
+.roads{border-top:1px solid var(--ink)}
+.road{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.road svg{width:76px;height:56px;display:block}
+.road h3{font-weight:600;font-size:19px;margin:0 0 2px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.road h3 span{font:12px var(--mono);color:var(--mute);font-weight:400}
+.road p{margin:0;max-width:62ch}
+.road .cost{color:var(--mute);font-size:16px;margin-top:4px}
+.road b{font:500 .92em var(--mono);font-variant-numeric:tabular-nums}
+.road.shut h3,.road.shut p{color:var(--closed)}
+.road.shut svg{opacity:.35;filter:grayscale(1)}
+.more{margin:18px 0 0;color:var(--mute);font-size:16px;max-width:62ch}
+.behind{border-top:1px solid var(--ink);padding:28px 0 12px}
+.plates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.plates div{padding:16px 16px 18px 0;border-bottom:1px solid var(--rule)}
+.plates div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.plates strong{font:500 13px var(--mono);color:var(--mute);display:block}
+.plates em{font-style:normal;font-weight:600;display:block;margin:2px 0 6px;line-height:1.25}
+.plates p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
+footer{padding:22px 0 44px;color:var(--mute);font-size:15px;max-width:80ch}
+@media (max-width:860px){.body{grid-template-columns:1fr}.price{position:static}.plates{grid-template-columns:1fr}.plates div+div{padding-left:0;border-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="mark">Apocryphics</div>
+  <div class="meta">First page, 23 December 2026</div>
+</header>
+
+<section class="hero">
+  <p class="plate"><a href="/plates/005/">Plate 005</a>. A conjecture, read by one reader.</p>
+  <h1>One plus one is <span id="num" role="slider" tabindex="0" aria-label="The answer to one plus one" aria-valuemin="-1e300" aria-valuemax="1e300">2</span>.</h1>
+  <p class="hint">Drag the red number, or slide the ruler under it. The arrow keys move it too. The ruler has no last mark in either direction.</p>
+  <svg id="strip" role="img" aria-label="A sliding ruler that shows the current answer"></svg>
+  <div class="jump"><span>Jump to</span>
+    <button data-t="-1">−1</button><button data-t="0">0</button><button data-t="0.5">½</button><button data-t="1">1</button>
+    <button data-t="phi">φ</button><button data-t="2" class="home">2</button><button data-t="3">3</button><button data-t="4">4</button>
+    <button data-t="100">100</button><button data-t="10002">10,002</button>
+  </div>
+</section>
+
+<section class="body">
+  <div class="price">
+    <h2>What this answer gives up</h2>
+    <p id="lead"></p>
+    <p id="count"></p>
+    <p class="claim">Conjecture 005 holds that one plus one has no last answer, and that every answer has a price, which is the law of ordinary arithmetic given up to reach it.</p>
+  </div>
+  <div>
+    <h2>Roads to this answer</h2>
+    <div class="roads" id="roads"></div>
+    <p class="more">These are the dials found so far. The list is not complete, and the project expects more.</p>
+  </div>
+</section>
+
+<section class="behind">
+  <h2>The plates behind this page</h2>
+  <div class="plates">
+    <div><strong>005</strong><em><a href="/plates/005/">One plus one has no last answer</a></em><p>Eleven dials on 1 + 1 = 2, each with its price. Conjecture on an established core.</p></div>
+    <div><strong>017</strong><em>The addition dial</em><p>One plus one on a slide rule, with the spacing of the marks as the dial. Conjecture on an established core.</p></div>
+    <div><strong>031</strong><em>The logic dial is the addition dial</em><p>The word and has a dial behind it, and it is conjectured to be the same dial. Unreviewed.</p></div>
+    <div><strong>040</strong><em>One plus one is two only on a line</em><p>Two copies of a shape add to 2 to the power of their dimension. A reading on published mathematics.</p></div>
+    <div><strong>041</strong><em>A turn in space gives less than two and a turn in time gives more</em><p>A walker's two miles and a traveller's two years. A reading on published physics.</p></div>
+  </div>
+</section>
+
+<footer>This is the first page of Apocryphics, and more pages are on the way. Every number on this page is computed in the browser from the formulas on the plates named beside it, and nobody outside the project has reviewed those plates.</footer>
+</div>
+
+<script>
+const PHI=(1+Math.sqrt(5))/2, LN2=Math.LN2, PX=140;
+const rung=k=>4*Math.cos(Math.PI/(k+2))**2-1;
+const SPECIAL=[0.5,PHI,rung(5),rung(6),rung(8)];
+let u=0, t=2;
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+function sci(x){const e=Math.floor(Math.log10(Math.abs(x)));let m=Math.round(x/10**e*100)/100;
+  const s=m<0?'−':'';m=Math.abs(m);return s+(m===1?'':m+' × ')+'10'+sup(e)}
+function f(x,d=3){ if(!isFinite(x))return '∞'; if(Math.abs(x)<5e-10)return '0'; if(Math.abs(x)>=1e9)return sci(x);
+  if(Math.abs(x)>=1000)d=Math.min(d,1);
+  return x.toLocaleString('en-US',{maximumFractionDigits:d}).replace('-','−')}
+const b=x=>'<b>'+x+'</b>';
+function niceCeil(x){const p=10**Math.floor(Math.log10(x));for(const m of[1,2,5,10])if(m*p>=x)return m*p;return 10*p}
+function snap(v){const ppu=PX/Math.sqrt(1+(v-2)**2);
+  if(ppu>=12){const m=Math.round(v);if(Math.abs(v-m)*ppu<6)return m;
+    for(const s of SPECIAL)if(Math.abs(v-s)*ppu<6)return s;return Math.round(v*1000)/1000}
+  const s=niceCeil(4/ppu);return Math.round(v/s)*s}
+function setU(nu){u=Math.max(-700,Math.min(700,nu));t=snap(2+Math.sinh(u));render()}
+function setT(nt){t=nt;u=Math.asinh(t-2);render()}
+
+/* ---------- the price ---------- */
+function lead(){
+  const h=(t-1)/LN2;
+  if(t===2)return 'No law is given up. This is the schoolroom answer, where the ones are pebbles with nothing inside them and one pebble beside another makes two pebbles.';
+  if(t===1)return 'Subtraction is given up. One raindrop poured into another is one raindrop, and nobody can take the first raindrop back out.';
+  if(t===3)return 'The single answer is given up. Two electrons settle into an arrangement with three states or an arrangement with one, so this 3 always arrives with a 1 beside it.';
+  if(t===0)return 'Counting onward is given up. Two ripples that meet exactly out of step leave the water flat, and a clock with two hours comes back round to nothing.';
+  if(t>0&&t<2)return 'The single answer is given up. Two ripples of height one leave the water at height '+f(t)+' when their timing differs by '+f(2*Math.acos(t/2)*180/Math.PI,1)+'°, and a different timing gives a different answer.';
+  if(t>2)return 'No law of arithmetic is given up, and the price is paid in the ruler. On a slide rule whose marks sit '+f(h)+' apart, one length laid after another reads '+f(t)+', and the answer now depends on the unit.';
+  return 'The pull toward the larger number is given up. On a ruler whose spacing is '+f(h)+', which is below zero, the sum leans toward the smaller of two numbers and one plus one reads '+f(t)+'.';
+}
+
+/* ---------- the roads ---------- */
+const INK='var(--ink)',RED='var(--red)',BLUE='var(--blue)',YEL='var(--yellowfill)';
+const ROADS=[
+ {name:'The ruler',plate:'Plates 017 and 005',
+  glyph(){const h=(t-1)/LN2,g=Math.max(3,Math.min(14,4+Math.abs(h)*2.2));let s='<rect x="2" y="16" width="72" height="24" fill="'+BLUE+'"/>';
+    for(let x=8;x<72;x+=g)s+='<line x1="'+x+'" y1="16" x2="'+x+'" y2="28" stroke="var(--paper)" stroke-width="1.5"/>';return s},
+  say(){const h=(t-1)/LN2;
+    if(t===1)return{open:1,p:'At a spacing of exactly zero, one plus one is 1.',c:'The price is subtraction, which is lost at this setting.'};
+    if(t>1)return{open:1,p:'A ruler whose marks sit '+b(f(h))+' apart reads one plus one as '+b(f(t))+'.',c:'This costs no law, because every setting above zero is ordinary arithmetic on another ruler.'};
+    return{open:1,p:'A ruler whose spacing is '+b(f(h))+' reads one plus one as '+b(f(t))+'.',c:'Below zero the sum leans toward the smaller of two numbers. Grouping still holds.'}}},
+ {name:'A turn in space',plate:'Plates 041 and 005',
+  glyph(){const a=(t>=0&&t<=2)?2*Math.acos(t/2):(t>2?0:Math.PI);const x2=38+26*Math.cos(a),y2=42-26*Math.sin(a);
+    return '<line x1="12" y1="42" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="1" stroke-dasharray="3 3"/><polyline points="12,42 38,42 '+x2+','+y2+'" fill="none" stroke="'+RED+'" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'},
+  say(){if(t<0||t>2)return{open:0,p:'This road does not reach '+f(t)+'.',c:'A turn in space can only take away from 2, and it stops at 0.'};
+    const a=2*Math.acos(t/2)*180/Math.PI;
+    if(t===2)return{open:1,p:'A walker who goes one mile and then one more mile without turning ends 2 miles from the start.',c:'No turn, no price.'};
+    return{open:1,p:'A walker who goes one mile, turns '+b(f(a,1)+'°')+' and goes one more mile ends '+b(f(t))+(t===1?' mile':' miles')+' from the start. Two ripples whose timing differs by that angle leave the water at the same height.',c:'The price is the single answer, because the sum now depends on the turn.'}}},
+ {name:'A turn in time',plate:'Plate 041',
+  glyph(){let be=0;if(t>2){const x=4/(t*t);be=Math.sqrt(1-x)}const kx=20+44*be;
+    return '<line x1="20" y1="52" x2="20" y2="4" stroke="'+INK+'" stroke-width="1.5"/><polyline points="20,52 '+kx+',28 20,4" fill="none" stroke="'+YEL+'" stroke-width="3.5" stroke-linejoin="round"/>'},
+  say(){if(t<2)return{open:0,p:'This road does not reach '+f(t)+'.',c:'A turn in time can only add to 2.'};
+    if(t===2)return{open:1,p:'A traveller whose ship never moves finds 2 years gone at home after 2 years on board.',c:'No turn, no price.'};
+    const x=4/(t*t),om=x/(1+Math.sqrt(1-x));let sp;
+    if(om===0)sp='a speed so close to the speed of light that this page cannot print the gap';
+    else if(om<1e-9)sp='a speed within one part in '+b('10'+sup(Math.floor(-Math.log10(om))))+' of the speed of light';
+    else{const d=Math.max(2,Math.min(12,Math.ceil(-Math.log10(om))+1));sp=b(String(Number((1-om).toFixed(d))))+' of the speed of light'}
+    return{open:1,p:'A traveller who flies out for one year and back for one year at '+sp+' finds '+b(f(t))+' years gone at home.',c:'No law of arithmetic is lost. The turn happens in time, and a turn in time has no largest size.'}}},
+ {name:'The dimension',plate:'Plate 040',
+  glyph(){return '<rect x="8" y="14" width="18" height="18" fill="'+INK+'"/><rect x="34" y="6" width="34" height="34" fill="none" stroke="'+INK+'" stroke-width="2"/><rect x="34" y="6" width="17" height="17" fill="'+INK+'"/>'},
+  say(){if(t<=0)return{open:0,p:'This road does not reach '+f(t)+'.',c:'Two copies of a shape add to 2 to the power of their dimension, which is always above zero.'};
+    const d=Math.log2(t);
+    return{open:1,p:'Two copies of one shape add to 2 to the power of their dimension, and that is '+b(f(t))+' in dimension '+b(f(d))+'.',c:t===2?'This is the line, where two stretches of length 1 have nothing to disagree about.':'The price is the idea that the ones have no shape. Shapes that are not copies of each other add to more.'}}},
+ {name:'The speed rule',plate:'Plate 005',
+  glyph(){return '<circle cx="24" cy="28" r="14" fill="none" stroke="'+BLUE+'" stroke-width="3"/><circle cx="50" cy="28" r="14" fill="none" stroke="'+BLUE+'" stroke-width="3"/>'},
+  say(){if(t===0)return{open:0,p:'This road does not reach 0.',c:'The rule (x + y)/(1 + κxy) gives every answer except zero.'};
+    const k=2/t-1;
+    if(t===2)return{open:1,p:'With κ = 0 the rule (x + y)/(1 + κxy) is plain addition.',c:'No price at this setting.'};
+    if(t===1)return{open:1,p:'With '+b('κ = 1')+' the rule (x + y)/(1 + κxy) is Einstein\'s rule for adding speeds, with the speed of light as the unit. One plus one is 1, so merging is how light adds.',c:'The price is that sums can no longer grow past 1. Order and grouping still hold.'};
+    if(k>0)return{open:1,p:'With '+b('κ = '+f(k))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'The price is that sums can no longer grow past '+f(1/Math.sqrt(k))+'. Order and grouping still hold.'};
+    return{open:1,p:'With '+b('κ = '+f(k))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'Order and grouping still hold. At this setting two numbers whose product is '+f(-1/k)+' add to infinity.'}}},
+ {name:'The ladder toward 3',plate:'Plate 005',
+  glyph(){let s='';[0,1,PHI,2,2.247,2.414,2.532,2.618,2.732,2.802,2.85,2.9,2.95].forEach(r=>{const y=50-r*15;s+='<line x1="18" y1="'+y+'" x2="58" y2="'+y+'" stroke="'+RED+'" stroke-width="2"/>'});return s+'<line x1="18" y1="5" x2="58" y2="5" stroke="'+INK+'" stroke-width="1" stroke-dasharray="2 3"/>'},
+  say(){if(t<0)return{open:0,p:'This road does not reach '+f(t)+'.',c:'The ladder of fusion rules starts at 0 and climbs toward 3.'};
+    if(t>=3)return{open:1,p:'The ladder climbs toward 3 without arriving, and '+b(f(t))+' lies past its top, where Jones\'s theorem forbids nothing and every size occurs.',c:'The price is that sizes stop being whole numbers.'};
+    const n=Math.PI/Math.acos(Math.sqrt((t+1)/4)),k=Math.round(n)-2;
+    if(Math.abs(t-rung(k))<1e-6){const nm={1:', where the pair simply cancels',2:', which is the Ising rule',3:', which is the Fibonacci anyon, whose size is the golden ratio'}[k]||'';
+      return{open:1,p:'This is rung '+b(k)+' of the ladder'+nm+'. Two weakened electrons fuse to nothing or to a second answer of size '+b(f(t))+'.',c:'The price is that sizes stop being whole numbers.'}}
+    const k0=Math.floor(n)-2;
+    return{open:0,p:'The answer '+f(t)+' falls between rung '+k0+' at '+f(rung(k0))+' and rung '+(k0+1)+' at '+f(rung(k0+1))+'.',c:'Jones proved in 1983 that the sizes between the rungs cannot be built. This is the one rule the project has found that forbids answers.'}}},
+ {name:'Ones with an inside',plate:'Plate 005',
+  glyph(){return '<circle cx="22" cy="28" r="15" fill="'+YEL+'"/><circle cx="17" cy="28" r="3" fill="'+INK+'"/><circle cx="27" cy="28" r="3" fill="'+INK+'"/><circle cx="54" cy="28" r="15" fill="'+YEL+'"/><circle cx="49" cy="28" r="3" fill="'+INK+'"/><circle cx="59" cy="28" r="3" fill="'+INK+'"/>'},
+  say(){if(t<-0.125)return{open:0,p:'This road does not reach '+f(t)+'.',c:'Its answers start at −0.125.'};
+    const s=(-1+Math.sqrt(1+8*t))/2,whole=Math.abs(s-Math.round(s))<1e-9;
+    return{open:1,p:'Two things with '+b(f(s))+' inner states each combine in a symmetric arrangement of size '+b(f(t))+' and an antisymmetric one of size '+b(f(t-s))+'. The two sizes add back to '+f(s)+' × '+f(s)+'.',c:'The price is that the answer becomes a list. '+(whole?'This is established for whole numbers of inner states.':'Deligne built the mathematics in which the number of inner states can be any number.')}}},
+ {name:'Crossings',plate:'Plates 005, 040 and 041',
+  glyph(){return '<line x1="10" y1="10" x2="66" y2="46" stroke="'+INK+'" stroke-width="2"/><line x1="10" y1="46" x2="66" y2="10" stroke="'+INK+'" stroke-width="2"/><circle cx="38" cy="28" r="5" fill="'+RED+'"/>'},
+  say(){const m={
+    0:'A clock with two hours reads one plus one as 0, because counting comes back round to nothing. Two identical fermions placed in the same state cancel completely. Whether these zeros are one zero is an open question on plate 005.',
+    0.5:'On the ruler of the prime 2, the size of one plus one is one half. The sizes of one plus one on all the rulers of the fractions multiply to exactly 1.',
+    1:'On the ruler of every prime except 2, the size of one plus one is 1. Ones of infinite size also give 1, because the same infinity comes back. Merging is the usual answer across the rulers that arithmetic allows.',
+    2:'Every dial on this page returns 2 at its home setting, and a clock with more than two hours reads 2 as well.',
+    3:'The 3 is the second triangular number, and the answers after it on the same curve are 6, 10, 15 and onward without end.',
+    4:'A square stamp of one square inch pressed all over a square patch of one square inch inks four square inches. Four is where the waves of plate 041 end and the shapes of plate 040 begin.'}[t];
+    if(m)return{open:1,p:m,c:''};
+    return{open:0,p:'Some roads cross only at special answers.',c:'The answers 0, ½, 1, 2, 3 and 4 each have something extra here.',quiet:1}}}
+];
+const roadsEl=document.getElementById('roads');
+roadsEl.innerHTML=ROADS.map((r,i)=>'<article class="road" id="road'+i+'"><svg viewBox="0 0 76 56" aria-hidden="true"></svg><div><h3>'+r.name+' <span>'+r.plate+'</span></h3><p class="say"></p><p class="cost"></p></div></article>').join('');
+
+/* ---------- the sliding ruler ---------- */
+const strip=document.getElementById('strip');
+function tickLabel(v){return Math.abs(v)>=1e6?sci(v):f(v,1)}
+function drawStrip(){const W=strip.clientWidth||1000,H=74,cx=W/2,half=W/2/PX;
+  const vmin=2+Math.sinh(u-half),vmax=2+Math.sinh(u+half),ticks=new Map();
+  const big=Math.max(Math.abs(vmin),Math.abs(vmax),10),kmax=Math.ceil(Math.log10(big))+1;
+  for(let k=-1;k<=kmax;k++)for(const m of[1,5]){const s=m*10**k,R=PX*s/6;if(R<=1)continue;
+    const reach=Math.sqrt(R*R-1),lo=Math.max(vmin,2-reach),hi=Math.min(vmax,2+reach);if(lo>hi)continue;
+    const i0=Math.ceil(lo/s),i1=Math.floor(hi/s);if(i1-i0>400)continue;
+    for(let i=i0;i<=i1;i++){const v=i*s,sp=PX*s/Math.sqrt(1+(v-2)**2),key=v.toPrecision(12);
+      const lvl=sp>=52?3:sp>=20?2:1,old=ticks.get(key);if(!old||old.lvl<lvl)ticks.set(key,{v,lvl})}}
+  let s='';for(const {v,lvl} of ticks.values()){const x=cx+(Math.asinh(v-2)-u)*PX;if(x<-40||x>W+40)continue;
+    const h=lvl===3?22:lvl===2?14:8;s+='<line x1="'+x.toFixed(1)+'" y1="0" x2="'+x.toFixed(1)+'" y2="'+h+'" stroke="var(--ink)" stroke-width="'+(lvl===3?1.4:1)+'"/>';
+    if(lvl===3&&Math.abs(x-cx)>16)s+='<text x="'+x.toFixed(1)+'" y="40" text-anchor="middle">'+tickLabel(v)+'</text>'}
+  s+='<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+H+'" stroke="var(--red)" stroke-width="2.5"/><path d="M'+(cx-7)+' '+H+'L'+cx+' '+(H-11)+'L'+(cx+7)+' '+H+'z" fill="var(--red)"/>';
+  strip.setAttribute('viewBox','0 0 '+W+' '+H);strip.innerHTML=s}
+
+/* ---------- render ---------- */
+const num=document.getElementById('num');
+function render(){
+  num.innerHTML=f(t).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/,'$1');num.setAttribute('aria-valuenow',t);num.setAttribute('aria-valuetext',f(t));
+  document.getElementById('lead').textContent=lead();
+  let open=0;ROADS.forEach((r,i)=>{const o=r.say(),el=document.getElementById('road'+i);
+    el.classList.toggle('shut',!o.open);if(o.open)open++;
+    el.querySelector('svg').innerHTML=r.glyph();el.querySelector('.say').innerHTML=o.p;el.querySelector('.cost').textContent=o.c;el.querySelector('.cost').hidden=!o.c});
+  document.getElementById('count').textContent=open+' of the '+ROADS.length+' roads on this page reach '+f(t)+'.';
+  drawStrip();
+  window.claude?.hot?.snapshot?.(()=>({t}));
+}
+
+/* ---------- input ---------- */
+function drag(el,dir){let x0=null,u0=0;
+  el.addEventListener('pointerdown',e=>{x0=e.clientX;u0=u;el.setPointerCapture(e.pointerId);e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(x0===null)return;setU(u0+dir*(e.clientX-x0)/PX)});
+  const end=()=>{x0=null;u=Math.asinh(t-2)};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+drag(num,1);drag(strip,-1);
+num.addEventListener('keydown',e=>{const st=e.shiftKey?0.25:0.03;
+  if(e.key==='ArrowRight'||e.key==='ArrowUp'){setU(u+st);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setU(u-st);e.preventDefault()}
+  else if(e.key==='Home'){setT(2);e.preventDefault()}});
+num.addEventListener('dblclick',()=>setT(2));
+document.querySelectorAll('.jump button').forEach(bt=>bt.addEventListener('click',()=>setT(bt.dataset.t==='phi'?PHI:Number(bt.dataset.t))));
+addEventListener('resize',drawStrip);
+const start=d=>{if(d&&typeof d.t==='number'&&isFinite(d.t))setT(d.t);else render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
