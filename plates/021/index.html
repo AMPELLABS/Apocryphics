@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The viscosity ruler · Apocryphics</title>
+<meta name="description" content="The viscosity ruler, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/021/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 021</span></nav>
+</header>
+<section class="head">
+  <p class="plate">Plate 021. A conjecture on a computed core, read by one reader.</p>
+  <h1>The viscosity ruler</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 021 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>A whip is a rope that gets thinner toward its tip. A flick of the handle sends a wave down it, the wave speeds up as the rope thins, and at the tip the wave outruns sound and the whip cracks. A whip dragged through water does not crack, because the water takes the wave's energy before the wave gets to the tip. Whether a whip cracks is a race between the wave speeding up and the drag growing.</p>
+<h2>The question</h2>
+<p>Water, air and every other fluid obey a set of equations written down almost two hundred years ago. One of the seven great prize problems of mathematics asks whether those equations can ever produce a crack of their own, a place where the flow becomes infinitely violent in a finite time. Nobody knows. Mathematicians study a simplified model in which a swirl of each size passes its energy to a swirl of the next smaller size, like a wave passing down a whip made of separate segments. For that model there is a known dial, the strength of the drag on small swirls, and a textbook answer for the setting at which the crack first appears.</p>
+<h2>What was found</h2>
+<p>The textbook answer assumes that the energy flows down the sizes as a steady stream. The computer shows that the first thing to travel down is a single pulse, and a pulse behaves differently. For a middle range of whips, in which each segment is between about one twelfth and nine tenths larger than the next, the pulse sharpens as it goes and is harder to stop than a steady stream. When the segments differ more than that the pulse spreads out and is easier to stop, and when they differ less than that the whip behaves like a smooth rope and the textbook answer returns.</p>
+<p>The project measured how sharp the pulse stays for seventeen different spacings of the segments, worked out from that the drag setting at which the pulse should first escape, and then tested the prediction directly. The prediction held at each of the four spacings tested. Below the predicted setting the pulse ran through every size the computer could hold, as many as a thousand of them, and arrived at the smallest sizes at a time that no longer changed, which is what a crack looks like inside a computer. Above the predicted setting the pulse died out near the predicted depth, except for a few of the hardest pushes just above the setting, where the predicted depth lay past the last size the computer could hold.</p>
+<p>The consequence is that for the middle range of spacings the model cracks at drag settings where the textbook says it should stay smooth. A proof published in September 2026 shows that the textbook setting is exactly right when the segments are far apart in size, which includes the version of the model that most people use, and it leaves closer spacings open. The project's conjecture is that part of that range is open for a good reason, because the answer there is different, and the page gives a formula for it.</p>
+<h2>What it says about real fluids</h2>
+<p>In the model, real three-dimensional flow sits at one particular drag setting. The crack never reached that setting for any spacing the project tried, and the nearest it came was about nineteen twentieths of the way there. So the model says that real flow is safe and says by how much. The model is a cartoon of a fluid, and a cartoon cannot settle the prize problem.</p>
+<h2>How sure anyone can be</h2>
+<p>Everything here was computed on 2026-12-21 and has been checked by nobody outside the project. A computer can only hold a finite whip, so a pulse that runs off the end of it is strong evidence of a crack and is not a proof. The project searched for the result in print for a short time and did not find it, and a short search can miss things. Pulses with a sharpness of their own are known in related models, so part of what is here may already be known to specialists.</p>
+<p>Several expectations died. The effect does not keep growing as the segments get closer in size. It peaks and then fades, which matters because a real fluid has no segments at all. The pulse was expected to follow the textbook stream and it did not, and that failure became the result. A pulse can also look stopped where in truth the program has given up, so the tables use a second method that takes over at those points. The lesson kept from that is that the place where a pulse slows down is both the hardest place to compute and the place where the answer is decided.</p>
+<h2>What would prove it wrong</h2>
+<p>The finding would be wrong if a larger and more careful computation showed the escaping pulses stopping further down, or if someone proved that the model stays smooth at a setting where this page says it cracks.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a computed core. The runs were made on 2026-12-21 by <code>viscosity_ruler.py</code>, <code>above_one_third.py</code>, <code>robustness.py</code>, <code>front_universality.py</code> and <code>independent_front_check.py</code>. They are numerical evidence on a model of finite size and they prove nothing. Nobody outside the project has checked them yet, and a short search of the literature did not find the main result in print.</p>
+<h2>The picture first</h2>
+<p>A whip is a rope that gets thinner toward its tip. A flick of the handle sends a wave down the whip, the wave speeds up as the rope thins, and at the tip the wave moves faster than sound and the whip cracks. The crack is a real event in which a speed runs away in a finite time. A whip dragged through water does not crack, because the water takes the wave's energy before the wave reaches the tip. Whether a whip cracks is therefore a contest between how fast the wave speeds up and how fast friction grows toward the thin end. This page runs that contest for a well-known model of a flowing fluid, and it finds that the outcome depends on something the textbook rule leaves out, which is how quickly the whip tapers.</p>
+<h2>The claim</h2>
+<p>The Navier-Stokes equations describe a flowing fluid, and one of the seven Clay prize problems asks whether their solutions in three dimensions can run away in a finite time. The dyadic model of Katz and Pavlović keeps one number a_j for the motion at each length scale λ^(−j), lets each scale feed the next smaller one, and applies a friction of strength ν λ^(2αj) to scale j. The dial of this page is α. Blow-up is proved for α below 1/3 by Cheskidov, and smoothness is proved for α at or above 2/5 by Barbato, Morandin and Romito, in a theorem that this page recalls as stated for shells an octave apart and has not checked for other spacings. A preprint of September 2026 by Zhang proves that 1/3 is the exact threshold when the ratio λ between neighbouring scales is larger than 2^(3/2), and leaves smaller ratios open.</p>
+<p>The computed part of the claim is that the first front of the cascade is steeper or shallower than the textbook one-third law depending on λ. With friction switched off the peak of shell j falls like λ^(−θj), and θ is computed to sit on 1/3 to five figures for λ between 1.015 and 1.025, to wobble about 1/3 in a sawtooth between λ = 1.03 and 1.08, to dip to 0.241 near λ = 1.255, and to rise again through 1/3 near λ = 1.876 to 0.549 at λ = 4. The value of θ is the same to five figures from four different starting states. A front of steepness θ turns over at the rate λ^(j(1−θ)) and friction acts at the rate λ^(2αj), so the front is derived to outrun friction exactly when α is below (1 − θ)/2. The runs with friction confirm this at λ = 1.2, 1.25, 1.5 and 1.7. Below the predicted setting the front runs through every shell the computer can hold, between 622 and 1,000 of them, and its arrival times agree to ten figures from a quarter of the way down to the bottom. Above the predicted setting the front stops at a finite shell that grows with the logarithm of the push at the predicted rate.</p>
+<p>The conjectured part is that the blow-up threshold of the dyadic model is</p>
+<pre><code>α*(λ) = max( 1/3 , (1 − θ(λ)) / 2 ),
+</code></pre>
+<p>so that the threshold is 1/3 for shell ratios above about 1.876 and lies above 1/3 in a main band of smaller ratios that reaches down to about 1.078. Below the main band the curve is a sawtooth. The steepness jumps to 0.377 at λ = 1.06, so that the threshold falls back to 1/3 there, and a second narrow band between about 1.045 and 1.0575 has a threshold of at most 0.3358. Inside the main band the threshold is 0.3655 at λ = 1.5 and peaks at 0.3794 near λ = 1.25, and toward λ = 1 it comes back to 1/3. If that is right, a restriction on the shell ratio in the 2026 theorem is a feature of the model and not of the proof, and the open window between 1/3 and 2/5 contains both smooth flows and blow-ups, sorted by a curve that this page computes.</p>
+<h2>What it bends</h2>
+<p>The page bends the viscosity of a fluid, by changing how fast friction grows toward small scales, and it bends the spacing of the scales themselves.</p>
+<h2>The dials</h2>
+<p>The first dial is α. In the version of the model built for d space dimensions the true viscosity sits at α = 2/(d + 2), so that two dimensions is α = 1/2, three dimensions is α = 2/5 and four dimensions is α = 1/3. Turning α down is therefore the same as turning the dimension up. The second dial is the shell ratio λ, the taper of the whip.</p>
+<h2>What the shell ratio means</h2>
+<p>The number λ is the ratio between the turnover rates of neighbouring shells. If neighbouring shells differ in wavenumber by a factor q, then in the model built for d dimensions λ equals q^((d+2)/2). The usual model spaces its shells an octave apart, q = 2, which makes λ = 5.66 in three dimensions and λ = 8 in four. Both lie far above 1.876, in the range where the theorem of 2026 applies and the threshold is 1/3. The band found on this page belongs to models whose shells are spaced more finely than about a third of an octave. Such models are legitimate members of the family that the theorem of 2026 addresses, and they are the members it leaves open.</p>
+<h2>What it springs back to</h2>
+<p>At α = 0.4 every run stops, at every shell ratio tried, which agrees with the theorem of Barbato, Morandin and Romito wherever that theorem applies. At λ = 2 every run below 1/3 with a push of 64 or more goes through all shells, as Cheskidov's theorem requires. The largest threshold found, 0.3794 at λ = 1.25, is below 2/5, so the conjecture contradicts no theorem that this page knows of. With friction off, the arrival time of the front at λ = 2 converges to 0.84399933 for a unit push, which is the blow-up time of the frictionless model.</p>
+<h2>What was computed</h2>
+<p><code>viscosity_ruler.py</code> first measures the frictionless front.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Shell ratio λ</th>
+<th>Shells</th>
+<th>Front steepness θ</th>
+<th>(1 − θ)/2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.01</td>
+<td>3,000</td>
+<td>0.33333</td>
+<td>0.33333</td>
+</tr>
+<tr>
+<td>1.02</td>
+<td>3,000</td>
+<td>0.33333</td>
+<td>0.33333</td>
+</tr>
+<tr>
+<td>1.03</td>
+<td>3,000</td>
+<td>0.33329</td>
+<td>0.33335</td>
+</tr>
+<tr>
+<td>1.04</td>
+<td>3,000</td>
+<td>0.33445</td>
+<td>0.33278</td>
+</tr>
+<tr>
+<td>1.05</td>
+<td>3,000</td>
+<td>0.33035</td>
+<td>0.33483</td>
+</tr>
+<tr>
+<td>1.06</td>
+<td>1,500</td>
+<td>0.37748</td>
+<td>0.31126</td>
+</tr>
+<tr>
+<td>1.07</td>
+<td>3,000</td>
+<td>0.35090</td>
+<td>0.32455</td>
+</tr>
+<tr>
+<td>1.08</td>
+<td>1,500</td>
+<td>0.32845</td>
+<td>0.33577</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>1,000</td>
+<td>0.29685</td>
+<td>0.35158</td>
+</tr>
+<tr>
+<td>1.15</td>
+<td>1,000</td>
+<td>0.25845</td>
+<td>0.37078</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>1,000</td>
+<td>0.24473</td>
+<td>0.37763</td>
+</tr>
+<tr>
+<td>1.25</td>
+<td>1,000</td>
+<td>0.24123</td>
+<td>0.37938</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>1,000</td>
+<td>0.24288</td>
+<td>0.37856</td>
+</tr>
+<tr>
+<td>1.35</td>
+<td>1,000</td>
+<td>0.24741</td>
+<td>0.37629</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>776</td>
+<td>0.26900</td>
+<td>0.36550</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>686</td>
+<td>0.28600</td>
+<td>0.35700</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>622</td>
+<td>0.30342</td>
+<td>0.34829</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>576</td>
+<td>0.32066</td>
+<td>0.33967</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>541</td>
+<td>0.33739</td>
+<td>0.33130</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>514</td>
+<td>0.35346</td>
+<td>0.32327</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>446</td>
+<td>0.41030</td>
+<td>0.29485</td>
+</tr>
+<tr>
+<td>2.83</td>
+<td>410</td>
+<td>0.45899</td>
+<td>0.27051</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>369</td>
+<td>0.54875</td>
+<td>0.22563</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two halves of each fit agree to four or five figures in every row except the first, so the front is a clean power law over hundreds of shells. The steepness crosses 1/3 between λ = 1.8 and λ = 1.9, and a straight line between those two rows puts the crossing at λ = 1.876. The rows from 1.1 to 1.15 come from <code>front_universality.py</code>, and the rows below 1.1 come from <code>near_one.py</code> with 3,000 shells and from <code>steepness_curve.py</code> with 1,500. At λ = 1.01 and 1.02 the fit settles on 0.33333 once the front is 1,500 shells deep, which is the value the hand derivation below gives for fine links. Between 1.03 and 1.08 the curve is not smooth. <code>steepness_curve.py</code> follows the front at 114 shell ratios from 1.01 to 4, and it finds θ just under 1/3 at 1.03 and 1.035, just over at 1.04, under again from 1.045 to 1.055, then a jump from 0.32842 at 1.055 to 0.37748 at 1.06, and a steady fall from there through 1/3 near 1.078 into the main dip. Each of these values is steady to five figures over the last 2,000 shells, and an explicit integrator and a window six times wider give the same wobbles at 1.04 and 1.07, so the sawtooth is computed to belong to the model and not to the method. What makes the tooth is not known. The figure <code>steepness_curve.png</code> shows the whole curve, and <code>steepness_curve.csv</code> holds its numbers. The runs with friction have not yet been made inside the tooth or the narrow second band, so the threshold formula is tested only in the main band. The same script starts the cascade from one shell, from two equal shells, from six falling shells and from eight random shells, and at λ = 1.2, 1.5, 2 and 2.83 the four values of θ agree to within one unit in the fifth figure, 0.24473, 0.26900, 0.35346 and 0.45899. The steepness is a property of the model and not of the start.</p>
+<p><code>independent_front_check.py</code> measures θ by a second route that shares nothing with the first except the equations. It uses an explicit integrator of order 8 on the plain variables, with every shell carried at once and a single clock, and it gives 0.24123 at λ = 1.25 and 0.26900 at λ = 1.5, the same five figures as the main script. At λ = 2 and λ = 2.83 it can hold only 44 and 30 shells and gives 0.3537 and 0.4607 against 0.3535 and 0.4590, an agreement to three figures from fronts that have not yet settled.</p>
+<p><code>above_one_third.py</code> then switches friction on and pushes shell 0 with A = 64, 1,024 and 16,384 at ν = 1. An entry gives the deepest shell reached, and "all" means the front ran through every shell offered.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>λ</th>
+<th>α</th>
+<th>Side of (1 − θ)/2</th>
+<th>A = 64</th>
+<th>A = 1,024</th>
+<th>A = 16,384</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5</td>
+<td>0.3333</td>
+<td>below 0.3655</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.3455</td>
+<td>below</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.3555</td>
+<td>below</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.3605</td>
+<td>below</td>
+<td>214</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.3705</td>
+<td>above</td>
+<td>112</td>
+<td>577</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.3755</td>
+<td>above</td>
+<td>95</td>
+<td>368</td>
+<td>704</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.3855</td>
+<td>above</td>
+<td>74</td>
+<td>225</td>
+<td>395</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.4000</td>
+<td>above</td>
+<td>58</td>
+<td>150</td>
+<td>248</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>0.3400</td>
+<td>below 0.3776</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>0.3676</td>
+<td>below</td>
+<td>104</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>0.3726</td>
+<td>below</td>
+<td>94</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>0.3826</td>
+<td>above</td>
+<td>81</td>
+<td>697</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>0.3976</td>
+<td>above</td>
+<td>67</td>
+<td>332</td>
+<td>701</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>0.4000</td>
+<td>above</td>
+<td>66</td>
+<td>309</td>
+<td>639</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>0.3333</td>
+<td>below 0.3483</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>0.3433</td>
+<td>below</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>0.3533</td>
+<td>above</td>
+<td>135</td>
+<td>544</td>
+<td>all</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>0.3583</td>
+<td>above</td>
+<td>106</td>
+<td>334</td>
+<td>593</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>0.3683</td>
+<td>above</td>
+<td>77</td>
+<td>199</td>
+<td>329</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>0.4000</td>
+<td>above</td>
+<td>45</td>
+<td>94</td>
+<td>145</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wherever a front ran through, its arrival time multiplied by the push is the same to ten figures at a quarter of the depth, at half the depth and at the bottom, for example 2.018539484 at λ = 1.5 and α = 0.3455. A front that reaches ever smaller scales at a time that has stopped changing is what a blow-up looks like in a model of finite size. At λ = 1.5 the model holds 776 shells, which is 137 powers of ten in length.</p>
+<p>Three rows of the table just above the predicted setting also read "all" at the largest push, and so do three rows of the printout that the table leaves out, λ = 1.2 at α = 0.3876 and λ = 1.25 at α = 0.3844 and 0.3894. The stopping depths in those rows grow by a fixed number of shells for every doubling of the push, and that number, carried forward, puts the stop beyond the last shell offered. At λ = 1.5 and α = 0.3755 the front stops at shell 368 for A = 1,024 and at 704 for A = 16,384, a gain of 336 shells over four doublings against 342 predicted from the formula log(A)/((2α − 1 + θ) log λ). Those rows are therefore read as smooth flows whose stop lies out of range, and that reading is a judgment that a deeper model would test.</p>
+<p>At λ = 2 the first front is steeper than the one-third law and is predicted to stop above α = 0.3233. The run finds the cascade still going through all 514 shells at α = 0.3283 and at 0.33, which the first front alone would not do. A slower cascade builds up behind the front along the one-third law and carries on to 1/3, as Cheskidov's theorem says it must. This is why the conjecture takes the larger of the two settings. At α = 1/3 exactly and λ = 2 the depth reached is 14, 58, 232 and 408 for pushes of 4, 16, 64 and 256, three runs at a push of 1,024 gave 476, 508 and a front that ran through all 514 shells, and a push of 16,384 ran through. The depth at this setting moves with small changes in the run, and the run does not decide whether the critical setting is smooth.</p>
+<p><code>robustness.py</code> repeats ten rows with a tolerance a hundred times tighter and again with forty shells carried past the front in place of ten. In the eight rows at λ = 1.2, 1.5 and 1.7 every stop falls on the same shell, 368, 395, 332 and 334, and every arrival time agrees to nine figures, so the rows that carry the claim of this page do not depend on the settings of the integrator. The two rows at λ = 2 do depend on them. At α = 0.34 the stop moves from shell 356 to shell 388 when the window is widened, and at α = 1/3 the tighter tolerance did not finish in four minutes. At λ = 2 the cascade near 1/3 is carried by the slow build-up behind the front and not by the front, and the scripts of this page follow a front well and a slow build-up poorly. The numbers for λ = 2 between α = 0.33 and 0.35 should be read as rough.</p>
+<p>A last run tests the shell ratio at which the threshold is highest. At λ = 1.25 the predicted setting is 0.3794, the front runs through all 1,000 shells at α = 0.3744 and below for pushes of 1,024 and more, and at α = 0.3994 it stops at shells 69, 300 and 603 for the three pushes.</p>
+<h2>Why the taper matters</h2>
+<p>The textbook argument for 1/3 pictures a steady cascade in which every scale passes on the same flow of energy, and that picture gives peaks that fall like λ^(−j/3). The first front is a single pulse and is under no duty to pass on a steady flow. When the shells are moderately spaced the pulse sharpens as it travels, its peaks fall more slowly than the one-third law, and it turns over faster than a steady cascade could. Friction that would stop the steady cascade is too slow for the pulse. When the shells are widely spaced the pulse spreads, its peaks fall faster than the one-third law, and the steady cascade behind it becomes the stronger of the two.</p>
+<h2>The limit of fine links, derived</h2>
+<p>The return of θ to 1/3 as λ goes to 1 can be derived at leading order. Write λ = e^ε and x = jε, so that x is the logarithm of the wavenumber, and let a_j(t) = u(x, t). Expanding the two neighbour terms to first order in ε turns the frictionless model into</p>
+<pre><code>∂u/∂t = − ε e^x ( u² + 3 u ∂u/∂x ),
+</code></pre>
+<p>and the substitution u = e^(−x/3) w removes the first term and leaves</p>
+<pre><code>∂w/∂t + 3 ε e^(2x/3) w ∂w/∂x = 0.
+</code></pre>
+<p>This is the equation of a wave that carries each value of w unchanged along its own path, at a speed that grows with depth fast enough to reach infinite depth in a finite time. The peak of w is carried along unchanged, so the peak of u falls exactly like e^(−x/3), which is θ = 1/3. With friction added the same equation gives 1/3 as the threshold. The derivation holds until the wave breaks, which it does at its leading edge because larger values travel faster, and from then on the terms of order ε² decide what the front does. Those terms are the grain of the chain. The computed table says that the grain lowers θ by 0.003 at λ = 1.05 and by 0.09 at λ = 1.25, and the dip of θ is conjectured to be the overshoot that a wave on a chain makes when it breaks, in the way that a breaking wave on a lattice throws up a leading pulse taller than the wave behind it.</p>
+<h2>What this says about three dimensions</h2>
+<p>In the dyadic model three dimensions is α = 2/5. With shells an octave apart the threshold is 1/3 by the theorem of 2026, and this page adds nothing to that case. Across the whole family of spacings the computed threshold is never above 0.3794, the value it takes near λ = 1.25, and it falls back to 1/3 both for wide spacing and for the finest spacing. In the language of dimensions the model first blows up at four dimensions at either end and at 3.27 dimensions at the worst spacing, and three dimensions stays on the smooth side with a margin of 0.021 in α. This agrees with the theorem and adds the size of the margin. It says nothing binding about the true equations, which move energy in ways that a chain of shells does not, and Tao showed in 2016 that an averaged form of the true equations does blow up.</p>
+<h2>A link to conjecture 019, under investigation</h2>
+<p>Conjecture 019 finds that a gauge theory holds together for as long as its coupling carries a ruler, and that the marginal dimension is four. The dyadic fluid has the same marginal dimension for wide shell spacing, because 1/3 is α at d = 4. A reason is available. The steady cascade turns over at the rate λ^(2j/3) and the true viscosity in d dimensions acts at the rate λ^(4j/(d+2)), and the two rates carry the same power exactly at d = 4, so that the number which compares push with friction, the Reynolds number of one shell, is the same at every scale in four dimensions. In both theories four is the dimension at which the strength of the interaction is a pure number at every scale. Whether this is one fact or two is under investigation, and the first test is to ask whether the shifted threshold of this page has a partner on the gauge side, a lattice whose spacing ratio moves its marginal dimension.</p>
+<h2>What would snap it</h2>
+<p>The computed part dies if a model with more shells, or an integrator with tighter tolerances, finds that the fronts which ran through every shell at α above 1/3 stop further down. The cheapest test is to repeat the rows of the second table in higher precision arithmetic with several thousand shells. The conjectured formula dies if a proof of smoothness is found for some α below (1 − θ)/2 at a shell ratio below 1.876, or if blow-up is found above it. The reading of the six out-of-range rows dies if a deeper model shows them running through. The claim of novelty dies if the curve θ(λ) and its consequence for the viscous threshold are found in print, in which case the page stays and credits the source. Pulses steeper or shallower than the one-third law are known in other shell models, so the curve itself may well be in print.</p>
+<h2>What died, and what casts the shadow</h2>
+<p>The experiment began by measuring every front against the one-third law, and it expected a flat line. The line fell, from 0.76 at shell 5 to 0.19 at shell 105 for λ = 2, and the expectation that the first front obeys the one-third law died. The shadow is the main result of the page. The front is a pulse and has its own steepness, and the steepness depends on the taper.</p>
+<p>A run at λ = 2, α = 0.32 and A = 16 appeared to stop at shell 112. The solver had given up where the front slowed, and the script had counted the surrender as a stop. With a second solver taking over at such points the same run reaches shell 168, and larger pushes run through every shell. The shadow is that a stalled front is the hardest place for an integrator and the place where the answer is decided, so every stop in the tables was produced by a run that finished without a solver giving up.</p>
+<p>A rule that counts a shell as reached by comparing its peak with the one-third law fails. For shell ratios above 1.876 the frictionless front itself falls below that line after a few hundred shells, so the rule would report a stop with no friction at all. The scripts compare each peak with the frictionless front at the same shell ratio.</p>
+<p>The statement that the threshold keeps rising as the shells are spaced more closely died in the extended table, because θ turns around near λ = 1.25 and is back at 1/3 near λ = 1.08. A second statement, that the band of raised thresholds reaches smoothly down to about 1.05, died in the fine scan, which found the sawtooth and put the lower edge of the main band near 1.078. The shadow is that the excess over 1/3 belongs to the graininess of the model. A chain with very fine links behaves like a smooth rope, and a chain with very coarse links hands energy on one link at a time, and only a chain in between gives the pulse room to sharpen. Whatever the true equations do, a statement about them has to survive the limit of fine links, and in that limit this model returns to the textbook value.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>First front against the one-third law at λ = 2</td>
+<td>died, the front has its own steepness 0.35346</td>
+<td><code>viscosity_ruler.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Front steepness θ at seventeen shell ratios from 1.02 to 4</td>
+<td>near 1/3 at 1.02, lowest 0.241 at 1.25, crosses 1/3 near 1.876, 0.549 at 4</td>
+<td><code>viscosity_ruler.py</code>, <code>front_universality.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Front steepness by an explicit integrator with no scaling, window or restarted clock</td>
+<td>survived, five figures at λ = 1.25 and 1.5, three figures at 2 and 2.83 on short models</td>
+<td><code>independent_front_check.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Limit of fine links by hand, first order in ln λ</td>
+<td>derived, the model becomes a wave equation for w = a λ^(j/3) and θ is exactly 1/3 until the wave breaks</td>
+<td>this page</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Front steepness from four different starting states</td>
+<td>survived, the same to within one unit in the fifth figure</td>
+<td><code>front_universality.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>The statement that the threshold keeps rising as the shell ratio falls toward 1</td>
+<td>died, the threshold peaks at 0.3794 near λ = 1.25 and returns to 1/3</td>
+<td><code>front_universality.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A statement that the band of raised thresholds reaches smoothly down to λ = 1.05</td>
+<td>died, a fine scan of 114 shell ratios finds a sawtooth, with θ = 0.377 at 1.06, a main band from 1.078 to 1.876 and a narrow second band from about 1.045 to 1.0575</td>
+<td><code>steepness_curve.py</code>, <code>near_one.py</code>, <code>steepness_curve.png</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Front steepness at λ = 1.01 and 1.02 with 3,000 shells</td>
+<td>0.33333, the value derived by hand for fine links</td>
+<td><code>near_one.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Front outruns friction exactly below α = (1 − θ)/2, at λ = 1.2, 1.5 and 1.7</td>
+<td>survived, runs through all shells below and stops above at the predicted rate</td>
+<td><code>above_one_third.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Blow-up above α = 1/3 at λ = 1.2, 1.5 and 1.7</td>
+<td>found in the model of finite size, arrival times agree to ten figures</td>
+<td><code>above_one_third.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Thresholds against the proved results (blow-up below 1/3, smooth from 2/5)</td>
+<td>no contradiction, largest threshold 0.3794</td>
+<td>both</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Eight key rows at λ = 1.2, 1.5 and 1.7 under a tolerance of 1e-10 and under a wider window of shells</td>
+<td>survived, the same stopping shells and the same arrival times to nine figures</td>
+<td><code>robustness.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>The same check on two rows at λ = 2 near α = 1/3</td>
+<td>failed, the stop moves from 356 to 388 with the window, so those rows are rough</td>
+<td><code>robustness.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Direct test at λ = 1.25, where the predicted threshold peaks at 0.3794</td>
+<td>survived, runs through 1,000 shells up to α = 0.3744 and stops at 0.3994</td>
+<td><code>above_one_third.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A stop at shell 112 for λ = 2, α = 0.32</td>
+<td>died, the solver had given up and a second solver carries the front on</td>
+<td><code>viscosity_ruler.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>The critical setting α = 1/3 at λ = 2</td>
+<td>not decided by this run</td>
+<td>both</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The page touches the dimension dial of conjectures 011 and 019, the list of famous problems through Navier-Stokes, and the idea of a marginal setting that runs through conjectures 015, 016 and 019.</p>
+<h2>Prior work</h2>
+<p>The dyadic model is Katz and Pavlović (2005), after Desnyanskiy and Novikov (1974). Blow-up below 1/3 is Cheskidov, "Blow-up in finite time for the dyadic model of the Navier-Stokes equations", arXiv math/0601074. Smoothness from 2/5 is Barbato, Morandin and Romito (2011). The survey "Dyadic models for fluid equations", arXiv 2209.10203, describes the gap between 1/3 and 2/5. The theorem for shell ratios above 2^(3/2) is Zhang, "Sharp regularity thresholds for viscous Katz-Pavlović dyadic models", arXiv 2609.21312, read on 2026-12-21 through a summary and not line by line. Self-similar blow-up with its own scaling exponent in other shell models is Dombre and Gilson (1998) and Mailybaev (2012 and 2013), recalled from memory. The averaged Navier-Stokes blow-up is Tao (2016). A search on 2026-12-21 for the dependence of the viscous threshold on the shell ratio found nothing, and a search that short does not show that nothing exists.</p>
+</article>
+<footer>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The logic dial is the addition dial · Apocryphics</title>
+<meta name="description" content="The logic dial is the addition dial, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/031/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 031</span></nav>
+</header>
+<section class="head">
+  <p class="plate">Plate 031. A conjecture on an established core, read by one reader.</p>
+  <h1>The logic dial is the addition dial</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 031 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>A forecaster says there is a 70 percent chance of rain tomorrow and a 70 percent chance of wind. The chance of rain and wind together depends on how the two are tied. If they always arrive together it is 70 percent. If they have nothing to do with each other it is 49 percent. If they avoid each other as much as they can, it is 40 percent.</p>
+<h2>The question</h2>
+<p>Ordinary logic treats the word and as one fixed rule. The forecaster's three answers show that when statements can be partly true, the word and has a dial behind it. This project already had a dial for addition, in conjecture 017, and a page about how the shape of time changes logic, conjecture 020. The page asked whether the dial behind the word and is one of the dials the project already owns.</p>
+<h2>What was found</h2>
+<p>It is, as far as the computer checks go. A mathematician named Frank wrote down the whole family of rules for and in 1979, and the page found that his family is ordinary multiplication carried out on the same bent ruler that conjecture 017 uses for addition.</p>
+<p>The forecaster's three answers are the two ends and the middle of the dial, and each one is a logic with a name. At the end where rain and wind always arrive together, saying a thing twice is the same as saying it once, as in everyday reasoning. At the other end the old rule that every statement is either true or false holds perfectly, and saying a thing twice makes it weaker.</p>
+<p>The dial obeys a strict budget. However it is set, the truth of rain and wind plus the truth of rain or wind equals the two forecasts added together. A second budget follows from the first. Whatever amount the rule that every statement is true or false falls short, a statement and its opposite are allowed to be true together by exactly that amount. The computer confirmed both budgets at every setting tried, to at least thirteen digits.</p>
+<p>With four forecasts tied in a ring, the dial can be turned so far that no single tomorrow fits all four ties. The last setting where one tomorrow still fits is exactly the classical limit of the entanglement test in conjecture 003.</p>
+<p>The same budget turned up on the adding side. Conjecture 005 says that one plus one has no last answer. The computer found that the answers come in pairs, 3 with minus 1, 2 with 0, and so on without end, and that every pair adds up to 2.</p>
+<p>A last check asked whether the two dials are truly one or only look alike. They are one. Every setting of the dial for and turned out to be a single old rule, published by Łukasiewicz about a century ago, done in the bent arithmetic of that same setting. The computer confirmed it to fourteen digits, and to nine at the most extreme setting tried.</p>
+<p>One reading did not survive its test. It said that one end of the dial is the logic of a world where everyone shares one clock. The check found that every setting of the dial keeps the five laws that mark that logic, because truth measured as a single number between 0 and 1 always obeys the law that sets that world apart. The one end is special only in that repeating a fact changes nothing there. A world with a speed limit breaks that law, so no single number can serve as its measure of truth.</p>
+<h2>How sure anyone can be</h2>
+<p>Frank's family and the three named logics are published mathematics, and the checks here agree with them to machine precision. That the family sits on this project's addition dial is computed. One end of the dial is the same logic that conjecture 020 found for a world where signals arrive at once, and the two definitions were compared and match. What that match means for physics is a reading and has not been reviewed.</p>
+<h2>What would prove it wrong</h2>
+<p>The idea that the two dials are one dies if the bent ruler here cannot be matched to the ruler of conjecture 017 by anything deeper than their shared shape. The cheapest test is to ask whether one setting of the dial fixes both the rule for adding and the rule for and in a single worked example.</p>
+<h2>Why it might matter</h2>
+<p>Theo's idea is that one plus one has several answers. This page finds the same freedom one level down, in the word and. Three schools of logic that have argued for a century are three settings of one dial, the dial is the one that already bends addition, and at every setting a budget is kept. If the tie between two statements is the same dial as the rule of chance in quantum physics, which the page has not tested, then logic, arithmetic and chance would be one adjustable thing.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on an established core, unreviewed, last tested on 2026-12-22. The family of logics in this page is Frank's, published in 1979. The identities were recomputed with <code>logic_dial.py</code>, and the reading that joins the family to conjectures 005, 017 and 020 is this page's.</p>
+<h2>The picture first</h2>
+<p>A forecaster says there is a 70% chance of rain tomorrow and a 70% chance of wind. The chance of rain and wind together is not settled by those two numbers. If rain and wind always arrive together it is 70%. If they have nothing to do with each other it is 49%. If they avoid each other as much as two 70% chances can, it is 40%. The word and has a dial behind it, and the dial says how the two statements are tied. This page shows that the dial is the addition dial of conjecture 017 on the same exponential ruler, that it carries a fixed total of the kind conjecture 005 conjectured, and that the logic conjecture 020 found for a universe with one line of time sits at one of its ends.</p>
+<h2>The claim</h2>
+<p>Frank's family of rules for and, and_s(x, y) = log_s(1 + (s^x − 1)(s^y − 1)/(s − 1)), is computed here to be plain multiplication on the ruler u(x) = (e^(x/h) − 1)/(e^(1/h) − 1) with s = e^(1/h), which is the ruler of conjecture 017's addition dial. At one end of the dial the rule is the smaller of the two values, the logic of Gödel and Dummett, in which repeating a fact adds nothing. In the middle the rule is the product, the logic of independent chances. At the other end the rule is Łukasiewicz's, in which the law of excluded middle holds and repeating a fact costs something. At every setting and plus or equals x plus y, and the amount by which excluded middle fails equals the truth that a contradiction keeps. The dial of logic is therefore conjectured to be the dial of addition read on truth values, and ordinary two-valued logic is conjectured to be the special case in which the dial cannot be seen because every value is 0 or 1.</p>
+<h2>What it bends</h2>
+<p>The page bends the law of excluded middle and the rule that a fact stated twice is the same as a fact stated once, whose nodes in the atlas are Excluded middle and Counting. Conjecture 020 bent logic along one ladder, the one between ordinary logic and the careful kind. The guess was that a second direction exists in which having a fact twice differs from having it once, and that ordinary logic is the merging end of the addition dial. This page finds that direction in print and checks the guess.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ln s = 1/h, how the two statements are tied</td>
+<td>not visible in two-valued logic</td>
+<td>from −500 to +500, both ends reached to machine precision</td>
+<td>complex settings, where the truth of and would carry a phase</td>
+</tr>
+<tr>
+<td>Truth values</td>
+<td>0 and 1 only</td>
+<td>every value from 0 to 1</td>
+<td>values outside 0 to 1, which quantum theory's negative quasi-chances would need</td>
+</tr>
+<tr>
+<td>Number of statements tied in a ring</td>
+<td>2</td>
+<td>4</td>
+<td>longer rings, as in conjecture 029</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How far it goes</h2>
+<p>The dial has two ends and both are reached, so the family itself is closed. Frank proved that these rules, together with mixtures built by gluing them along the diagonal, are the only rules for and that keep the fixed total, and that statement is recalled from the title and abstract of his paper and was not checked line by line. What does not stop is the number of statements. With four statements tied in a ring the dial can be set so that no single world holds all four, and that is where the page meets conjecture 003.</p>
+<h2>What was computed</h2>
+<p>On a grid of 101 by 101 truth values the rule at ln s = −500 equals the smaller value, the rule at 0 equals the product and the rule at +500 equals max(0, x + y − 1), each to machine precision. At ln s = −3 and +2 the rule equals multiplication on the ruler of conjecture 017 to 3 × 10⁻¹⁶.</p>
+<p>The fixed total holds at every setting tried, with or defined from and by swapping true and false.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rule for and</th>
+<th>Largest value of and + or − x − y on the grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frank at seven settings from −500 to +500</td>
+<td>5 × 10⁻¹⁴ or smaller</td>
+</tr>
+<tr>
+<td>Hamacher, xy/(x + y − xy)</td>
+<td>0.044</td>
+</tr>
+<tr>
+<td>Einstein, xy/(1 + (1 − x)(1 − y))</td>
+<td>0.011</td>
+</tr>
+<tr>
+<td>Yager with p = 2</td>
+<td>0.170</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixed total is the school rule that the chance of A or B is the chance of A plus the chance of B minus the chance of both, and the three rules outside the family break it.</p>
+<p>Excluded middle says that x or not x is fully true. At x = 1/2 the amount missing from full truth and the truth held by x and not x are computed to be the same number at every setting.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ln s</th>
+<th>Excluded middle is short by</th>
+<th>The contradiction holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−500</td>
+<td>0.500000</td>
+<td>0.500000</td>
+</tr>
+<tr>
+<td>−8</td>
+<td>0.415625</td>
+<td>0.415625</td>
+</tr>
+<tr>
+<td>−1</td>
+<td>0.280930</td>
+<td>0.280930</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.250000</td>
+<td>0.250000</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>0.219070</td>
+<td>0.219070</td>
+</tr>
+<tr>
+<td>+8</td>
+<td>0.084375</td>
+<td>0.084375</td>
+</tr>
+<tr>
+<td>+500</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Over the whole grid the two columns agree to 6 × 10⁻¹⁷. A logic on this dial cannot lose some of excluded middle without tolerating exactly that much contradiction.</p>
+<p>Repeating a fact gives the forecaster's three numbers. The value of x and x at x = 0.7 is 0.700000 at ln s = −500, 0.490000 at 0 and 0.400000 at +500. The end where repeating changes nothing is the Gödel and Dummett end, and it is the only setting where it changes nothing.</p>
+<p>Four statements A0, A1, B0 and B1, each true half the time, were tied in a ring with three pairs at one setting and the fourth pair at the mirror setting. A linear programme then asked whether one table of all sixteen combinations can reproduce the four pair tables.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ln s</th>
+<th>Score in the units of conjecture 003</th>
+<th>One world exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>−4</td>
+<td>1.735</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>−4.8</td>
+<td>1.979</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>−4.9</td>
+<td>2.007</td>
+<td>no</td>
+</tr>
+<tr>
+<td>−9.3387</td>
+<td>2.828</td>
+<td>no</td>
+</tr>
+<tr>
+<td>−500</td>
+<td>4.000</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last setting at which the four statements share one world is ln s = −4.875023, where the score is exactly 2, the classical ceiling. The quantum ceiling 2√2 sits at ln s = −9.338730. The largest score, 4, is three pairs tied at the Gödel and Dummett end and one pair at the Łukasiewicz end.</p>
+<h3>One setting fixes both rules</h3>
+<p>The test of the claim asked for one worked example in which a single setting fixes both the rule for adding and the rule for and. The example exists and it covers the whole family. Write a′ for a counted from zero in the bent arithmetic of setting h, which is a′ = h ln(e^(a/h) − 1). Then Frank's rule at the setting ln s = 1/h is</p>
+<p>and(x, y) = 0 ⊕ (x′ + y′ − 1′),</p>
+<p>where ⊕ is the bent sum of conjecture 017 at the same h. The rule inside the bracket is the rule x + y − 1 of Łukasiewicz. Over 500 random pairs at each of eight settings the two sides agree to fourteen digits, and to nine at the most extreme setting tried.</p>
+<p>Frank's whole family is therefore one rule, the rule of Łukasiewicz, read in the arithmetic of each setting of the addition dial. At the strict end of the dial the bent sum is the larger of its two terms and the formula becomes the larger of 0 and x + y − 1, cut-off included. The logic dial and the addition dial are one dial in this exact sense, and the weaker statement that they share a ruler is replaced by it.</p>
+<h3>What the one dial carries across, and what it does not</h3>
+<p>Conjecture 018 showed that the exponent dial of conjecture 016 is the addition dial at h = 1/p. The identity above adds the logic dial at ln s = 1/h, so the three settings are tied by ln s = p = 1/h, and the chance rule of quantum theory, p = 2, sits at s = e² on Frank's dial. Conjecture 032 reads the same number as an angle, π p.</p>
+<p>One thing fails to cross. The ring of four statements on this page reaches the score 2√2 at ln s = −9.339, while the Bell game of conjecture 016 reaches 2√2 at p = 2. The dials are one dial as arithmetic, and the two games built on it are different games, because the ring scores truth values of statements and the Bell game scores chances of outcomes. A game that both pages can play with one setting is still wanted, and this page records the mismatch as a failed check with that shadow.</p>
+<h3>The five laws of conjecture 020 at every setting</h3>
+<p>Conjecture 020 sorts worlds by which of five laws of logic they keep. The script tests those five laws at seven settings of this dial, with "p gives q" read in the standard way for such rules, as the largest truth value that the rule for and can combine with p without exceeding q.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>excluded middle</th>
+<th>line law</th>
+<th>weak excluded middle</th>
+<th>Kreisel and Putnam</th>
+<th>Scott</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tight end</td>
+<td>fails</td>
+<td>holds</td>
+<td>holds</td>
+<td>holds</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>ln s = −8, −1, 0, 2 and 8</td>
+<td>fails</td>
+<td>holds</td>
+<td>holds</td>
+<td>holds</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>loose end</td>
+<td>fails</td>
+<td>holds</td>
+<td>fails</td>
+<td>holds</td>
+<td>holds</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every setting short of the loose end keeps exactly the laws of conjecture 020's world with one clock for everyone. The loose end keeps the line law and loses weak excluded middle, and no shape of time in conjecture 020's table does that. In that table a world loses the line law before it loses weak excluded middle.</p>
+<p>One reading was that the tight end alone is the logic of the one-clock world, and its test was that the reading dies if any other setting obeys the line law. Every setting obeys it. The cause is known and is recalled here from Hájek's work on such logics, that truth values which lie on a line always satisfy the line law, whatever the rule for and. The reading died by that test, and what replaces it is stronger in one direction and weaker in another. The whole dial, and not one end of it, lives in the one-clock row as far as these five laws can tell. The tight end is still the only setting at which repeating a fact changes nothing, so it is still the only setting that is the one-clock logic in full, and the other settings share its five laws while differing in the rule for and itself. And no setting of any dial of this kind can describe a world with light cones, a horizon or an open future, because those worlds break the line law and a single number of truth between 0 and 1 cannot. Such a world needs truth values that fork. Conjecture 037 finds that a degree of truth which may rise with time already forks, so the need is met by putting this dial on a clock.</p>
+<h3>The same budget on the addition dial</h3>
+<p>The addition dial of conjecture 017 carries a fixed total as well, and the total is the same budget that the logic dial keeps. The bent sum of a and b at setting h and the bent sum at the mirror setting −h add up to a + b at every real setting, to fifteen digits over 2,000 random trials. For one plus one the pairs are 3 with −1, 2 with 0, 5.852 with −3.852 and 1.139 with 0.861, and each pair adds to 2. At a complex setting the pair adds to a + b plus a whole number of steps of 2πih, which is the ladder that conjecture 005 found.</p>
+<p>The answers to one plus one therefore come in pairs, and although no single answer is the last one, every pair of answers still counts to two.</p>
+<h2>What it springs back to</h2>
+<p>When every truth value is 0 or 1 all settings give the same table, the table of ordinary logic. In the middle of the dial the rule is the product rule for independent events.</p>
+<h2>What would snap it</h2>
+<p>Conjecture 020 defines its line law as "p gives q, or q gives p", which is Dummett's axiom, and the logic that adds that axiom to the careful kind of logic is the Gödel and Dummett logic at the end of this dial. Conjecture 020 computed that a finite speed of light removes the line law. The reading that the tight end of this dial alone is the logic of a world in which signals arrive at once was to die if a setting other than that end obeyed the line law, and it died, as the section on the five laws records. The claim that the two dials are one survived its test, as the section on one setting records. It would still die if the identity there turned out to hold for some family of rules that has nothing to do with the addition dial, because the identity would then say nothing.</p>
+<h2>Shadows</h2>
+<p>On conjecture 017 no setting names a different single-answer arithmetic, because every setting of its dial is ordinary arithmetic on another ruler. The same sentence is true here, since every setting of the logic dial is ordinary multiplication on another ruler, and here it kills nothing. Three logics that philosophers treat as rivals are one operation seen on three rulers, and the differences between them are real differences in what can be proved. What that result on 017 was pointing at is that a change of ruler is harmless for one operation and is not harmless for two, because and, or and not have to share the ruler.</p>
+<h2>Under investigation</h2>
+<p>Statisticians know Frank's family under another name, as a family of copulas, the rules that say how two chances are tied, and its two ends are the Fréchet bounds, a statement recalled from memory. Pitowsky showed that Bell's inequalities are Boole's old conditions for a set of chances to come from one world, also recalled from memory. The ring test above repeats that fact on the dial. The setting ln s = −9.3387 for the quantum ceiling is a computed number with no meaning attached yet, and its ratio to the classical setting, 1.9156, matches nothing the project knows.</p>
+<p>The setting of the dial is 1/h, and conjecture 018 identified 1/h with the exponent p of the rule of chance. Whether the tie between two statements and the exponent of chance are one dial is the question this page leaves open.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Ends and middle of Frank's family against the three named logics</td>
+<td>survived to machine precision</td>
+<td><code>logic_dial.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Frank's rule as multiplication on the ruler of 017</td>
+<td>survived to 3 × 10⁻¹⁶</td>
+<td><code>logic_dial.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Fixed total and + or = x + y at seven settings, and for three rules outside the family</td>
+<td>survived inside the family, broken outside by 0.011 to 0.170</td>
+<td><code>logic_dial.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Shortfall of excluded middle against truth of the contradiction</td>
+<td>survived, equal at every setting</td>
+<td><code>logic_dial.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The guess that ordinary logic is the merging end of the addition dial</td>
+<td>grew, repeating a fact changes nothing only at the Gödel and Dummett end</td>
+<td><code>logic_dial.py</code> part 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Conjecture 020's line law against Dummett's axiom</td>
+<td>survived, the two are the same sentence, so the tight end of the dial is 020's logic without light cones</td>
+<td>conjecture 020, line law defined in its table of laws</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>A fixed total on the addition dial of 017</td>
+<td>survived, the bent sum and its mirror add to a + b at every real setting, and to a + b plus whole ladder steps at complex settings</td>
+<td><code>logic_dial.py</code> part 6</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>One setting fixing both the rule for adding and the rule for and</td>
+<td>survived, Frank's rule is x + y − 1 counted from zero in the bent arithmetic of the same setting, to fourteen digits, and to nine at the most extreme setting</td>
+<td><code>logic_dial.py</code> part 7</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The score 2√2 falling at the same setting on the logic dial and on the exponent dial, under ln s = p</td>
+<td>died, −9.339 against 2; the two games are different games on one dial</td>
+<td><code>logic_dial.py</code> part 4 and conjecture 016</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The reading that the tight end alone is the logic of the one-clock world, by its own test</td>
+<td>died, the line law holds at every setting; shadow: the whole dial sits in the one-clock row, the loose end leaves conjecture 020's table, and worlds with light cones need truth values that fork</td>
+<td><code>logic_dial.py</code> part 8</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Four statements in a ring</td>
+<td>computed, one world exists up to ln s = −4.875023 and score 2</td>
+<td><code>logic_dial.py</code> part 5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>Excluded middle, Counting, Addition dial (017), One plus one (005), Far future sets the logic (020), Classical ceiling 2, Quantum ceiling 2 sqrt 2.</p>
+<h2>Prior work</h2>
+<p>Frank (1979), "On the simultaneous associativity of F(x, y) and x + y − F(x, y)", Aequationes Mathematicae 19, found on 2026-12-22 by title. The three named logics and their rules for and are textbook in many-valued logic. The join to the addition dial, to the fixed total of conjecture 005 and to the far-future logic of conjecture 020 was not searched for in print.</p>
+<p>A search on 2026-12-22 found a paper titled Tropical linear algebra with the Lukasiewicz T-norm (arXiv 1408.6774), of which only the title was read, so a tie between the arithmetic of conjecture 017 and one end of this dial is already in print in some form.</p>
+</article>
+<footer>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

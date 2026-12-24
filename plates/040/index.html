@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One plus one is two only on a line · Apocryphics</title>
+<meta name="description" content="One plus one is two only on a line, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/040/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 040</span></nav>
+</header>
+<section class="head">
+  <p class="plate">Plate 040. A reading on published mathematics, read by one reader.</p>
+  <h1>One plus one is two only on a line</h1>
+  <p class="door">This plate has a live dial. <a href="/">Drag the 2 on the front door</a> to turn it.</p>
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 040 without the mathematics. The examples were computed on 2026-12-22. The mathematics behind them is more than a century old, and the way it is read here is this project's own.</p>
+<h2>A picture from ordinary life</h2>
+<p>Take a rubber stamp and press it at every point of a patch of paper, without turning it. The inked region is bigger than the patch and bigger than the stamp. Mathematicians call that region the sum of the two shapes.</p>
+<h2>The question</h2>
+<p>Theo's idea is that one plus one has several answers, with dimensions and relations among them, and conjecture 005 of this project follows that idea. The question here was whether there is a plain setting in which that is simply true.</p>
+<h2>What was found</h2>
+<p>There is, and it is old. If the two ones are lengths on a line, the stamp always inks two. If they are flat shapes of area one, the stamp inks at least four, and how much more depends on how the two shapes sit to each other. Two identical squares give four. Turn one of them an eighth of a turn and they give 4.83. A triangle and the same triangle upside down give six. Two thin strips laid across each other give as much as anyone likes, and the computer reached ten thousand.</p>
+<p>So in the plane, one plus one is two, plus twice a number that describes the relation between the two things. That number belongs to the pair and to neither thing alone. In space the least answer is eight, and in general it is two multiplied by itself once for each dimension.</p>
+<h2>How sure anyone can be</h2>
+<p>The mathematics is settled. What is offered here is a way of reading it. One plus one equals two is the special case of things that have a size and no shape, so that no two of them can stand in any relation.</p>
+<h2>What would prove it wrong</h2>
+<p>Nothing can overturn the mathematics. The reading would be worthless if it turned out to add nothing to what conjecture 005 already says.</p>
+<h2>Why it might matter</h2>
+<p>Physics is full of quantities that do not add simply, such as the strengths of two waves, which can sum to anything from nothing to four times one of them. Waves and shapes turn out to follow the same formula, with waves giving the answers up to four and shapes the answers from four upward. A project about bending arithmetic may find that the bend was already there in any world with more than one dimension.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is a reading on published mathematics, with examples computed on 2026-12-22 by <code>sum_of_shapes.py</code>. The sum of shapes is Minkowski's, the least value is the theorem of Brunn and Minkowski, and the relation term is Minkowski's mixed volume, all textbook and recalled here from memory. The largest relation of a shape with its own upside-down copy is a theorem of Rogers and Shephard, also recalled. What is this project's own is the reading of conjecture 005 through them and the joins to other pages, and nobody outside the project has checked either.</p>
+<h2>The picture first</h2>
+<p>A rubber stamp has a face of some shape. Press it at every point of a patch of paper, without turning it, and the inked region is larger than the patch and larger than the stamp. A stamp one inch long pressed along a line one inch long inks two inches. A square stamp of one square inch pressed all over a square patch of one square inch inks four. Turn the stamp an eighth of a turn first and it inks 4.83. Nothing about the stamp or the patch changed except how they sit to each other.</p>
+<h2>The claim</h2>
+<p>Theo's idea is that one plus one has several answers, with dimensions and relations among them, and conjecture 005 holds that there is no last answer. This page takes the words dimension and relation literally. Let the two ones be shapes of size 1, and let adding mean the stamp, which is the standard way to add shapes.</p>
+<p>On a line the answer is always 2. Every stretch of length 1 is a copy of every other, and there is nothing for two of them to disagree about.</p>
+<p>In the plane the answer is 2 plus twice a number that belongs to the pair and to neither shape alone. That number, the mixed area, is 1 when the shapes are copies of each other the same way up, and larger otherwise, and it has no ceiling. The computed answers below run from 4 to 10,002.</p>
+<p>In d dimensions the least answer is 2 to the power d, and it is reached only by copies. The rule that gives the least answer, the d-th power of the sum of the d-th roots, has a value at every d, whole, fractional or negative, so every positive number is the answer to one plus one at exactly one dimension.</p>
+<p>The conjecture is the reading. Ordinary arithmetic is the arithmetic of things with one dimension and no shape. One plus one equals two is the one case in which the things added cannot stand in any relation to each other, and that is why it has one answer.</p>
+<h2>What it bends</h2>
+<p>It bends the assumption inside 1 + 1 = 2 that the things added have a size and nothing else.</p>
+<h2>The dials</h2>
+<p>There are two. The dimension d sets the least answer. The relation between the two shapes, their mixed volume, sets how far above the least the answer lies, and it has as many settings as there are pairs of shapes.</p>
+<h2>How far it goes</h2>
+<p>The dimension runs over all real numbers in the rule for copies. The relation runs from 1 upward without limit in any dimension from 2 up. Complex dimensions and the subtraction of shapes are not treated.</p>
+<h2>What was computed</h2>
+<h3>In the plane</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Pair of shapes, each of area 1</th>
+<th>1 + 1</th>
+<th>Relation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a square and the same square</td>
+<td>4.00000</td>
+<td>1.00000</td>
+</tr>
+<tr>
+<td>a square and a square turned 15°</td>
+<td>4.44949</td>
+<td>1.22474</td>
+</tr>
+<tr>
+<td>a square and a square turned 45°</td>
+<td>4.82843</td>
+<td>1.41421</td>
+</tr>
+<tr>
+<td>a disc and a disc</td>
+<td>4.00000</td>
+<td>1.00000</td>
+</tr>
+<tr>
+<td>a disc and a square</td>
+<td>4.25677</td>
+<td>1.12839</td>
+</tr>
+<tr>
+<td>a triangle and the same triangle</td>
+<td>4.00000</td>
+<td>1.00000</td>
+</tr>
+<tr>
+<td>a triangle and the triangle upside down</td>
+<td>6.00000</td>
+<td>2.00000</td>
+</tr>
+<tr>
+<td>a strip 2 by 1/2 and the same strip across it</td>
+<td>6.25000</td>
+<td>2.12500</td>
+</tr>
+<tr>
+<td>a strip 10 by 1/10 and the same strip across it</td>
+<td>102.01000</td>
+<td>50.00500</td>
+</tr>
+<tr>
+<td>a strip 100 by 1/100 and the same strip across it</td>
+<td>10002.0001</td>
+<td>5000.00005</td>
+</tr>
+</tbody>
+</table></div>
+<p>The square turned 45° gives 2 + 2√2. The √2 is the same one that sets the quantum ceiling of conjecture 016, and here its source is plain, the width of a unit square seen along its diagonal. The triangle and its upside-down copy make a hexagon of area 6, and the theorem of Rogers and Shephard says that no shape has a larger relation with its own upside-down copy than the triangle.</p>
+<h3>In space</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Pair of bodies, each of volume 1</th>
+<th>1 + 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a cube and the same cube</td>
+<td>8.0000</td>
+</tr>
+<tr>
+<td>a cube and a cube turned 45° about one edge</td>
+<td>9.6569</td>
+</tr>
+<tr>
+<td>a cube and a cube turned about two directions</td>
+<td>11.5585</td>
+</tr>
+<tr>
+<td>a ball and a ball</td>
+<td>7.98, from balls of 4,000 corners, against an exact 8</td>
+</tr>
+<tr>
+<td>a rod 4 by 1/2 by 1/2 and the same rod pointing another way</td>
+<td>20.2500</td>
+</tr>
+<tr>
+<td>that rod and a plate 4 by 4 by 1/16 across it</td>
+<td>82.2656</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Every dimension</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>d</th>
+<th>1 + 1 for copies</th>
+<th>Where the project has met the number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−1</td>
+<td>1/2</td>
+<td>two equal resistors side by side</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>adding changes nothing, as at the merging end of conjecture 017's dial</td>
+</tr>
+<tr>
+<td>1/2</td>
+<td>√2</td>
+<td>the sum of two unit arrows at right angles</td>
+</tr>
+<tr>
+<td>0.6942</td>
+<td>1.61803</td>
+<td>the golden ratio on conjecture 005's ladder</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>counting</td>
+</tr>
+<tr>
+<td>1.5850</td>
+<td>3</td>
+<td>Sierpinski's triangle, which doubled in width is three copies of itself</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>areas, and two equal waves in step</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>volumes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The row at 1.585 is not only a formula. Sierpinski's triangle has that dimension, and it is a real object in which doubling makes three.</p>
+<h3>Waves and shapes on one scale</h3>
+<p>In the plane both waves and shapes obey 1 + 1 = 2 + 2c. For two waves of strength 1, c is the cosine of the angle between their phases and lies between −1 and 1, so the answers run from 0 to 4. They are 0, 1, 2, 3 and 4 at phase angles of 180°, 120°, 90°, 60° and 0°. For two shapes c is the mixed area and lies from 1 upward, so the answers run from 4 upward. The two ranges meet at 4, where the waves are in step and the shapes are copies.</p>
+<h2>What it springs back to</h2>
+<p>On a line the page is ordinary addition. For copies it is the rule of conjectures 016 and 018, with their exponent p read as the dimension d.</p>
+<h2>What would snap it</h2>
+<p>The mathematics is published and will not snap. The reading would be empty if the relation term added nothing that conjecture 005's dials do not already have. It would be wrong if a pair of shapes on a line could sum to anything but 2, or if a fair way of adding shapes exists in which copies in the plane do not give 4.</p>
+<h2>Shadows</h2>
+<p>Conjecture 005 listed prices, one law of arithmetic given up for each answer other than 2. Here no law is given up. The sum of shapes is commutative and associative and has a zero. What is given up is the idea that a number can stand for a thing. Two things of size 1 need a third number to say what they make together, and with three things there are more.</p>
+<h2>Under investigation</h2>
+<p>Conjecture 016 makes chance the p-th power of an amplitude and finds p = 2 in nature. On this page p = 2 is the rule for areas. A complex amplitude is a point in a plane, and the chance is the area of the disc that reaches from the centre to that point, up to a fixed factor. Conjecture 039 turned the count of real numbers in an amplitude from 1 through 2 to 4. The lead was that the exponent of the chance rule and that count are one number, the dimension of the space the amplitude lives in.</p>
+<p>The lead was tested against two published facts and died. The first, recalled from Aaronson's essay on quantum theory as an island, is that only the exponent 2 allows smooth changes of a state that keep the total chance fixed, and that holds whatever number system the amplitudes use. The second is computed on conjecture 039's page, that a whole is fully read through its parts only when the count is 0 or 2. So the exponent is pinned at 2 for every count, and the count is pinned at 0 or 2 for a different reason. The two dials are separate, and they cross at one point where both conditions hold with amplitudes present, exponent 2 and count 2, which is quantum theory. Ordinary chance sits at count 0 with exponent 1. The shadow is a map with two dials and two marked points, in place of the single diagonal the lead had hoped for.</p>
+<p>The answers 0 to 4 for waves and 4 upward for shapes meet at one point. Whether some object passes smoothly from one range to the other, with a relation that is a phase below 1 and a mixed area above it, is open. Conjecture 041 answers it. The journey of two legs does it, with a turn in space giving the wave answers and a turn in time giving the crossed strips of this page, which are the two legs of the twins' trip in relativity.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>The lead that the chance rule's exponent equals the count of real numbers in an amplitude</td>
+<td>died against two facts, the exponent is 2 at every count and the count is 0 or 2 for its own reason; shadow: two dials that cross at quantum theory</td>
+<td>conjecture 039, <code>number_dial.py</code> part 5</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Sums of fourteen pairs of plane shapes of area 1</td>
+<td>computed, least 4 for copies, 2 + 2√2 for a square and its eighth-turn, 6 for a triangle and its upside-down copy, no ceiling for crossed strips</td>
+<td><code>sum_of_shapes.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Sums of six pairs of bodies of volume 1</td>
+<td>computed, least 8 for copies, 82.27 for a rod and a plate</td>
+<td><code>sum_of_shapes.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The rule for copies at eight dimensions</td>
+<td>computed, every positive answer has one dimension</td>
+<td><code>sum_of_shapes.py</code> part 4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The nodes are the sum of shapes and the mixed volume. The edges run to conjecture 005 as a reading of it, to conjectures 016 and 018 through the exponent, to conjecture 017 through the merging end, and to conjectures 035 and 039 through the dimension.</p>
+<h2>Prior work</h2>
+<p>Minkowski's sum, the theorem of Brunn and Minkowski, mixed volumes and the theorem of Rogers and Shephard are standard, and Schneider's book on convex bodies is the usual reference, recalled from memory. This page adds no mathematics to them.</p>
+</article>
+<footer>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

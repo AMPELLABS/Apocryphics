@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The far future sets the logic · Apocryphics</title>
+<meta name="description" content="The far future sets the logic, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/020/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 020</span></nav>
+</header>
+<section class="head">
+  <p class="plate">Plate 020. A conjecture on a computed core, one published theorem and one unreviewed proof.</p>
+  <h1>The far future sets the logic</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 020 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Two friends part at a railway station. Each one will learn things on the journey, and they promise to compare notes whenever their lines meet again. Nothing a friend learns is ever forgotten, and news can only travel along the rails.</p>
+<h2>The question</h2>
+<p>Most people take it for granted that every statement is either true or false. Logicians call that rule excluded middle, and some careful kinds of mathematics do without it. The project asked whether the layout of the railway decides how much of that rule the two friends can rely on, when a statement only counts as settled once somebody has learned the answer.</p>
+<h2>What was found</h2>
+<p>A computer program tested small railways of five kinds, and every yes and no in the results was checked exhaustively by the program.</p>
+<p>On a railway with a single station and no travel, the whole rule holds. On a single line where everyone rides the same train, a weaker rule holds, which says that of any two discoveries one comes first. That is the world of Isaac Newton's single clock.</p>
+<p>When news travels at a limited speed, as light does, the friends can be out of each other's reach for a while, and the rule about which discovery comes first fails. One piece of the old rule still stands. Any question is either one that nobody down the line will ever answer, or one that can never be ruled out for anybody. That piece stands because on this railway any two lines always meet again somewhere ahead. A logician named Robert Goldblatt proved the same thing for real spacetime in 1980.</p>
+<p>The last piece fails when lines can run apart forever. Our universe appears to be of that kind, because its expansion is speeding up and distant regions are carried out of each other's reach for good. The inside of a black hole is of that kind as well. On every such railway the program tested, a question can be answerable on one line and forever unanswerable on another, with no meeting ahead to settle it.</p>
+<p>The project conjectures that the far end of the railway decides everything. A railway whose lines all end at one final station keeps the last piece of the rule, and a railway whose lines fan out to a smooth, endless row of separate end stations is conjectured to keep none of it.</p>
+<p>One more result came out of the same program. When the row of end stations is made of a limited number of separate platforms, a thin sliver of the rule survived in every case tested, from 2 platforms to 9 in a row and for platforms laid out in a square. Logicians have a ladder that measures how much of the rule is left, and every such railway stopped on the same rung, the fifth, however many platforms it had. A railway that keeps forking never stops on any rung. The fifth rung turned out to have a plain meaning, which the project derived and then confirmed on 406 small railways. A railway stops there exactly when a traveller can stay undecided between two end platforms until the very last switch.</p>
+<p>Railways with a loop of track were tested as well. Travellers going round a loop share all their news, so a loop behaves like a single station, and a loop at the far end of the railway gives back the piece of the rule that the fanning lines took away.</p>
+<h2>How sure anyone can be</h2>
+<p>The small railways are computed, and the results for them are exact. The statement about real flat spacetime is proved, by Goldblatt. The statement about an idealized universe with a smooth horizon has a written proof, which borrows a theorem from 1944, and a computer check of its key step found no failure in 378 cases. Nobody outside the project has reviewed that proof. The same proof covers the textbook model of our universe, in which matter is spread perfectly evenly, and in that model the time still to come corresponds to a distance of 16.7 billion light years. The statement about the real universe, with its galaxies and black holes, remains a conjecture. Part of the picture for a simpler, flatter case was already in print in 2005, by Ilya Shapirovsky and Valentin Shehtman. The suggestion that a sky made of separate platforms is the real one, and that quantum physics is what makes it so, is a hope and nothing more.</p>
+<h2>What would prove it wrong</h2>
+<p>A mathematician could show that the borrowed theorem does not stretch to a sky with two or more dimensions, which would kill the conjecture for our universe. The program could find a larger railway with separate platforms where the sliver fails, which would kill the smaller claim. That second search is the cheapest place to look. The whole idea also depends on counting a statement as settled only when somebody can learn the answer, and a reader who rejects that starting point keeps ordinary logic everywhere.</p>
+<h2>Why it might matter</h2>
+<p>Physicists and philosophers have argued about whether the flow of time has anything to do with logic. If this conjecture holds, part of the answer would be a table that anyone can check, in which each feature of time removes one named piece of an old rule of logic, and in which the horizon of our own universe removes the last piece.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture, built on a computed core, one published theorem and one unreviewed proof. The core was computed on 2026-12-21 with the scripts named on this page, and nobody has reviewed it.</p>
+<h2>The picture first</h2>
+<p>Two friends part at a railway station and promise to compare notes when they meet again. If the lines always rejoin somewhere, every question between the friends is at least settled one way or the other in the end, because either one of them can still find the answer and bring it to the meeting, or neither ever can. If the lines run apart forever, a third case appears. One friend can still find the answer and the other never can, and no meeting ever comes at which the question is settled for both.</p>
+<h2>The claim</h2>
+<p>Take a fact to be something that, once learned at an event, is known at every event a signal from there can reach. The laws of logic that such facts obey are conjectured to be set by the shape of the far future alone. A far future that is a single meeting point keeps weak excluded middle, the law that says "not p, or not not p". A far future that is a smooth spread-out surface keeps no piece of excluded middle at all and leaves plain intuitionistic logic, by a proof on this page that is unreviewed and that covers the expanding patch of de Sitter space. The proof carries over word for word to the smooth, spatially flat standard model of cosmology. The same is conjectured for the real universe with its lumps and for the inside of a black hole.</p>
+<h2>What it bends</h2>
+<p>The claim bends the law of excluded middle, "p or not p", which the atlas draws as the box of excluded middle. The claim gives a calibrated form to the atlas's open link from the box of excluded middle to the box of time.</p>
+<h2>The dial</h2>
+<p>The dial is the shape of time, and it has five settings that the physics switches select.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Shape of time</th>
+<th>Physics switches</th>
+<th>LEM</th>
+<th>LIN</th>
+<th>WLEM</th>
+<th>KP</th>
+<th>SCOTT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one instant</td>
+<td>none</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>one clock for everyone, 4 ticks</td>
+<td>Newton's time</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>light cones, 4 by 4 events</td>
+<td>c on</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>light cones under a horizon, sky of 5 cells</td>
+<td>c and a horizon</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>branching, 3 steps</td>
+<td>an open future</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>LEM is excluded middle. LIN is the line law, "p gives q, or q gives p". WLEM is weak excluded middle. KP and SCOTT are two finer fragments named after Kreisel and Putnam and after Scott. <code>shapes_of_time.py</code> computed every entry exactly, by trying every assignment of persistent facts on each model.</p>
+<p>A second dial sits inside the fourth row, and it is the grain of the sky. A horizon model with a sky of N cells kept Scott's law for every N from 2 to 9, and a smooth sky loses it by the argument below. The count of persistent facts on a sky of N cells came out as 5, 14, 42, 132, 429, 1430, 4862 and 16796, which are the Catalan numbers.</p>
+<p><code>deeper.py</code> gives the grain dial a number. Rieger and Nishimura listed every formula in one letter as a ladder, and the first rung that a model makes valid names its one-letter logic. Excluded middle is rung f1, weak excluded middle is f2 and Scott's law is g5.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>First valid rungs (g, f)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one instant</td>
+<td>3, 1</td>
+</tr>
+<tr>
+<td>one clock, light cones, or the full tesseract</td>
+<td>4, 2</td>
+</tr>
+<tr>
+<td>horizon with a sky of 3 to 9 cells in a row</td>
+<td>5, 5</td>
+</tr>
+<tr>
+<td>horizon with a square sky of 3 by 3 or 4 by 4 cells</td>
+<td>5, 5</td>
+</tr>
+<tr>
+<td>tesseract with the all-on corner hollow</td>
+<td>5, 5</td>
+</tr>
+<tr>
+<td>binary branching of depth 3, 4, 5</td>
+<td>7 and 5, then 9 and 7, then 11 and 9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every grainy horizon sits on rung 5 and stays there as the sky grows, in one and in two dimensions of sky, while branching climbs two rungs with each step and never stops. A grainy horizon therefore costs exactly one rung beyond flat spacetime, and a smooth horizon costs every rung. Blurring the sky, so that no event can single out fewer than two or three neighbouring cells, changed nothing, and the reason is plain, since a blurred sky of N cells has the same shape as a sharp sky of fewer cells.</p>
+<p>The grainy horizon and the hollow tesseract land on the same rung, and the section on rung 5 below traces the match to one cause.</p>
+<h2>What it springs back to</h2>
+<p>With one instant the claim returns classical logic. With light cones and no horizon the claim returns Robert Goldblatt's theorem of 1980, that the logic of flat spacetime in any dimension is the one whose intuitionistic side is weak excluded middle. With a horizon in two dimensions the claim agrees with a result of Shapirovsky and Shehtman from 2005, as reported by Lewis and van der Schaaf in 2026, that flat two-dimensional spacetime cut off from above has the weakest logic of its family.</p>
+<h2>The argument for the smooth sky</h2>
+<p>The argument is written out in full for a sky of any dimension, it leans on one classical lemma, and nobody outside this project has reviewed it.</p>
+<p>An event in the expanding patch of de Sitter space is named by the open ball of sky that its future covers, and one event is later than another exactly when its ball lies inside the other's ball. Every open ball occurs, so the events are the open balls of ordinary space, ordered by shrinking.</p>
+<p>The lemma is McKinsey and Tarski's from 1944. For every finite tree there is a map g from space onto the tree that sends open sets to sets closed under "later" and pulls such sets back to open sets. Write U(t) for the open set of points that g sends to the node t or later.</p>
+<p>The folding sends a ball B to the deepest node t whose U(t) contains B. Three checks make the folding a map of the kind that logic requires.</p>
+<ol>
+<li>The deepest node exists and B touches it. The sets U of two different children of t are disjoint and open, and a ball is connected, so a ball inside U(t) that misses the points sent to t itself would lie inside one child's set, which contradicts depth.</li>
+<li>A smaller ball goes to the same node or a later one, because the smaller ball still lies inside U(t).</li>
+<li>Every later node s is reached from inside B. The image of B under g is closed under "later" and contains t, so some point x of B goes to s, and a small enough ball around x lies inside both B and U(s) and is sent to s exactly.</li>
+</ol>
+<p>The open balls therefore map onto every finite tree, and a logic that holds on every finite tree is plain intuitionistic logic. The proof uses only that balls are connected and that small balls exist around every point. <code>deeper.py</code> builds the map for binary branching of depth 3 on the unit interval with exact fractions, and all 378 test intervals passed checks 2 and 3 down to cells of width 3^-9.</p>
+<h2>Three findings beside the claim</h2>
+<p>The tesseract of theories is itself a model of this kind, where one theory lies above another when it has more constants switched on. Weak excluded middle holds on the tesseract exactly when the all-on corner exists. With that corner hollow, the remaining fifteen corners are exactly the frame that Yuri Medvedev introduced in 1962 for his logic of finite problems, with four atoms, and the script confirms that the two give the same row. Conjecture 013 reports that the quantum gravity corner is occupied by frozen black holes, and on that reading the tesseract keeps weak excluded middle and the Medvedev frame describes the map as it stood before.</p>
+<p><code>corners.py</code> tested eight laws on all 406 rooted models with at most 7 moments. Only 21 of the 256 on and off patterns occur. Three laws form a full cube, namely meeting futures, depth at most 3 and width at most 2. No four of the eight laws form a full tesseract, and the best set reaches 12 corners of 16 with the other 4 locked by proof.</p>
+<p>The finite entropy of a real horizon, about 10^122 units, suggests a sky with a finest grain. A reading that deserves a test is that the quantum switch gives back the sliver of excluded middle, Scott's law, that a smooth horizon takes away. That reading is a design and no calculation supports it yet.</p>
+<h2>Why rung 5</h2>
+<p>The match between grainy horizons and the hollow tesseract was investigated under the project's rule on coincidences, and it has a cause. Call an event final when nothing comes after it, and call an event undecided between two camps of final events when it can still reach both. Scott's law is derived to hold on a finite model exactly when every split of the reachable final events into two camps leaves a last moment of indecision, meaning an undecided event whose futures committed to the second camp are all final. The derivation reads the law as forbidding one four-event pattern, and <code>indecision.py</code> confirmed the criterion against exact validity on all 406 rooted models with at most 7 events and on every larger model on this page, with no disagreement.</p>
+<p>A grainy sky always has such a moment, because two neighbouring cells in different camps are both covered by one smallest event whose only futures are the two cells themselves. The hollow tesseract has one for the same reason, since any two of its top corners sit above a shared corner with nothing between. Branching has none, because a fork decides between left and right long before the end. A smooth sky has none either, because a smooth sky has no final events at all. Rung 5 is therefore the mark of a world in which indecision can last until the very end.</p>
+<h2>Beyond idealized de Sitter space</h2>
+<p>The proof of the smooth sky claim uses three properties and nothing else. Each event casts a connected open shadow on the future boundary, a later event casts a shadow inside the earlier one, and every point of a shadow has later events with arbitrarily small shadows around it. Any spacetime whose future boundary has a piece with these three properties has plain intuitionistic logic for its persistent facts, by the same three checks.</p>
+<p>The standard model of cosmology in its exactly smooth and spatially flat form has these properties exactly, because its light cones are those of flat spacetime cut off at a finite time. <code>indecision.py</code> computed the cut from round inputs. The time already run corresponds to 46.1 billion light years, the time still to come corresponds to 16.7 billion light years, and the second number is finite only because the expansion accelerates. An event in that model is a ball of sky of radius at most 62.8 billion light years, and the proof applies to those balls word for word. The claim for our universe is therefore derived for the smooth standard model and remains a conjecture for the real, lumpy universe, where the three properties are expected near the future boundary and have not been checked.</p>
+<p>The inside of a Schwarzschild black hole is argued to have the three properties near its singularity, where the future of an infalling event shrinks to a point, and that argument has not been written out.</p>
+<p>Conjecture 013 adds a link. For universes that grow as a power of time, three things happen together once the power passes 1, namely that the expansion speeds up, that signals stall at a horizon, and that the universe on 013's map turns back toward the black hole diagonal. The far future that loses excluded middle on this page is the same far future in which 013's universe returns to the black hole line.</p>
+<p>The horizon of the standard model has a finite entropy, which <code>indecision.py</code> computes as 3.3 × 10^122 units. A sky with that many cells would sit on rung 5 by the criterion above, provided neighbouring cells share a last moment of indecision. The reading that the quantum switch hands Scott's law back has a precise form, which is that a finite entropy would have to mean final events exist, and no calculation yet says that it does.</p>
+<h2>Time loops</h2>
+<p>An answer computed for the atlas found that a quantum time loop settles on exactly one consistent state. <code>time_loops.py</code> tested loops as shapes of time. Inside a loop every event is later than every other, so all events share all facts, and a loop is computed to behave as one instant with the whole of excluded middle. A horizon sky whose final events are joined into one loop gets weak excluded middle back, and a sky whose final events are joined into two separate loops gets the Kreisel and Putnam fragment back and not weak excluded middle. A time loop therefore repairs logic where a horizon damages it, and the two effects can be traded against each other.</p>
+<h2>A touch with the plane of chance</h2>
+<p>Conjecture 023 plays the two-room game on saddle-curved ground and puts the players' settings at points on the far rim. The events of this page live on the same ground in a second guise. A ball of sky on a one-dimensional sky is an arc of the rim, and an arc of the rim is the same thing as a straight line of the saddle-curved ground together with a choice of side. The space of such lines is two-dimensional de Sitter space, which is old mathematics and is recalled here from the work of Czech, Lamprou, McCandlish and Sully in 2015 without a fresh check. One event is later than another exactly when its line cuts off a smaller piece of the ground.</p>
+<p>On that reading the grainy sky of N cells is the set of sides and diagonals of 023's ideal figure, ordered by nesting, and the Catalan numbers counted above are the same numbers that count the ways to cut such a figure into triangles. The reading is this page's own and nothing was computed for it. No touch with the exponent dial of 016 was found.</p>
+<h2>What would snap it</h2>
+<p>An error in the three checks of the folding, or a failure of McKinsey and Tarski's lemma to supply the map for a sky of two or more dimensions, would kill the smooth sky claim for our universe. A grainy sky of any size or dimension that leaves rung 5 would kill the grain claim, and <code>deeper.py</code> can test larger skies directly. Observations that the expansion of our universe stops accelerating would move our universe from the fourth row back toward the third.</p>
+<p>The reading as a whole rests on taking facts to be persistent and shareable by signals. A reader who takes facts to be about the whole of spacetime at once gets classical logic back in every row.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>Finite light speed removes the line law on grid models</td>
+<td>survived, matches Goldblatt 1980</td>
+<td><code>shapes_of_time.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A horizon removes weak excluded middle, skies of 2 to 8 cells</td>
+<td>survived on every model</td>
+<td><code>shapes_of_time.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A smooth sky removes every piece of excluded middle</td>
+<td>grew, proof written out on one classical lemma, unreviewed</td>
+<td>this page</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Folding map onto binary branching of depth 3, exact fractions</td>
+<td>survived, 378 intervals with no failure</td>
+<td><code>deeper.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>One-letter ladder on grainy skies, 3 to 9 cells in a row and square skies up to 4 by 4</td>
+<td>survived, rung 5 every time</td>
+<td><code>deeper.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Blurred skies as a new dial</td>
+<td>died, a blurred sky is a smaller sharp sky</td>
+<td><code>deeper.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Grainy horizon and hollow tesseract share rung 5</td>
+<td>grew, traced to one cause, a last moment of indecision</td>
+<td><code>indecision.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Criterion for Scott's law against exact validity</td>
+<td>survived, 406 of 406 models agree</td>
+<td><code>indecision.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Smooth sky proof carried to the flat standard model of cosmology</td>
+<td>survived for the smooth model, future conformal distance 16.7 billion light years</td>
+<td><code>indecision.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Smooth sky proof for the lumpy universe and for black hole interiors</td>
+<td>open, three properties to check</td>
+<td>this page</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Events of a one-dimensional sky as lines on the ground of 023</td>
+<td>reading on recalled mathematics, not computed</td>
+<td>this page</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A time loop as a shape of time</td>
+<td>survived, a loop acts as one instant and a final loop returns weak excluded middle</td>
+<td><code>time_loops.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A grainy sky keeps Scott's law, 2 to 9 cells</td>
+<td>survived, conjectured for all sizes</td>
+<td><code>shapes_of_time.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Tesseract with a hollow top equals Medvedev's frame on 4 atoms</td>
+<td>survived, exact</td>
+<td><code>shapes_of_time.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A full tesseract among eight logical laws</td>
+<td>died, best is 12 of 16 and 4 rooms are locked by proof</td>
+<td><code>corners.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Shadow of that death</td>
+<td>the pieces of excluded middle are nested, so the logic house is closer to a staircase with landings than to a cube</td>
+<td><code>corners.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Finite light speed alone breaks the distributive law</td>
+<td>died, the law breaks on 52.6 percent of triples with infinite light speed and 25.6 percent with finite</td>
+<td><code>causal_lattice.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Shadow of that death</td>
+<td>the law breaks whenever "out of reach" is used as "not", which points at separation and at no constant</td>
+<td><code>causal_lattice.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Orthomodular law on the finite light speed grid</td>
+<td>open, failed on 88 pairs against a continuum theorem recalled from Cegła and Jadczyk 1977, under investigation as a grid effect</td>
+<td><code>causal_lattice.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Doubling ladder loses one law per rung up to 8</td>
+<td>survived</td>
+<td><code>ladder.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The page touches the boxes of excluded middle, of time and of definite outcomes, and the corners of the tesseract. The proposed links are that excluded middle bends into weak excluded middle with the speed of light as the dial, and that weak excluded middle snaps at a horizon.</p>
+<h2>Prior work</h2>
+<p>The searches of 2026-12-21 used the terms modal logic, de Sitter, causal order, S4.2, Goldblatt, weak excluded middle and horizons. Goldblatt's theorem is from 1980. Shapirovsky and Shehtman studied logics of regions and of pieces of flat spacetime in 2005. Lewis and van der Schaaf extended such results to general spacetimes in 2026 and do not mention de Sitter space, horizons, black holes or the intuitionistic reading. Gisin reaches intuitionistic logic from an undetermined future, and this page reaches the same logic in a fully determined spacetime by counting only what observers can ever share. The searches did not find the ladder of fragments set against the physics switches, the ball of sky argument or the grain of the sky, and a specialist could still know of them. The wider logic house, with choice, infinity and copying as further switches, is described in a project note, and its placements of classical theorems are from memory.</p>
+<h2>Sources</h2>
+<ul>
+<li>Goldblatt, Diodorean modality in Minkowski spacetime, Studia Logica 39 (1980)</li>
+<li>McKinsey and Tarski, The algebra of topology, Annals of Mathematics 45 (1944)</li>
+<li>Shapirovsky and Shehtman, <a href="https://ilyashap.github.io/papers/shapirovsky2005.pdf">Modal logics of regions and Minkowski spacetime</a> (2005)</li>
+<li>Lewis and van der Schaaf, <a href="https://arxiv.org/abs/2601.14029">Some results on causal modalities in general spacetimes</a> (2026)</li>
+<li>Gisin, <a href="https://arxiv.org/abs/2002.01653">Mathematical languages shape our understanding of time in physics</a></li>
+<li>Medvedev, Finite problems, Soviet Mathematics Doklady 3 (1962), recalled</li>
+</ul>
+</article>
+<footer>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

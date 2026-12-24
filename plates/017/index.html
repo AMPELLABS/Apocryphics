@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The addition dial · Apocryphics</title>
+<meta name="description" content="The addition dial, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/017/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 017</span></nav>
+</header>
+<section class="head">
+  <p class="plate">Plate 017. A conjecture on an established core, read by one reader.</p>
+  <h1>The addition dial</h1>
+  <p class="door">This plate has a live dial. <a href="/">Drag the 2 on the front door</a> to turn it.</p>
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 017 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Before pocket calculators, engineers carried a slide rule, which is two rulers that slide against each other. The numbers printed on a slide rule are bunched closer together as they get larger, in such a way that laying one length after another multiplies the printed numbers. A slide rule makes multiplying as easy as measuring.</p>
+<h2>The question</h2>
+<p>Theo's idea is that one plus one has several answers. The project asked whether mathematics already holds a single knob that produces a whole line of answers, and what the knob means.</p>
+<h2>What was found</h2>
+<p>Mathematics does hold such a knob, and the mathematician Viktor Maslov found it decades ago. The knob is the spacing of the marks on the slide rule. Adding the printed numbers and then reading off the length gives a kind of addition for lengths, and a computer check in this project confirmed that under this addition one length plus one length comes out as 1 when the spacing is zero, as 2 at one particular spacing, as 3 at twice that spacing, and as 4 at three times that spacing.</p>
+<p>The same check found that every spacing above zero obeys all the ordinary rules of arithmetic. A world where one plus one is 3 is the ordinary world measured on a slide rule with wider marks, in the way that a table is the same table in inches and in centimetres. The rules themselves change at one setting only, the setting where the spacing is zero. There one plus one is one, as when one raindrop joins another, and taking away stops being possible.</p>
+<p>Counting on the slide rule leads straight to the prime numbers. The length for any whole number is built from the lengths for the primes, so the primes are the only marks the slide rule needs. A gas whose energy steps follow those lengths has a hottest possible temperature, equal to the spacing of the marks, and the formula that describes the gas is the zeta function from the page on conjecture 015. Other researchers found this gas in 1990.</p>
+<p>The project also offers a conjecture. Physics has two famous small constants, one that sets the size of heat effects and one that sets the size of quantum effects. Published work shows that each of them acts as the spacing on a slide rule, the first for a quantity called entropy and the second for a quantity called action. The project's map of physics treats the two constants as two separate switches, and the conjecture is that they are one switch of arithmetic seen from two sides.</p>
+<h2>How sure anyone can be</h2>
+<p>The knob and its answers 1, 2, 3 and 4 are established mathematics, and the project's computer check agrees with them to twelve decimal places. The link to the gas of primes is established and credited to Bernard Julia and Donald Spector. The reading of the two constants as slide rule spacings is published by Grigory Litvinov and by Matilde Marcolli and Ryan Thorngren. The step from there to the project's map is a conjecture that nobody has checked.</p>
+<p>One reading has to be kept narrow. For adding that gives a single answer, one plus one equals 3 does not name a new kind of arithmetic, and the check showed that it names ordinary arithmetic on a different ruler. For a kind of adding that gives many answers together it does name one, and the page on conjecture 005 covers that. What holds in both cases is that the answer to one plus one depends on the ruler, and that for single-answer adding the ruler has exactly one hard end where the rules change.</p>
+<h2>What would prove it wrong</h2>
+<p>The arithmetic cannot be proved wrong. The conjecture about the two constants would be wrong if someone showed a physical system in which the heat constant can be switched off while entropies still add in the ordinary way.</p>
+<h2>Why it might matter</h2>
+<p>Theo's idea has a precise home in published mathematics, with a knob that anyone can turn. If the conjecture holds, two of the four switches on the project's map of physics are one switch, and the map gets simpler.</p>
+<h2>Further along the knob</h2>
+<p>Turned backwards through zero, the same knob gives every number below 1 as well. Turned in a direction that mathematicians call imaginary, one setting of the knob gives infinitely many answers at once. The page on conjecture 005 follows the knob there.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on an established core. The dial is published mathematics, the checks were computed on 2026-12-21 by <code>addition_dial.py</code>, and the reading that ties the dial to the tesseract is this page's own and unreviewed.</p>
+<h2>The picture first</h2>
+<p>A slide rule is two wooden rulers that slide against each other, and engineers used one for three centuries to multiply without doing any multiplying. The marks on a slide rule sit at the logarithms of the numbers, so laying one length after another multiplies the numbers printed on the marks. On a slide rule, putting lengths end to end is easy and adding the printed numbers is the strange operation. This page asks what one plus one becomes when it is done on the lengths of a slide rule, with the spacing of the marks as a dial.</p>
+<h2>The claim</h2>
+<p>Theo's idea is that one plus one has several answers, and one published dial carries a whole line of them, Maslov's bent addition</p>
+<pre><code>a ⊕ b = h ln( e^(a/h) + e^(b/h) ),        1 ⊕ 1 = 1 + h ln 2,
+</code></pre>
+<p>on which one plus one equals 1 at h = 0, equals 2 at h = 1/ln 2 and equals 3 at h = 2/ln 2, and keeps going past 3 as the dial turns. The tesseract's k_B switch and its ħ switch are conjectured to be this one dial read in two units, the first measuring entropy and the second measuring action.</p>
+<h2>Below zero and off the real line</h2>
+<p>Conjecture 005 carries this dial further in its script <code>endless.py</code>. Below zero the same formula 1 + h ln 2 reaches every number under 1, with 0 at h = −1/ln 2, and grouping still holds to 3.6e-15. With a complex spacing one setting gives infinitely many answers, 1 + h(ln 2 + 2πik) for every whole number k, and at the imaginary spacing that this page reads as the quantum setting the answers form a ladder whose step is 2πħ, which is Planck's constant. So the dial does far more than keep going past 3.</p>
+<p>The result further down, that one plus one equals 3 names no different arithmetic, holds for additions that give a single answer, and conjecture 005 credits a theorem of Aczél, recalled from memory, for that. It does not hold for additions that give many answers at once. Viro's hyperfields (arXiv 1006.3034) are the many-answered form of this same dial, in which one plus one on a ruler of spacing h is every number up to 1 + h ln 2 together, and they are a different arithmetic at every setting. The shadow written below, that the answer depends on the unit, holds for both. The statement that the rules change only at h = 0 holds for single-answer addition and not for the wider dial.</p>
+<h2>What it bends</h2>
+<p>The page bends 1 + 1 = 2, the same line that conjecture 005 bends, along a different direction. Conjecture 005 lets the ones carry inner states and gets a set of answers. This page keeps the ones plain and bends the plus sign itself. The bent addition is the ordinary sum of two numbers as it looks on the lengths of a slide rule whose marks are h apart for each factor of e. Maslov introduced the construction, and Litvinov's survey (arXiv math/0507014) gives it the name dequantisation.</p>
+<h2>The dial</h2>
+<p>The dial is the spacing h. Ordinary counting, where one and one make two, sits at h = 1/ln 2 = 1.4427.</p>
+<h2>What it springs back to</h2>
+<p>For every h above zero the bent arithmetic is ordinary arithmetic in disguise, because the map x → e^(x/h) turns ⊕ into the ordinary plus and turns the ordinary plus into times. The script confirms on 20,000 random triples per setting that ⊕ commutes, that ⊕ associates to 5e-15 and that the ordinary plus spreads over ⊕ to 3e-15, at every setting from 0 to 10. A world where one plus one is 3 is therefore the ordinary world measured on a slide rule with wider marks, and nothing in it is new arithmetic.</p>
+<h2>What would snap it</h2>
+<p>The dial snaps at h = 0 and nowhere else. At h = 0 the bent sum becomes the larger of the two numbers, one plus one is one, a ⊕ a = a for every a, and subtraction is lost because nothing added to a can bring the larger of two numbers back down. The gap a ⊕ a − a equals h ln 2 at every setting, so merging holds at exactly one point. The claim that the dial carries these answers cannot be snapped, since it is arithmetic. The conjecture about the tesseract would be snapped by a system in which the k_B switch can be turned off while the entropies of its parts still add in the ordinary way.</p>
+<h2>What counting becomes</h2>
+<p>Counting n ones on the bent ruler gives 1 + h ln n. At h = 1/ln 2 the counts run 1, 2, 2.585, 3, 3.322, 3.585 and reach 4 at eight ones and 5 at sixteen. Every count is 1 + h (a₂ ln 2 + a₃ ln 3 + a₅ ln 5 + ...), so the logarithms of the primes are the only marks the ruler needs, and unique factorisation is the statement that those marks are independent.</p>
+<p>A gas whose energy levels are the gaps h ln n between the bent counts has partition sum Σ n^(−h/T), which is Riemann's ζ(h/T). The script confirms the identity at five temperatures and confirms that (h/T − 1) times the sum tends to 1 as T rises to h. The gas cannot be hotter than the bend of its own ruler. Julia and Spector described this gas in 1990 and Bost and Connes built it into a full quantum system in 1995, so the gas is established and the route to it from one plus one is this page's.</p>
+<h2>Two units for one dial</h2>
+<p>Boltzmann's formula S = k_B ln W is the slide rule map. Counting states multiplies when two systems are set side by side, and entropies add. When two sets of states are pooled, the counts add, and the entropies combine by ⊕ at h = k_B. Switching k_B off sends h to 0, where the entropy of a pool is the larger of the two entropies, which is merging arithmetic. The free energy F = −T ln Σ e^(−E/T) is the same bent sum at h = T, and the script shows it closing on the lowest level, 0.298185 at T = 0.1 and 0.300000 at T = 0.01 for a lowest level of 0.3.</p>
+<p>Quantum theory uses the dial with an imaginary spacing. An amplitude is a sum of e^(iS/ħ) over paths, which is the bent sum of the actions at h = iħ, and sending ħ to 0 keeps the path of stationary action as h → 0 kept the lowest level. Litvinov calls this the correspondence principle of idempotent mathematics, and Marcolli and Thorngren's thermodynamic semirings (arXiv 1108.2874) develop the entropy side. Both are published. The conjecture on this page is the step from those sources to the tesseract, which is that the ħ switch and the k_B switch are one switch of arithmetic seen along the real and the imaginary direction, and that the two readings agree where an entropy divided by k_B equals an action divided by ħ. Conjecture 013 reports that black holes lie on the diagonal between those two switches, with S/k_B equal to 2π times the action in quanta. That report is consistent with this reading and was not derived from it.</p>
+<p>Riemann's zeros also choose a side of the dial. The bent sum of real numbers can never cancel, so ζ has no zero for real s above 1, and its zeros need marks that rotate, which is the imaginary direction of the dial. Conjecture 015 turns a different dial on the same zeros.</p>
+<h2>Shadows</h2>
+<p>For single-answer addition, one plus one equals 3 names no different arithmetic, because every setting above zero is ordinary arithmetic seen through a change of ruler. The shadow is cast by the unit. The answer to one plus one depends on the spacing of the marks in the way a length in inches differs from the same length in centimetres, and the only setting where the rules of single-answer addition change is h = 0, where the ruler has no spacing left. The answers are real, and they are readings of one ruler with merging as its hard end.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>One plus one at h = 0, 1/ln 2, 2/ln 2 and 3/ln 2</td>
+<td>1, 2, 3 and 4 to twelve places</td>
+<td><code>addition_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Laws of arithmetic along the dial, 20,000 triples per setting</td>
+<td>survived at every h, merging at h = 0 only</td>
+<td><code>addition_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A different single-answer arithmetic at one plus one equals 3</td>
+<td>died, the setting is ordinary arithmetic through x → e^(x/h) to 7e-16</td>
+<td><code>addition_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Partition sum of the bent counts against ζ(h/T)</td>
+<td>equal at five temperatures, hottest temperature T = h</td>
+<td><code>addition_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Free energy as a bent sum closing on the lowest level</td>
+<td>0.300000 at T = 0.01</td>
+<td><code>addition_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The dial below zero and at complex spacing</td>
+<td>every real number is reached and a complex spacing gives infinitely many answers at one setting</td>
+<td><code>endless.py</code> of conjecture 005</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>The one-dial reading against conjecture 013</td>
+<td>survived its first test, the gap between a body's ħ depth and k_B depth is the logarithm of its crossing time over ħ/(k_B T), and horizons sit at log 4π and log 2π above the diagonal</td>
+<td>conjecture 013</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>One plus one (the nodes of conjecture 005, including the merging node that already names tropical algebra), Riemann zeta function, the k_B and ħ switches of the tesseract, Boltzmann entropy.</p>
+<h2>Prior work</h2>
+<p>The bent addition is Maslov's, surveyed by Litvinov in arXiv math/0507014, and Viro used the same family to pass from real to tropical geometry. The entropy reading is in Marcolli and Thorngren, arXiv 1108.2874. The gas of bent counts is the primon gas of Julia and Spector. A search on 2026-12-21 confirmed the first two sources. The step to the tesseract's switches and the link to Theo's idea were not looked for in print beyond those sources.</p>
+</article>
+<footer>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
