@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://apocryphics.dev/">
 <link rel="canonical" href="https://apocryphics.dev/">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +39,7 @@ header.top{display:flex;justify-content:space-between;align-items:baseline;gap:1
 .meta{font:13px/1.4 var(--mono);color:var(--mute);display:flex;gap:22px}
 .meta a{color:var(--ink)}
 .yes{font-size:clamp(40px,7vw,96px);line-height:1.05;letter-spacing:-.02em;margin:0;padding:clamp(28px,5vw,64px) 0;border-top:1px solid var(--ink)}
-.yes i{color:var(--red);font-weight:600}
+.yes .sum{display:block;height:clamp(240px,34vw,420px);width:auto}
 .atlasline{margin:0 0 28px;max-width:62ch}
 .hero{padding:clamp(28px,6vw,72px) 0 8px}
 .plate{font:13px/1.4 var(--mono);color:var(--mute);margin:0 0 18px}
@@ -137,7 +138,7 @@ footer{padding:22px 0 44px;color:var(--mute);font-size:15px;max-width:80ch}
   <p class="atlasline">The <a href="/atlas/">relation atlas</a> draws the equations, theories and assumptions of the project as one web, with a tesseract of theories as its second view. It reads best on a desktop.</p>
 </section>
 
-<p class="yes" aria-label="One plus one equals yes">1 + 1 = <i>yes</i></p>
+<p class="yes"><svg class="sum" xmlns="http://www.w3.org/2000/svg" viewBox="40 30 310 460" role="img" aria-label="One plus one equals yes" fill="currentColor"><path d="M274.8 150V148.2L288.3 147.15Q291.15 146.85 292.2 145.2Q293.25 143.55 293.25 139.8V56.1Q293.25 51.75 292.42 49.5Q291.6 47.25 286.8 47.1L274.2 46.5L274.35 44.7L306.45 38.7L308.1 40.35V140.25Q308.1 143.7 309 145.27Q309.9 146.85 313.2 147.15L326.25 148.2V150ZM274.8 300V298.2L288.3 297.15Q291.15 296.85 292.2 295.2Q293.25 293.55 293.25 289.8V206.1Q293.25 201.75 292.42 199.5Q291.6 197.25 286.8 197.1L274.2 196.5L274.35 194.7L306.45 188.7L308.1 190.35V290.25Q308.1 293.7 309 295.27Q309.9 296.85 313.2 297.15L326.25 298.2V300ZM189.2 286.8V255.6H162.65V252.75H189.2V222.9H192.35V252.75H219.95V255.6H192.35V286.8ZM147.27 417.95H147.72L178.66 364.91L164.71 363.31L165.16 360.5H194.67L194.26 363.31L182.86 364.91L149.44 421.55L147.75 465.59L161.38 467.3L161.08 470H115.43L115.83 467.3L128.3 465.63L130.04 421.85L101.22 364.91L89.4 363.31L89.81 360.5H134.77L134.37 363.31L120.51 365.02Z M235.99 390.5Q248.68 390.5 254.45 395.6Q260.22 400.7 260.22 408.42Q260.22 414.86 257.45 418.75Q254.68 422.64 250.3 424.87Q245.91 427.1 240.88 428.28Q235.84 429.47 231.31 430.53L215.74 434.04Q215.88 446.36 217.96 453.75Q220.05 461.14 224.15 464.42Q228.25 467.71 234.13 467.71Q238.53 467.71 242.35 466.07Q246.16 464.44 249.75 461.5Q253.33 458.56 256.78 454.6L258.37 456.11Q257.2 457.72 254.88 460.33Q252.55 462.95 248.87 465.66Q245.19 468.37 240.17 470.23Q235.15 472.1 228.7 472.1Q218.07 472.1 210.79 467.58Q203.51 463.07 199.84 454.96Q196.17 446.85 196.17 436.34Q196.17 422.81 201.08 412.5Q205.98 402.19 214.93 396.34Q223.89 390.5 235.99 390.5ZM243.04 407.98Q243.04 403.36 242.23 400.06Q241.41 396.77 239.51 394.93Q237.61 393.1 234.09 393.1Q228.54 393.1 224.65 397.39Q220.75 401.69 218.53 410.22Q216.3 418.76 215.74 431.51L228.57 428.33Q233.46 427.11 236.66 424.98Q239.86 422.84 241.45 418.81Q243.04 414.78 243.04 407.98Z M299.28 469.13Q306.51 469.13 311.23 465.01Q315.94 460.88 315.94 453.36Q315.94 448.86 313.89 446.04Q311.83 443.22 307.92 441.27Q304 439.31 298.23 437.33Q292.47 435.32 287.39 432.35Q282.3 429.38 279.08 424.89Q275.87 420.39 275.87 413.97Q275.87 409.91 277.67 405.8Q279.47 401.69 283.2 398.23Q286.93 394.76 292.63 392.63Q298.32 390.5 306.1 390.5Q312.82 390.5 318.36 392.49Q323.89 394.48 327.16 397.88Q330.42 401.28 330.42 405.66Q330.42 408.98 328.1 411.03Q325.78 413.09 322.05 413.09Q319.5 413.09 317.3 412.26Q315.1 411.44 313.56 410.45L315.25 401.9Q316.14 397.76 313.68 395.46Q311.22 393.17 305.28 393.17Q300.18 393.17 296.75 394.74Q293.32 396.31 291.69 399.08Q290.05 401.86 290.05 405.73Q290.05 409.82 292.22 412.78Q294.39 415.75 297.92 417.77Q301.45 419.8 305.43 421.42Q310.74 423.47 315.1 425.71Q319.45 427.96 322.59 430.75Q325.72 433.54 327.45 437.31Q329.17 441.08 329.17 446.3Q329.17 453.88 325.32 459.66Q321.46 465.44 314.37 468.77Q307.27 472.1 297.42 472.1Q289.69 472.1 283.91 470.3Q278.13 468.5 274.92 465.28Q271.71 462.07 271.71 457.84Q271.71 453.67 274.44 451.52Q277.17 449.38 281.05 449.38Q283.03 449.38 285.11 449.89Q287.19 450.41 288.64 451.3L288.54 460.84Q288.61 465.26 291.15 467.2Q293.68 469.13 299.28 469.13Z"/><rect x="60" y="330" width="276" height="5"/></svg></p>
 
 <footer>This is the first page of Apocryphics, and more pages are on the way. Every number on this page is computed in the browser from the formulas on the plates named beside it, and nobody outside the project has reviewed those plates.</footer>
 </div>
