@@ -15,7 +15,8 @@ a{color:var(--blue);text-underline-offset:.15em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,18px)}
 header.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:22px 0 14px;border-bottom:1px solid var(--ink)}
 .mark{font-weight:600;font-size:22px;letter-spacing:.01em;color:var(--ink);text-decoration:none}
-.meta{font:13px/1.4 var(--mono);color:var(--mute)}
+.meta{font:13px/1.4 var(--mono);color:var(--mute);display:flex;gap:22px}
+.meta a{color:var(--ink)}
 .head{padding:clamp(28px,5vw,60px) 0 0;max-width:900px}
 .plate{font:13px/1.4 var(--mono);color:var(--mute);margin:0 0 14px;position:relative;z-index:1}
 .door{position:relative;z-index:1}

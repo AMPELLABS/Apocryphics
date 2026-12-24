@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apocryphics</title>
+<title>Apocryphics · 1 + 1 = yes</title>
 <meta name="description" content="One plus one is 2. Drag the 2, and this page says which law of arithmetic each new answer gives up.">
 <meta property="og:title" content="Apocryphics">
 <meta property="og:description" content="One plus one is 2. Drag the 2, and this page says which law of arithmetic each new answer gives up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apocryphics.dev/">
 <link rel="canonical" href="https://apocryphics.dev/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f5ee'/%3E%3Ctext x='16' y='25' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23c8102e'%3E2%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,11 @@ body{background:var(--paper);color:var(--ink);font:18px/1.55 var(--serif);overfl
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,18px)}
 header.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:22px 0 14px;border-bottom:1px solid var(--ink)}
 .mark{font-weight:600;font-size:22px;letter-spacing:.01em}
-.meta{font:13px/1.4 var(--mono);color:var(--mute)}
+.meta{font:13px/1.4 var(--mono);color:var(--mute);display:flex;gap:22px}
+.meta a{color:var(--ink)}
+.yes{font-size:clamp(40px,7vw,96px);line-height:1.05;letter-spacing:-.02em;margin:0;padding:clamp(28px,5vw,64px) 0;border-top:1px solid var(--ink)}
+.yes i{color:var(--red);font-weight:600}
+.atlasline{margin:0 0 28px;max-width:62ch}
 .hero{padding:clamp(28px,6vw,72px) 0 8px}
 .plate{font:13px/1.4 var(--mono);color:var(--mute);margin:0 0 18px}
 h1{font-weight:400;font-size:clamp(44px,9.2vw,128px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
@@ -88,7 +92,7 @@ footer{padding:22px 0 44px;color:var(--mute);font-size:15px;max-width:80ch}
 <div class="wrap">
 <header class="top">
   <div class="mark">Apocryphics</div>
-  <div class="meta">First page, 23 December 2026</div>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <a href="/plates/005/">Plate 005</a></nav>
 </header>
 
 <section class="hero">
@@ -127,6 +131,13 @@ footer{padding:22px 0 44px;color:var(--mute);font-size:15px;max-width:80ch}
     <div><strong>041</strong><em>A turn in space gives less than two and a turn in time gives more</em><p>A walker's two miles and a traveller's two years. A reading on published physics.</p></div>
   </div>
 </section>
+
+<section class="behind">
+  <h2>The map of everything bent so far</h2>
+  <p class="atlasline">The <a href="/atlas/">relation atlas</a> draws the equations, theories and assumptions of the project as one web, with a tesseract of theories as its second view. It reads best on a desktop.</p>
+</section>
+
+<p class="yes" aria-label="One plus one equals yes">1 + 1 = <i>yes</i></p>
 
 <footer>This is the first page of Apocryphics, and more pages are on the way. Every number on this page is computed in the browser from the formulas on the plates named beside it, and nobody outside the project has reviewed those plates.</footer>
 </div>
