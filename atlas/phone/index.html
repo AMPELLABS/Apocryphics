@@ -163,5 +163,6 @@ q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();if(!t){hits
   hits.innerHTML=H.length?H.map(n=>`<button data-id="${esc(n.id)}">${esc(n.label)}<small>${esc(n.kind)}, ${deg[n.id]||0} relations</small></button>`).join(''):'<p class="cap">Nothing by that name.</p>';hits.style.display='block';});
 const h0=decodeURIComponent(location.hash.slice(1));if(byId[h0])go(h0);else render();
 </script>
+<script src="/guide.js" defer></script>
 </body>
 </html>

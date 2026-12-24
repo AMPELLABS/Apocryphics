@@ -133,7 +133,7 @@ header.top .coffee a{min-height:44px;padding:6px 15px;font-size:13px}
   </div>
 </section>
 
-<section class="behind">
+<section class="behind" id="plates">
   <h2>The plates behind this page</h2>
   <div class="plates">
     <div><strong>005</strong><em><a href="/plates/005/">One plus one has no last answer</a></em><p>Eleven dials on 1 + 1 = 2, each with its price. Conjecture on an established core.</p></div>
@@ -313,5 +313,6 @@ addEventListener('resize',drawStrip);
 const start=d=>{if(d&&typeof d.t==='number'&&isFinite(d.t))setT(d.t);else render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
+<script src="/guide.js" defer></script>
 </body>
 </html>
