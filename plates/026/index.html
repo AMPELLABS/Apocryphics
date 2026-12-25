@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The road between the zeros · Apocryphics</title>
+<meta name="description" content="The road between the zeros, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/026/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 026</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 026. A conjecture on a partly computed core, one of its three tests inconclusive, read by one reader.</p>
+  <h1>The road between the zeros</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 026 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>A traveller crossing a marsh keeps to the road. The road is safe as long as the sinkholes stay a fixed distance from its edges, however large the marsh grows.</p>
+<h2>The question</h2>
+<p>Some problems are easy for a computer and some are believed to be impossibly slow, and nobody has proved where the line between them falls. That is the famous question called P versus NP, which conjecture 014 of this project took up. Every test on that page measured slowness one way, by counting the steps of a search. This page asked whether slowness can be seen as geography. Each problem was turned into a sum that depends on the setting of a dial, the settings were laid out as a map, and the places where the sum comes to exactly zero were marked as the sinkholes.</p>
+<h2>What was found</h2>
+<p>For a problem that is known to be manageable, pairing people with jobs and counting the ways, the computer found that the sinkholes keep the same distance from the main road at every size tried, while their number nearly quadrupled. The road stays clear, which fits what mathematicians have already proved about that problem.</p>
+<p>The page also found a simple law for leaving the road. Turning the dial away from the road by an angle makes the counting cost grow in step with a textbook function of that angle, and the cost is largest when the dial is turned a full right angle. That right-angle setting is the kind of sum quantum physics uses, and most of the sinkholes sit in a ring around it.</p>
+<p>One test did not work. The page hoped to see the road close in for a problem believed to be hard, and at the sizes a small computer can reach, up to 26 yes-or-no choices, the road for the hard problem looked as clear as for the easy one.</p>
+<h2>How sure anyone can be</h2>
+<p>The clear road for the pairing problem is computed and matches published proofs. The law for leaving the road is computed at one size and holds to within about 15 percent. The idea that slowness is geography is a conjecture, and the test that would have supported it most directly came back without an answer.</p>
+<h2>What would prove it wrong</h2>
+<p>The idea dies if a problem is found that is provably slow while its sinkholes stay clear of the whole road. The cheapest next step is a different instrument for the far, cold end of the road, where the hard problem's trouble is expected to live.</p>
+<h2>Why it might matter</h2>
+<p>The map has three landmarks that this project keeps meeting. The start of the road is the world of plain best answers, the road itself is the world of heat, and the ring off the road is the quantum world. On this map the heat road is the easy one and the quantum ring is the hard one. If that picture holds, the difference between what computers can and cannot do quickly would be a difference of direction on one dial, and that is a new way to hold an old question.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a partly computed core, unreviewed, last tested on 2026-12-22. One of its three tests survived, one gave a law that holds to within about 15%, and one did not separate the two problems it was meant to separate. The numbers come from <code style="overflow-wrap:anywhere">zeros.py</code> and <code style="overflow-wrap:anywhere">zeros_larger.py</code>.</p>
+<h2>The picture first</h2>
+<p>A traveller crossing a marsh keeps to the road, and the road is safe as long as the sinkholes stay a fixed distance from its edges. Conjecture 014 asked whether finding an answer is harder than checking one, and every run on its page measured hardness one way, by counting the steps of a search. This page puts two counting problems on the addition dial of conjecture 017 and asks about hardness as a matter of geography. A setting of the dial is a place, the places where the sum vanishes are the sinkholes, and a problem is conjectured to be easy at a setting when a clear road leads to it.</p>
+<h2>The claim</h2>
+<p>A counting problem written as a sum Z(x) = Σ x^cost, with x = e^(−1/h) on the addition dial, is conjectured to be easy to estimate at a real setting of the dial exactly when the zeros of Z in the complex plane of the dial keep a fixed distance from the positive real line as the problem grows. For the matching problem, whose sum is the permanent, the nearest zero is computed to stay between 22 and 25 degrees from the real line for every size from 6 to 16, which agrees with the published fact that this sum can be estimated quickly. When the dial is turned off the real line by an angle φ, the cost of estimating the matching sum by sampling is computed to grow as e raised to n sin²φ/|h|², within about 15%, so on this dial the hardness of counting is conjectured to be the square of the sine of an angle.</p>
+<h2>What it bends</h2>
+<p>The page bends the meaning of quick in P versus NP, whose node in the atlas is P versus NP (014). Every run in conjecture 014 used one meaning of quick, and the problem had never been put on the project's own addition dial.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size |h| of the dial's setting</td>
+<td>1, plain counting</td>
+<td>0 to infinity along the real line, by the zeros</td>
+<td>the cold end for larger problems</td>
+</tr>
+<tr>
+<td>Angle φ of the setting</td>
+<td>0, real</td>
+<td>0° to 90° in seven steps at n = 12</td>
+<td>angles past 90°, where weights grow with cost</td>
+</tr>
+<tr>
+<td>The problem</td>
+<td>matching</td>
+<td>matching and 3-SAT</td>
+<td>problems whose cold end is known to be hard and whose warm end is easy</td>
+</tr>
+<tr>
+<td>Clause ratio of 3-SAT</td>
+<td>below 4.26</td>
+<td>2, 4.26 and 6</td>
+<td>a fine scan across 4.26</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How far it goes</h2>
+<p>The real line is one road out of many. Every direction in the plane of the dial is a setting, and 70 to 78% of the zeros of the matching sum are computed to lie in a ring close to |x| = 1, which is where the dial's setting is purely imaginary and the sum is a sum of phases of the kind quantum theory uses. The road is clear along the real line and the ring of zeros lies across every other way out.</p>
+<h2>What was computed</h2>
+<p>Both sums are polynomials in x with whole positive coefficients, so their zeros can be found exactly. For matching the costs were whole numbers from 0 to 9 drawn at random, and the coefficients were built by a sum over subsets. For 3-SAT the cost of an assignment is the number of clauses it breaks.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Matching, n by n</th>
+<th>Zeros</th>
+<th>Nearest zero to the positive real line</th>
+<th>Share of zeros in the ring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>35</td>
+<td>22.2°</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>8</td>
+<td>52</td>
+<td>23.1°</td>
+<td>0.76</td>
+</tr>
+<tr>
+<td>10</td>
+<td>73</td>
+<td>22.3°</td>
+<td>0.71</td>
+</tr>
+<tr>
+<td>12</td>
+<td>90</td>
+<td>23.6°</td>
+<td>0.73</td>
+</tr>
+<tr>
+<td>14</td>
+<td>110</td>
+<td>24.6°</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>16</td>
+<td>about 130</td>
+<td>23.4° (24.3, 23.3, 22.5)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The matching road keeps its width while the number of zeros nearly quadruples. Jerrum, Sinclair and Vigoda proved in 2004 that the matching sum with positive weights can be estimated in reasonable time, which is recalled from memory, and Barvinok's method, also recalled from memory, turns a strip free of zeros into an estimate. The computed road is what those theorems would lead one to expect, and the page counts it as survived.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>3-SAT, n variables</th>
+<th>Ratio 2</th>
+<th>Ratio 4.26</th>
+<th>Ratio 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>75.9°</td>
+<td>53.8°</td>
+<td>50.9°</td>
+</tr>
+<tr>
+<td>16</td>
+<td>78.0°</td>
+<td>43.7°</td>
+<td>42.9°</td>
+</tr>
+<tr>
+<td>20</td>
+<td>57.7°</td>
+<td>49.6°</td>
+<td>43.5°</td>
+</tr>
+<tr>
+<td>22</td>
+<td>57.6°</td>
+<td>45.7°</td>
+<td>39.7°</td>
+</tr>
+<tr>
+<td>24</td>
+<td>53.1°</td>
+<td>46.0°</td>
+<td>44.7°</td>
+</tr>
+<tr>
+<td>26</td>
+<td>61.5°</td>
+<td>45.6°</td>
+<td>40.2°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The test was meant to show the road closing for 3-SAT at the hard ratios while it stays open for matching. It did not. At these sizes the nearest zero of the 3-SAT sum stays 40 to 60 degrees from the real line at every ratio, with scatter between formulas as large as any trend. The zeros nearest the cold end of the dial do swing toward the real line as n grows at ratios 4.26 and 6, from about 150 degrees at n = 12 to about 90 degrees at n = 22, and they do the same more weakly for matching, so that column does not separate the problems either.</p>
+<p>The sign test turned the dial off the real line. With Gaussian costs and h = 1.5 e^(iφ), the size of the true sum divided by the size of the sum with its phases removed falls as e^(−f n).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>φ</th>
+<th>f measured, n = 12</th>
+<th>sin²φ / (2|h|²)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0°</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>15°</td>
+<td>0.0122</td>
+<td>0.0149</td>
+</tr>
+<tr>
+<td>30°</td>
+<td>0.0462</td>
+<td>0.0556</td>
+</tr>
+<tr>
+<td>45°</td>
+<td>0.0947</td>
+<td>0.1111</td>
+</tr>
+<tr>
+<td>60°</td>
+<td>0.1392</td>
+<td>0.1667</td>
+</tr>
+<tr>
+<td>75°</td>
+<td>0.1812</td>
+<td>0.2073</td>
+</tr>
+<tr>
+<td>90°</td>
+<td>0.2124</td>
+<td>0.2222</td>
+</tr>
+</tbody>
+</table></div>
+<p>A sampling estimate needs about e^(2fn) samples, so the cost of the matching sum rises from nothing on the real line to its largest value at a right angle, the imaginary setting, following the square of the sine to within 4 to 18%.</p>
+<h2>What it springs back to</h2>
+<p>At φ = 0 and h = 1 the sum is the ordinary permanent with positive entries, and as h goes to 0 along the real line it becomes the cheapest matching, which the Hungarian method finds quickly.</p>
+<h2>What would snap it</h2>
+<p>The geography reading dies if a problem is found that is provably hard to estimate at a real setting while its zeros keep a fixed distance from the whole real road. It would be badly damaged if larger sizes showed the matching road narrowing.</p>
+<h2>Shadows</h2>
+<p>The test that failed was built on the hope that 26 variables are enough to see a road close. What the failure points at is that the hardness of 3-SAT lives at the cold end of the dial, where the sum is dominated by a handful of terms, and a handful of terms has few zeros to show. The closing of a road is a statement about very large problems, and a zero count at small sizes sees the warm part of the dial well and the cold end poorly. A better instrument for the cold end is the gap between the lowest two costs, which is the instrument conjecture 014 already uses.</p>
+<h2>An open question</h2>
+<p>The three corners of this map are the three kinds of theory in the tesseract. The origin of the dial, h = 0, is the cheapest answer and the classical limit, the real line is heat, and the imaginary line is the quantum sum of phases, as conjecture 017 proposed for the switches k_B and ħ. The computed cost of counting is zero along the heat line and largest along the quantum line. Aaronson and Arkhipov's boson sampling argument, recalled from memory, rests on the hardness of the permanent with complex entries, which is the same corner. Whether the easy road and the hard ring are one picture of why heat can be simulated and quantum sums cannot is open and has not been investigated yet.</p>
+<p>Jerrum and Snir showed in 1982 that a machine allowed only to add and to take the smaller of two numbers, the arithmetic of the dial's cold end, needs exponentially many steps for the cheapest matching, although a machine that may also subtract does it quickly. The paper was located on 2026-12-22 and not read, and the statement is from memory.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Width of the clear road for matching, n = 6 to 16</td>
+<td>survived, 22 to 25 degrees at every size</td>
+<td><code style="overflow-wrap:anywhere">zeros.py</code> part 1, <code style="overflow-wrap:anywhere">zeros_larger.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Road closing for 3-SAT at hard ratios, n = 12 to 26</td>
+<td>not separated, 40 to 60 degrees at every ratio with large scatter</td>
+<td><code style="overflow-wrap:anywhere">zeros.py</code> part 2, <code style="overflow-wrap:anywhere">zeros_larger.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Cost of sampling against the angle of the dial, n = 12</td>
+<td>survived within 4 to 18%, f follows sin²φ/(2|h|²)</td>
+<td><code style="overflow-wrap:anywhere">zeros.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Share of matching zeros in the ring near the imaginary settings</td>
+<td>computed, 0.70 to 0.78</td>
+<td><code style="overflow-wrap:anywhere">zeros.py</code> part 1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>P versus NP (014), Addition dial (017), Permanent, Boltzmann constant switch, Planck constant switch.</p>
+<h2>Prior work</h2>
+<p>Lee and Yang (1952) and Fisher (1965) tied phase changes to zeros of sums of this kind. Barvinok's interpolation method and its use by Patel and Regts connect regions free of zeros to fast estimates, recalled from memory. The sign problem of sampling complex sums is textbook. The page did not search on 2026-12-22 for the statement that the cost follows sin²φ on Maslov's dial, and it makes no claim that the statement is new.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

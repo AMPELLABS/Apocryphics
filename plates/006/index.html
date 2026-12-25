@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One plus one with gravity switched on · Apocryphics</title>
+<meta name="description" content="One plus one with gravity switched on, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/006/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 006</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 006. A conjecture on published simulations and one detected merger, read by one reader.</p>
+  <h1>One plus one with gravity switched on</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 006 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture two soap bubbles floating toward each other. When they touch they become one bubble. That one bubble holds about as much air as the two did, but its skin is not simply the two skins added together. Counting bubbles, counting air and measuring skin give three different answers to the same one plus one.</p>
+<h2>The question</h2>
+<p>Black holes merge in a way that is surprisingly like those bubbles, and the project asked what one plus one gives when the two ones are black holes.</p>
+<h2>What was found</h2>
+<p>In 2015 the LIGO detectors caught two black holes, one 36 times the mass of the sun and one 29 times, merging into a single black hole of 62 suns. The missing 3 suns of mass flew off as ripples in space called gravitational waves. Using published computer simulations of two equal black holes merging, the project worked out three answers to one plus one from a single event. Counting black holes gives 1. Counting mass gives 1.9, a little less than 2, because some mass flies off as waves. Counting the black hole's skin, its horizon, whose area measures how much hidden information the hole holds, gives 3.1, a good deal more than 2.</p>
+<p>Those numbers are not free to land anywhere. A law proved by Stephen Hawking says the skin can never shrink, and that law keeps the mass above 1.41 and the skin answer above 2. The skin answer also stays below 4, because a merger cannot end with more mass than it started with.</p>
+<p>Conjecture 005 said that when two things combine, the number of inner arrangements going in, multiplied together, equals the number coming out. A merging black hole breaks that rule on the surface, because the final hole has vastly more arrangements than the two holes had together. The question of whether the rule still holds underneath, once everything that flew off is counted too, is the famous black hole information puzzle, which physicists have argued about since 1976. Most of them now think the rule survives, and calculations from 2019 point that way.</p>
+<h2>A lead about three</h2>
+<p>A black hole that is struck rings like a bell. Its highest notes carry a number, the natural logarithm of 3, which a physicist named Motl proved exactly in 2002. Another physicist, Hod, suggested that this means the skin of a black hole is tiled with tiny patches that can each be in one of 3 states. Others have argued against that reading, so it is disputed. If it holds, every black hole is a physical place where one plus one gives 3, and the project followed this lead in its own investigation. That investigation is conjecture 009, which found that spinning and charged black holes move the note away from the 3, so the patch idea did not survive, while the 3 itself may come from the black hole's centre.</p>
+<h2>How sure anyone can be</h2>
+<p>The merger numbers come from published simulations and from the real 2015 event, and the law that the skin never shrinks was checked against that event in 2021 and held up with 95 to 97 percent confidence. The three-state patches are a disputed hope. One more match turned up along the way, because a share computed for black holes of very unequal size lands on exactly the same number as a share computed for the golden-ratio doughnut of conjecture 001. The project treats such matches as rare, so conjecture 008 investigated this one instead of waving it away. It traced both numbers back to the same 3 and found one shared six-sided symmetry, but nobody yet knows a dial that links the two, so the match stays unproven. Whether the deeper rule survives inside black holes is one of the biggest open questions in physics.</p>
+<h2>What would prove it wrong</h2>
+<p>The skin rule dies if a merger is ever seen where the final black hole's skin is smaller than the two skins it started with. The deeper rule dies if information is shown to be truly destroyed inside black holes, and no experiment can test that yet.</p>
+<h2>Why it might matter</h2>
+<p>The black hole information puzzle is the place where the two great theories of physics, gravity and quantum mechanics, disagree most sharply. This project's one plus one question turns out to sit exactly on that fault line.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is open. The merger arithmetic was computed on 2026-12-11 from published simulations and from the first detected merger, with <code style="overflow-wrap:anywhere">merger_arithmetic.py</code>.</p>
+<h2>The picture first</h2>
+<p>In September 2015 two black holes, one of 36 suns and one of 29, spiralled together a billion light years away and became one black hole of 62 suns. The missing 3 suns of mass left as gravitational waves, and the LIGO detectors caught them. That single event answers one plus one in three different ways at once, depending on what is counted.</p>
+<h2>Three answers from one merger</h2>
+<p>For two equal black holes without spin, numerical relativity gives the final hole 0.95162 of the total mass and a spin of 0.68646 (Scheel and coworkers, 2009). Each hole's entropy is a quarter of its horizon area in Planck units.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>What is counted</th>
+<th>1 + 1</th>
+<th>Range the laws allow</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>holes</td>
+<td>1</td>
+<td>always 1</td>
+<td></td>
+</tr>
+<tr>
+<td>mass</td>
+<td>1.903</td>
+<td>between √2 and 2</td>
+<td>Hawking's area theorem gives the floor √2</td>
+</tr>
+<tr>
+<td>entropy</td>
+<td>3.128</td>
+<td>between 2 and 4</td>
+<td>the second law gives the floor, and keeping all the mass with no spin gives the ceiling</td>
+</tr>
+</tbody>
+</table></div>
+<p>So a black hole merger gives one, almost two and just over three, all from the same event. The first detected merger gives the same pattern, with 36 + 29 = 62 in mass and a final entropy 1.567 times the sum of the two entropies (<code style="overflow-wrap:anywhere">merger_arithmetic.py</code>).</p>
+<h2>The claim</h2>
+<p>Conjecture 005 says that combining two things multiplies their sizes and splits the product into answers whose sizes add back exactly. With gravity switched on, a black hole's size is its number of inner states, e to the power of its entropy, and the area theorem turns the exact law into an inequality. Two equal holes of one solar mass each merge into a hole with (d₁ d₂) to the power 1.5641 states, which is vastly more than the product.</p>
+<p>The claim of this page is that the size law of 005 is conjectured to survive gravity in its exact form for the fine-grained count of quantum states, while the horizon count grows, and that the difference between the two counts is carried by the correlations between the final hole and the waves and radiation it gives off. The black hole information paradox is the question of whether that claim holds. If information is truly lost inside black holes, as Hawking argued in 1976, the size law snaps the moment gravity is switched on. If information comes back out in the radiation, as most physicists now expect after the 2019 calculations of the Page curve, the law survives and the horizon's extra states are bookkeeping for correlations.</p>
+<h2>What it bends</h2>
+<p>The page bends the size law of conjecture 005 by switching on G, the gravity axis of the tesseract of theories.</p>
+<h2>The dial</h2>
+<p>The dial is the mass ratio of the two holes. At equal masses the final entropy is 1.564 times the sum, and as one hole shrinks toward a speck falling into the other, the ratio falls toward 1.</p>
+<h2>What it springs back to</h2>
+<p>The law springs back to equality in two limits. A reversible process in the sense of Christodoulou, such as lowering a particle onto the horizon infinitely slowly, keeps the area fixed, and with no area growth the sizes multiply exactly. As G goes to 0 the holes vanish and ordinary combination returns.</p>
+<h2>What would snap it</h2>
+<p>The area theorem itself snaps if a merger is observed whose final horizon area is smaller than the sum of the two starting areas. Isi and coworkers tested exactly that on the first detected merger in 2021 and found the area grew, with 97% probability when the ringdown model includes overtones and 95% when it does not. The fine-grained claim of this page snaps if information is shown to be destroyed in black hole evaporation, which no experiment can test yet and which theory now leans against.</p>
+<h2>How much of the room a merger uses</h2>
+<p>A merger can make any amount of entropy between the floor, where entropies simply add, and the ceiling, where all the mass is kept and no spin is made. The share of that room a real merger uses changes with the mass ratio.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Mass ratio</th>
+<th>Final entropy over the sum</th>
+<th>Share of the room used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.5636</td>
+<td>0.5636</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>1.4822</td>
+<td>0.6027</td>
+</tr>
+<tr>
+<td>0.25</td>
+<td>1.3232</td>
+<td>0.6868</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>1.1578</td>
+<td>0.7970</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>1.0185</td>
+<td>0.9241</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>1.0019</td>
+<td>0.9420</td>
+</tr>
+</tbody>
+</table></div>
+<p>The share climbs toward √(8/9) = 0.9428 as the smaller hole shrinks, which is the fraction of a particle's energy that is left when it reaches the innermost stable orbit of the larger hole and falls in. The rows at mass ratios other than 1 use published fits for radiated energy and final spin, quoted from memory, which reproduce the equal-mass simulation to three digits.</p>
+<h2>Leads that turned up</h2>
+<p>The first lead concerns three states. A black hole rung like a bell rings at a series of overtones, and at very high overtones the ringing frequency approaches the Hawking temperature times ln 3 exactly, as Motl proved in 2002. Hod read that ln 3 in 1998 as a sign that horizon area comes in patches of 4 ln 3 Planck areas with 3 states in each patch, and Dreyer used the same number to fix a free parameter of loop quantum gravity in 2003. Maggiore argued in 2008 that the right reading gives a different patch size, so the three-state reading is disputed. On Hod's reading, two equal holes of n patches each merge into a hole of 3.128 n patches, so the count of states goes from 3 to the 2n to 3 to the 3.128 n. The lead has a page of its own, because a horizon made of three-state patches would be a direct physical home for one plus one giving 3. Conjecture 009 carries this lead, and there the patch reading died under spin and charge while a reading of the 3 as a spin-1 triplet at the singularity took its place.</p>
+<p>The second lead is the information paradox itself, which is the exact place where the size law of 005 meets gravity. The recent island and replica calculations that produce the Page curve are the tools that would show whether the law survives, and they use the same Rényi entropies as conjecture 001. This lead also has a page of its own. Conjecture 007 takes it up, and its toy models find the fine-grained count unchanged through a merger while the area theorem keeps enough room for it.</p>
+<p>The third lead is a match that is under investigation. The share √(8/9) at the innermost stable orbit equals one minus the McShane share of the loop for Markov number 2 in conjecture 001, because that share is 1 - √(1 - 1/9) and √(1 - 1/9) = √(8/9). Both numbers come from the number 3, through the orbit radius of 6 and the Markov trace of 6, and no dial is yet known to connect them. The project treats coincidences as rare, so the match has its own investigation and stays unproven until a dial is found or ruled out. Conjecture 008 holds that investigation, which traced both sides to a 6 that is 3 × 2, found that the match does not travel to other spins, orbits or Markov numbers, and found one structural link in a shared hexagonal symmetry.</p>
+<p>The floor √2 for the merged mass is also the size of the Ising anyon and part of the 2√2 of conjecture 003. It comes from adding areas, which grow as mass squared, so the merged mass adds like the sides of a right triangle, and that is a reason of its own with no known link to the other two.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-11</td>
+<td>Equal-mass merger arithmetic</td>
+<td>1 hole, 1.903 in mass, 3.128 in entropy</td>
+<td><code style="overflow-wrap:anywhere">merger_arithmetic.py</code>, Scheel et al. 2009</td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>GW150914 arithmetic</td>
+<td>62 out of 65 in mass, entropy 1.567 times the sum</td>
+<td><code style="overflow-wrap:anywhere">merger_arithmetic.py</code>, LIGO and Virgo 2016</td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Size law with gravity on</td>
+<td>becomes d_final = (d₁ d₂)^1.5641 for equal holes</td>
+<td><code style="overflow-wrap:anywhere">merger_arithmetic.py</code></td>
+</tr>
+<tr>
+<td>2021</td>
+<td>Area theorem against GW150914</td>
+<td>survived with 97% or 95% probability</td>
+<td>Isi et al., PRL 127, 011103</td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Share of the room across mass ratios</td>
+<td>climbs from 0.5636 toward √(8/9)</td>
+<td><code style="overflow-wrap:anywhere">merger_arithmetic.py</code>, fits from memory</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Prior work</h2>
+<p>The area theorem is Hawking's of 1971 and the bound on radiated energy follows from it. Reversible processes and irreducible mass are Christodoulou's of 1970. The information paradox began with Hawking in 1976, and the Page curve calculations are by Penington and by Almheiri, Engelhardt, Marolf and Maxfield in 2019. The ln 3 is from Hod 1998, Motl 2002 and Dreyer 2003, with Maggiore 2008 disputing the reading. Nothing on this page is claimed as new except the framing, which reads the area theorem as the size law of 005 turned into an inequality.</p>
+<h2>Links into the atlas</h2>
+<p>Area theorem, Merger arithmetic, Information paradox, Three-state horizon patches, Fusion rule, Bekenstein-Hawking entropy, Hawking temperature, Black hole thermodynamics.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

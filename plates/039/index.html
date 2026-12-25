@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off the complex numbers the line takes three moments · Apocryphics</title>
+<meta name="description" content="Off the complex numbers the line takes three moments, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/039/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 039</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 039. A conjecture on a computed core, with its stronger form dead against a published theorem, read by one reader.</p>
+  <h1>Off the complex numbers the line takes three moments</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 039 without the mathematics. The numbers behind it were computed on 2026-12-22 and no one outside the project has checked them.</p>
+<h2>A picture from ordinary life</h2>
+<p>A guitar string gives its true note at one tension. Slack the peg and the note goes flat. Tighten it and the note goes sharp.</p>
+<h2>The question</h2>
+<p>Quantum physics is written in an unusual kind of number, called complex numbers, each made of two ordinary numbers. People have long asked why. The theory can also be written with ordinary numbers alone, or with a richer kind made of four ordinary numbers, and for a long time those versions looked nearly as good. An earlier page of this project, conjecture 033, found a tidy pattern in the mathematics of a black hole giving off radiation, a set of special points that all stand on one straight line. The question here was whether that pattern cares which kind of number the theory uses.</p>
+<h2>What was found</h2>
+<p>It cares, in a precise way. The pattern is read off a quantity that physicists compute by imagining several copies of the black hole. With complex numbers, any one number of copies shows the special points standing on the line. With ordinary numbers or with the four-part numbers, a single number of copies shows them standing off the line, to the left for one and to the right for the other. The kind of number can be turned smoothly, like a peg, and the points cross the line at exactly the complex setting.</p>
+<p>The line is not lost at the other settings. Other researchers proved in 2019 that a particular blend of three neighbouring quantities puts the points back on the line, and this project confirmed that on the black hole's own mathematics. So the complex numbers are the one setting where a single note rings true, and elsewhere it takes a chord of three.</p>
+<h2>How sure anyone can be</h2>
+<p>The calculations are exact at several settings and agree to many figures at the others. A stronger claim, that the line fails outright away from complex numbers, died against a published theorem. What the result means for black holes that look the same with time run backward is a conjecture.</p>
+<h2>What would prove it wrong</h2>
+<p>Another kind of number that puts every special point on the line with a single number of copies would end the claim.</p>
+<h2>Why it might matter</h2>
+<p>Physicists ask why nature uses complex numbers. This page offers one computable difference between the number systems. With complex numbers a black hole's pattern can be read from one calculation, and with the others it takes three.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a computed core. The numbers were made on 2026-12-22 by <code style="overflow-wrap:anywhere">number_dial.py</code>, and nobody outside the project has checked them yet. The critical line of conjecture 033 at the complex setting is published by Cunden, Mezzadri, O'Connell and Simm, arXiv 1805.08760. Section 8 of the same paper proves that at the real and quaternion settings a blend of three neighbouring moments has its zeros on the same line. The stronger claim that the line fails away from the complex numbers died against that theorem, and the page says what is true of a single moment and what is true of the blend.</p>
+<h2>The picture first</h2>
+<p>A guitar string gives its true note at one tension. Slack the peg and the note is flat, tighten it and the note is sharp. A player with a mistuned string can still play in tune by sounding it together with its neighbours in a chord that hides the fault. This page finds a peg on quantum theory. The peg is the kind of number that the theory is written in. At one setting of it, the complex numbers, a single note rings true, and at the other settings the true sound needs a chord of three.</p>
+<h2>The claim</h2>
+<p>Quantum theory writes the state of a system as a list of numbers called amplitudes, and the amplitudes are complex numbers. A complex number is made of two real numbers. Versions of the theory can be written with real amplitudes, made of one, and with quaternions, made of four. Dyson's index β is that count, and the formulas of random matrix theory make sense for every positive β, so the count can be turned as a dial without steps.</p>
+<p>Conjecture 033 studied a black hole and its radiation in Page's random state, and found every complex zero of the average of trace ρⁿ on the line where the real part of n is −1/2. The census of dials had asked whether that line survives when another dial is turned. This page turns β.</p>
+<p>The first computed result concerns a single moment. Its zeros are on the line at β = 2 and at no other setting tested. At β = 4, 6 and 8 the moment is a polynomial in n times a factor with only real zeros, the polynomial is exact, and its zeros lie off the line and on no single line. With β turned without steps, for a small part of size 2, the lowest zero crosses the line exactly at β = 2. It sits at real part −0.85 for real numbers and at −0.28 for quaternions.</p>
+<p>The second result is the published repair, confirmed here on Page's state. For quaternions the blend 2Q(n+1) − (8m + 8k + 4)Q(n) − (2 − 8α² + 8n(n − 1))Q(n−1), with α = m − k and Q the moment before it is scaled to a state of unit trace, has every zero on the line at the five sizes tested. For real numbers and a small part of size 2 the matching blend has no complex zeros at all.</p>
+<p>The conjecture is about what this means for a black hole. A single moment of order n is the quantity that the replica method of conjectures 007 and 032 computes with n copies of the hole. A black hole whose laws look the same with time run backward is described by the real setting, a fact recalled from memory from the work of Stanford and Witten on such holes. The conjecture is that for such a hole no single number of copies shows the critical line, and that the line appears only when the answers for n − 1, n and n + 1 copies are blended. The complex numbers are the one setting at which one number of copies is enough.</p>
+<p>Conjecture 038 found a matching shape on a different page. The sharp states of the smallest real, complex and quaternion systems form spheres of dimension 1, 2 and 4, and the score built there is 2.7500, 2.8284 and 2.8082. Whether a blend repairs that page as well is not known.</p>
+<h2>What it bends</h2>
+<p>It bends the assumption, made on every page of this project that uses quantum theory, that amplitudes are complex numbers.</p>
+<h2>The dials</h2>
+<p>The dial is Dyson's index β. A second dial is the size of the larger part, m, and a third is the size of the smaller part, k.</p>
+<h2>How far it goes</h2>
+<p>β was turned from 0.25 to 8 for k = 2. The exact polynomials were computed at β = 2, 4, 6 and 8 for k up to 4. Complex β and negative β are not turned here, and the formulas would allow both.</p>
+<h2>What was computed</h2>
+<h3>Exact polynomials at even settings</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>β</th>
+<th>k</th>
+<th>m</th>
+<th>Zeros above the real axis</th>
+<th>All on the line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>−0.5 + 1.936i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>−0.5 + 1.070i, −0.5 + 2.891i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>−0.5 + 1.936i, −0.5 + 4.213i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>−0.5 + 0.949i, −0.5 + 2.398i, −0.5 + 4.539i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>−0.284 + 1.537i, −2.716 + 4.701i</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>−0.278 + 2.145i, −2.722 + 6.625i</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>−0.355 + 1.253i, −0.152 + 3.098i, −3.023 + 4.611i, −2.470 + 8.998i</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+<td>−0.358 + 2.094i, −0.115 + 4.478i, −3.333 + 8.089i, −2.194 + 12.337i</td>
+<td>no</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2</td>
+<td>3</td>
+<td>−0.192 + 2.221i, −1.794 + 6.758i, −5.514 + 11.643i</td>
+<td>no</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>3</td>
+<td>−0.147 + 2.260i, −1.350 + 6.838i, −3.935 + 11.601i, −8.568 + 16.802i</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>At β = 2 the polynomial equals itself under the swap of n with −1 − n, which is the mirror of conjecture 033. At β = 4 the polynomial for k = 2 and m = 2 is n⁴ + 6n³ + 35n² + 30n + 72, and no swap of that kind leaves it unchanged.</p>
+<h3>The dial turned without steps</h3>
+<p>For k = 2 the moment has a closed form in two hypergeometric functions, which the script checks against a direct integral to 26 figures. The table gives the real part of the lowest zero.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>β</th>
+<th>m = 2</th>
+<th>m = 3</th>
+<th>m = 5</th>
+<th>m = 9</th>
+<th>m = 17</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, real numbers</td>
+<td>−0.77643</td>
+<td>−0.82468</td>
+<td>−0.84447</td>
+<td>−0.85123</td>
+<td>−0.85327</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>−0.61242</td>
+<td>−0.62339</td>
+<td>−0.62777</td>
+<td>−0.62920</td>
+<td>−0.62961</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>−0.51929</td>
+<td>−0.52066</td>
+<td>−0.52119</td>
+<td>−0.52136</td>
+<td>−0.52141</td>
+</tr>
+<tr>
+<td>2, complex numbers</td>
+<td>−0.50000</td>
+<td>−0.50000</td>
+<td>−0.50000</td>
+<td>−0.50000</td>
+<td>−0.50000</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>−0.48202</td>
+<td>−0.48090</td>
+<td>−0.48047</td>
+<td>−0.48034</td>
+<td>−0.48030</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>−0.42098</td>
+<td>−0.41705</td>
+<td>−0.41560</td>
+<td>−0.41515</td>
+<td>−0.41502</td>
+</tr>
+<tr>
+<td>4, quaternions</td>
+<td>−0.28380</td>
+<td>−0.27809</td>
+<td>−0.27609</td>
+<td>−0.27548</td>
+<td>lost</td>
+</tr>
+</tbody>
+</table></div>
+<p>The entry marked lost is a setting at which the search did not converge. The slope of the real part at β = 2 is 0.186, 0.199, 0.203, 0.2049 and 0.2053 per unit of β for the five sizes, and it is settling near 0.205. The height of the zero grows with the size while the real part settles, so the distance from the line is a property of the number system and not of the size of the hole.</p>
+<h3>The blend of three</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Number system</th>
+<th>k</th>
+<th>m</th>
+<th>Zeros of the blend above the real axis</th>
+<th>All on the line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quaternions</td>
+<td>2</td>
+<td>2</td>
+<td>−0.5 + 1.160i, −0.5 + 2.842i, −0.5 + 5.179i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>quaternions</td>
+<td>2</td>
+<td>3</td>
+<td>−0.5 + 2.102i, −0.5 + 4.094i, −0.5 + 6.713i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>quaternions</td>
+<td>2</td>
+<td>5</td>
+<td>−0.5 + 3.241i, −0.5 + 5.837i, −0.5 + 9.037i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>quaternions</td>
+<td>3</td>
+<td>3</td>
+<td>−0.5 + 0.991i, −0.5 + 2.327i, −0.5 + 3.944i, −0.5 + 5.971i, −0.5 + 8.726i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>quaternions</td>
+<td>3</td>
+<td>5</td>
+<td>−0.5 + 2.289i, −0.5 + 4.142i, −0.5 + 6.184i, −0.5 + 8.612i, −0.5 + 11.788i</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>real numbers</td>
+<td>2</td>
+<td>3, 4, 6</td>
+<td>none, the blend is a pure gamma factor</td>
+<td>no zeros to place</td>
+</tr>
+</tbody>
+</table></div>
+<p>The blend is written for moments taken before the state is scaled to unit trace, with the weight of the eigenvalues scaled as in the published paper. The project found the right scale by trying four, and at the other three the zeros of the blend left the line.</p>
+<h3>Is the line confined to the settings where a number system exists</h3>
+<p>Real numbers, complex numbers and quaternions sit at 1, 2 and 4 on the dial, and the published theorem covers exactly those. That raised the thought that the line can be had only there. The script tested it at β = 6 and β = 8 for k = 2 and m = 3, by taking every blend of the moments of order n − 1, n and n + 1 whose weights are polynomials in n of degree at most 2, keeping those unchanged by the mirror swap, and searching among them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>β</th>
+<th>Mirror blends in the family</th>
+<th>Best member found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>every complex zero on the line</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>every complex zero on the line, to 15 figures</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>farthest zero 0.73 from the line</td>
+</tr>
+</tbody>
+</table></div>
+<p>The thought died at β = 6, where no number system exists and a blend of three still puts the zeros on the line. Two things explain it. Mirror blends are cheap, because their number follows from counting unknowns against conditions, and each step of 2 in β costs one. And once a blend has the mirror, zeros on the line survive small changes of the blend, so a whole region of blends has them. What the published theorem adds at 1 and 4 is a particular blend with a known family of polynomials behind it. At β = 8 the family of three moments has shrunk to two members and neither has the line, so the price there is higher than three moments with weights of this kind.</p>
+<h3>A second structure on the same dial</h3>
+<p>A published line of work, recalled here from Hardy and from Wootters, counts the real numbers needed to describe a system with N sharp states. With amplitudes made of β real numbers the count is N + βN(N − 1)/2. Readings made separately on two systems and then compared yield the product of the two counts. The script takes the difference between what the pair needs and what the parts yield, and finds that it factors as −β(β − 2)N₁N₂(N₁ − 1)(N₂ − 1)/4 for every pair of sizes.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>β</th>
+<th>Two systems of 2 states</th>
+<th>Sizes 2 and 3</th>
+<th>Two systems of 3 states</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, plain chance</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1, real numbers</td>
+<td>1</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.75</td>
+<td>2.25</td>
+<td>6.75</td>
+</tr>
+<tr>
+<td>2, complex numbers</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>−3</td>
+<td>−9</td>
+<td>−27</td>
+</tr>
+<tr>
+<td>4, quaternions</td>
+<td>−8</td>
+<td>−24</td>
+<td>−72</td>
+</tr>
+</tbody>
+</table></div>
+<p>A positive entry means the pair holds something that no readings on the parts reveal, and a negative entry means the parts would yield more numbers than the pair has. Between the two zeros the hidden surplus is largest at exactly β = 1, so on this dial the real numbers are the setting at which a pair hides the most from its parts. The difference is zero at two settings only. One is β = 0, where there are no amplitudes and the theory is ordinary chance. The other is β = 2. That these two theories are the ones in which a whole is fully read through its parts is published. Putting the count on a dial without steps, where the condition becomes the equation β² = 2β, is a small step made here.</p>
+<p>So two structures on this dial behave differently. The critical line can be bought back away from β = 2 at the price of more moments. The reading of wholes through parts cannot be bought back at any real or quaternion setting, and has only the one other home, at zero.</p>
+<h2>What it springs back to</h2>
+<p>At β = 2 the page is conjecture 033.</p>
+<h2>What would snap it</h2>
+<p>The computed claim about single moments dies if some β other than 2 puts every zero of a single moment on one vertical line for all sizes. The even settings 4, 6 and 8 are ruled out exactly for the sizes above. The conjecture about black holes dies if a calculation with copies of a hole that respects time reversal finds the zeros of a single moment on the line, or if the limit of a large hole restores the line for single moments. The table of real parts above settles toward −0.853 and −0.2755 as the larger part grows and gives no sign of that.</p>
+<h2>Shadows</h2>
+<p>The strong form says that the line is straight only for complex numbers, and that the complex numbers are a marginal setting at which exact structures hold and beyond which they fail. A published theorem kills the strong form. The line does not fail. It moves from one moment into a blend of three. The shadow is sharper than the claim was, because it says what a different number system costs, which is two more neighbouring moments, and it turns a statement about numbers into a statement about how many copies of a black hole have to be compared.</p>
+<p>Written for Page's state of unit trace, the blend is still a fixed recipe. The weights given to the moments of order n − 1, n and n + 1 depend on n and on the two sizes, and the recipe needs nothing that the state does not carry.</p>
+<p>Conjecture 033 treated its line as a fact about black holes. Turning the number dial shows that the line of a single moment belongs to the number system at least as much as to the hole, since the hole can be any size and the line holds, while the smallest step away from complex numbers moves the zeros of a single moment off it.</p>
+<p>A real zero sitting left of the line and a quaternion zero sitting right of it recall conjecture 015, where the heat dial has a setting below which zeros leave their line in pairs. There the marginal setting is Riemann's. Here, for a single moment, it is the complex numbers.</p>
+<h2>Open questions</h2>
+<p>The slope 0.2053 at the complex setting has no candidate value yet.</p>
+<p>The products of β and the real part at large size are near −0.853 for real numbers, −1 for complex numbers and −1.10 for quaternions. A known duality of random matrix theory trades real numbers for quaternions and leaves complex numbers fixed. The paper cited above gives it as a swap of the sizes k and m for −2k and −2m at the same order n. The lead is that the mirror of conjecture 033 is that duality seen at its fixed point, and that for other settings the mirror sends the zeros of one number system to those of its partner. A few tries at matching the real and quaternion zeros under such a map did not succeed, and the tries did not change the sizes k and m as the duality would require.</p>
+<p>Experiments reported in 2021 and after ruled out the real version of quantum theory in certain networks of sources, a result recalled from memory from the work of Renou and others. Whether the distance of the real zeros from the line can be tied to the size of the violation in those experiments is open.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>The line at β = 2 for five sizes, as a check of the method</td>
+<td>survived, every zero on the line</td>
+<td><code style="overflow-wrap:anywhere">number_dial.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The line for a single moment at β = 4, 6 and 8, exact polynomials, seven cases</td>
+<td>died at those settings, zeros off the line and no mirror for one moment alone</td>
+<td><code style="overflow-wrap:anywhere">number_dial.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The lowest zero for k = 2 with β from 0.25 to 8, five sizes</td>
+<td>computed, crosses the line at β = 2 only, slope settling near 0.205</td>
+<td><code style="overflow-wrap:anywhere">number_dial.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The strong claim that the line fails away from the complex numbers</td>
+<td>died against a published theorem; shadow: the line moves from one moment into a blend of three, and for a hole that respects time reversal no single number of copies shows it</td>
+<td>arXiv 1805.08760 section 8</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The published blend for quaternions on five sizes of Page's state</td>
+<td>survived, every zero on the line</td>
+<td><code style="overflow-wrap:anywhere">number_dial.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The published blend for real numbers, k = 2, three sizes</td>
+<td>survived, a pure gamma factor with no complex zeros</td>
+<td><code style="overflow-wrap:anywhere">number_dial.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The thought that the line can be had only at 1, 2 and 4, where a number system exists</td>
+<td>died, a blend of three moments holds the line at β = 6; shadow: the price of the line rises along the dial, one moment at 2, three at 4 and 6, more than this family at 8</td>
+<td><code style="overflow-wrap:anywhere">number_dial.py</code> part 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The count of real numbers for a pair against the product for its parts, on the dial without steps</td>
+<td>computed, the difference is −β(β − 2)N₁N₂(N₁ − 1)(N₂ − 1)/4, zero only at β = 0 and β = 2</td>
+<td><code style="overflow-wrap:anywhere">number_dial.py</code> part 5</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Matching real zeros to quaternion zeros under a simple mirror</td>
+<td>not found in a few tries, which did not change the sizes as the duality requires; not yet investigated further</td>
+<td>this page</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The proposed node is the number system of the amplitudes, with settings 1, 2 and 4 and the dial between them. The proposed edges run to conjectures 033 and 038 as the two places where the dial was turned, to conjectures 007 and 032 through the count of copies, and to conjecture 015 through the picture of zeros leaving a line. The census of dials counted seven free hands, and this would be an eighth.</p>
+<h2>Prior work</h2>
+<p>Cunden, Mezzadri, O'Connell and Simm, arXiv 1805.08760, prove the line at the complex setting and, in section 8, for the blends at the real and quaternion settings. They remark that single moments at the quaternion setting have polynomial factors outside the standard families. The project found no statement there about where the zeros of those single moments lie, and has not read the whole paper. Real and quaternion versions of quantum theory have a long literature, of which only the result recalled above was used.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

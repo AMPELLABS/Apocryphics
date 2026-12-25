@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mirror dial · Apocryphics</title>
+<meta name="description" content="The mirror dial, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/015/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 015</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 015. A conjecture on a computed core, read by one reader.</p>
+  <h1>The mirror dial</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 015 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture beads threaded on a taut wire. The most famous unsolved problem in mathematics, the Riemann hypothesis, says that all the beads belonging to one special function sit on the wire. The beads are the places where the function equals zero, and their positions control how the prime numbers are spread out. The same guess is made for a whole family of related functions, and nobody has proved it for any of them.</p>
+<h2>The question</h2>
+<p>Mathematicians know a few functions that look very much like the special ones and still have beads off the wire. They also own a dial, found by de Bruijn and Newman, that pulls stray beads back, and the amount of turning needed is a measure of how badly a function breaks the rule. The project asked two things. It asked how much turning the best known rule-breaker needs, and it asked what happens on the road between a function that is believed to obey the rule and a function that is known to break it.</p>
+<h2>What was found</h2>
+<p>The project built that road as a circle. One point of the circle is a function believed to keep every bead on the wire. Turning a new dial mixes that function with its own mirror image, and a quarter of the way round the mixture becomes the famous rule-breaker that Davenport and Heilbronn built in 1936.</p>
+<p>A computer followed 1,862 stray beads back to the wire, one by one, at every degree of the circle. The calculation found that the circle has a gentle half and a wild half. The famous rule-breaker lives in the gentle half and needs a turn of about 0.058 on the repair dial, measured from its beads up to a height of 2,000. Its twin on the wild half needs about 1.09, which is roughly twenty times more.</p>
+<p>The calculation also watched the function that is believed to obey the rule. With beads counted up to a height of 200, the mixing dial can be turned by about one and a half degrees one way and five degrees the other way before any bead leaves the wire. With beads counted up to 30,000 the safe range has shrunk to four thousandths of a degree one way and two hundredths of a degree the other. The project conjectures that the safe range shrinks to nothing, so that the slightest mixing pushes some pair of beads off the wire somewhere.</p>
+<p>The project found a short formula for how soon a stray pair of beads returns to the wire. A pair far from other beads returns slowly, and a pair in a dense crowd of beads returns quickly, because the crowd pushes the pair back. The formula matched the computer's answers to within a fifth of one percent for pairs close to the wire.</p>
+<h2>How sure anyone can be</h2>
+<p>The circle of functions is derived, and the computer reproduced the stray beads that other researchers published for the famous rule-breaker. The repair settings are computed, and nobody outside the project has checked them. The figure of 0.058 is a floor and the true value could be higher, because beads above a height of 2,000 were not examined. The shrinking of the safe range is computed up to a height of 30,000, and the claim that it shrinks to nothing is a conjecture. The formula for the crowd is exact for an idealised row of evenly spaced beads and is conjectured to be an upper estimate for real ones. A search of published work on 2026-12-21 found nothing on this circle, which is evidence that the results are new and falls short of proof. None of this moves the Riemann hypothesis itself forward.</p>
+<p>Two expectations died. The project expected the famous rule-breaker to be the worst member of its circle, and it turned out to sit in the gentle half. An estimate of the push of the crowd that treats the beads as evenly spread is wrong by almost half, because a pair that has left the wire leaves a gap in the crowd behind it. That gap led to the formula that works.</p>
+<h2>What would prove it wrong</h2>
+<p>The conjecture about the safe range would be wrong if a longer computer run found the range stuck at some fixed width however high the beads are counted. The floor of 0.058 would be wrong only if the programs contain a mistake. A second calculation of the deciding pair of beads, by a different formula, agreed with the first, and a check by a second person is still open.</p>
+<h2>Why it might matter</h2>
+<p>Charles Newman said that if the Riemann hypothesis is true, it is only barely true, and he meant that the smallest turn of the repair dial in the wrong direction breaks it. If the project's conjecture holds, the same is true along a second, independent direction. A rule that sits at the bottom of a valley in two directions at once is a more exact target than a rule that sits on an edge in one.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a computed core. Every number below was computed on 2026-12-21 by the scripts of this page, and nobody outside the project has checked them yet. The page makes no progress on the Riemann hypothesis and claims none.</p>
+<h2>The picture first</h2>
+<p>Picture beads threaded on a taut wire. The Riemann hypothesis, in the form that covers a whole family of functions, says that every bead of a certain kind of function sits on the wire. A few functions are known to have beads off the wire, and the best known of them was built by Davenport and Heilbronn in 1936. Mathematicians already own one dial that pulls stray beads back onto the wire, the heat dial of de Bruijn and Newman, and the setting at which the last bead lands is a number called Λ. This page adds a second dial that pushes beads off the wire, and it measures with the first dial how far each push went.</p>
+<h2>The claim</h2>
+<p>One circle of functions is derived to join a function that is believed to keep every bead on the wire, its mirror image, and both Davenport-Heilbronn functions, and the heat setting Λ that repairs each member of the circle is computed for the first 200 units of height. The function with every bead on the wire is conjectured to be an isolated flat point of the circle, which means that every mixture with its mirror image, however slight, is conjectured to push some pair of beads off the wire at some height.</p>
+<h2>What it bends</h2>
+<p>The page bends the Riemann hypothesis for one Dirichlet L-function. Let χ be the character modulo 5 with χ(2) = i, write s = 1/2 + iz, and let</p>
+<pre><code style="overflow-wrap:anywhere">A(z) = w^(-1/2) (5/π)^((s+1)/2) Γ((s+1)/2) L(s, χ),
+</code></pre>
+<p>where w is the phase that makes A real for real z. The zeros of A are the beads, and real z is the wire. The mirror image of A is A(−z), which belongs to the conjugate character. The circle is</p>
+<pre><code style="overflow-wrap:anywhere">F_φ(z) = cos φ · A(z) + sin φ · A(−z).
+</code></pre>
+<p>Every member is real on the wire, so every member obeys the same mirror symmetry as the L-function. At φ = 0 the member is the L-function, at φ = 90° it is the mirror L-function, and at φ = 45° it is the Davenport-Heilbronn function, whose four known stray beads below height 200 the scripts reproduce at 85.6993, 114.1633, 166.4793 and 176.7025 with offsets 0.30852, 0.15083, 0.07436 and 0.22426. At φ = −45° it is the odd partner of that function.</p>
+<h2>The two dials</h2>
+<p>The mirror dial is the angle φ, and nothing is bent at φ = 0 or φ = 90°. The heat dial is de Bruijn and Newman's t, which multiplies the Fourier transform of F_φ by e^(tu²). De Bruijn proved that raising t only ever moves beads toward the wire, and Λ(φ) is the setting at which the last bead of F_φ lands. Dobner proved in 2020 that Λ is never negative for functions of this kind (arXiv 2005.05142), following Rodgers and Tao's proof for Riemann's own function. The generalised Riemann hypothesis for L(s, χ) is the statement Λ(0) ≤ 0, so together with Dobner's theorem it says Λ(0) = 0. De Bruijn stated his theorems for functions that are even in z, and the members of the circle are real on the wire but even only at φ = ±45°. The page relies on the general form of the result for functions that are real on the wire, and it has not checked the hypotheses of that form line by line. In the computation every stray bead that was followed moved toward the wire as t rose and reached it.</p>
+<h2>What it springs back to</h2>
+<p>At φ = 0 the page returns to the L-function, where the scan found no stray bead below height 200 and where the hypothesis says none exists. At t = 0 the heat dial is at rest and each F_φ is the plain mixture.</p>
+<h2>What was computed</h2>
+<p><code style="overflow-wrap:anywhere">mirror_circle.py</code> turned φ around the circle in steps of one degree, found every stray bead with height between 0 and 200 on both mirror sides, and followed each of 1,862 beads up the heat dial until it met its twin on the wire. Three of the 1,862 landings did not converge and are left out. The figure shows the result.</p>
+<p><img style="max-width:100%;height:auto" alt="The heat setting that lands every stray bead, around the whole circle and on the gentle half, and the computed landings measured against the two rules for when a pair lands" src="mirror_circle.png" /></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>φ</th>
+<th>Λ below height 200</th>
+<th>What sets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0° and 90°</td>
+<td>0</td>
+<td>no stray bead found</td>
+</tr>
+<tr>
+<td>6°</td>
+<td>0.0055</td>
+<td>first pair on the gentle half</td>
+</tr>
+<tr>
+<td>30° and 60°</td>
+<td>0.0521</td>
+<td>the top of the gentle half</td>
+</tr>
+<tr>
+<td>45°</td>
+<td>0.0441</td>
+<td>Davenport-Heilbronn, pair at height 85.70</td>
+</tr>
+<tr>
+<td>−5°</td>
+<td>0.0566</td>
+<td></td>
+</tr>
+<tr>
+<td>−20°</td>
+<td>0.3540</td>
+<td></td>
+</tr>
+<tr>
+<td>−44°</td>
+<td>1.0886</td>
+<td>the top of the circle, pair at height 8.84 with offset 1.807</td>
+</tr>
+</tbody>
+</table></div>
+<p>The circle has a gentle half and a wild half. Between 0° and 90° the repair setting never passes 0.0521, and between 0° and −90° it climbs to 1.0886, about twenty times higher. The Davenport-Heilbronn function sits in the gentle half at a dip between two equal humps.</p>
+<p><code style="overflow-wrap:anywhere">high_scan.py</code> followed the Davenport-Heilbronn function alone up to height 2,000. It found 80 stray pairs with offset at least 0.04, and the pair that takes the most heat to repair is the one at height 240.4047 with offset 0.36953, which lands at t = 0.057652. The de Bruijn-Newman constant of the Davenport-Heilbronn function is therefore computed to be at least 0.05765, and its true value is open because a pair with a larger offset at greater height could raise it.</p>
+<h2>How a pair leaves the wire</h2>
+<p>On the wire both A and its mirror image B(x) = A(−x) are real, so the beads of F_φ are the points where the ratio A(x)/B(x) equals −tan φ. This is derived in one line and turns the whole question into reading one curve. Between two neighbouring zeros of A the ratio makes a bump, the two beads slide toward each other as the level −tan φ rises, and they meet and leave the wire when the level passes the top of the bump. The scan confirms the square-root law that follows. For the pair at height 179.25 the square of the offset grows by 0.0381 per degree past the critical angle, and the heat needed to land the pair grows in proportion.</p>
+<p><code style="overflow-wrap:anywhere">thresholds.py</code> reads every bump below height 30,000 and gives the window of angles around φ = 0 inside which no bead has left the wire.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Beads below height</th>
+<th>Flat window around φ = 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>−1.5479° to +5.0683°</td>
+</tr>
+<tr>
+<td>500</td>
+<td>−0.5736° to +3.0350°</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>−0.0626° to +1.4051°</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>−0.0626° to +1.4051°</td>
+</tr>
+<tr>
+<td>3,000</td>
+<td>−0.0391° to +0.3204°</td>
+</tr>
+<tr>
+<td>5,000</td>
+<td>−0.0384° to +0.2114°</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>−0.0138° to +0.0646°</td>
+</tr>
+<tr>
+<td>20,000</td>
+<td>−0.0138° to +0.0410°</td>
+</tr>
+<tr>
+<td>30,000</td>
+<td>−0.0041° to +0.0197°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two ends at height 200 agree with the full scan, which lost its first pair between −1° and −2° and between +5° and +6°. The runs to heights 10,000 and 30,000 use coarser grids than the run to 3,000, and where the runs overlap their angles agree to about one percent, with the table quoting the longest run from 10,000 upward. The longest run counts 43,356 sign changes of A below height 30,000 against 43,356.6 expected from the standard counting formula, so no zero of the L-function itself was missed or found off the wire at that resolution. The window is 6.6° wide at height 200 and 0.024° wide at height 30,000, and it narrows a little faster than in proportion to one over the height, and the conjecture of this page is that it closes completely. The conjecture would follow from pairs of zeros of L(s, χ) that lie arbitrarily close together compared with their neighbours, which the random-matrix picture of zeros predicts and nobody has proved.</p>
+<p>If the conjecture holds, the L-function sits at the bottom of a valley in the plane of the two dials. Every step along the mirror dial breaks the hypothesis and needs a positive turn of the heat dial to repair, and the first pairs need about 0.95 of heat per radian on the wild side and about 0.27 per radian on the gentle side. Newman said of the Riemann hypothesis that if it is true it is only barely so, and he meant the heat dial. The mirror dial is conjectured to say the same thing from a second direction.</p>
+<h2>The crowd rule</h2>
+<p>De Bruijn's bound says that a lone pair of beads at offset d from the wire lands by t = d²/2. Beads on the wire near the pair speed the landing. A comb of evenly spaced pairs, the function cos(πρz) − a with ρ beads per unit length, can be solved exactly under the heat dial, and its pairs land at</p>
+<pre><code style="overflow-wrap:anywhere">t = ln cosh(π ρ d) / (π ρ)².
+</code></pre>
+<p>The rule returns d²/2 when the crowd is thin and gives d/(πρ) when the crowd is dense. Against the 1,859 computed landings above height 3, with ρ taken as the mean density of zeros at that height, the rule is within 0.2% for offsets below 0.1, within 2% at the median for offsets up to 0.5, and too high by a median of 24% for offsets above 1. No computed landing exceeds the rule by more than 0.3%. The rule is conjectured to be an upper estimate that becomes exact as the offset shrinks. If that holds, pairs at great height land early however far they stray, because the crowd grows without limit, and Λ for any member of the circle is decided below a finite height.</p>
+<h2>A second circle, with Riemann's own beads</h2>
+<p><code style="overflow-wrap:anywhere">zeta_window.py</code> repeats the window count with Riemann's own function in place of the L-function modulo 5. The partner on the circle is the L-function of the character modulo 4, and each function is divided by its smooth size so that the two enter on an equal footing at every height. The functions mixed are then the two Hardy Z-functions, and the bead rule is the same, a pair of Riemann zeros leaves the wire when the mixing level passes the top of the bump between them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Riemann zeros below height</th>
+<th>Flat window around φ = 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>−2.868° to +18.839°</td>
+</tr>
+<tr>
+<td>500</td>
+<td>−2.410° to +2.252°</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>−0.927° to +2.252°</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>−0.307° to +0.727°</td>
+</tr>
+<tr>
+<td>5,000</td>
+<td>−0.057° to +0.561°</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>−0.057° to +0.038°</td>
+</tr>
+<tr>
+<td>30,000</td>
+<td>−0.050° to +0.038°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The run counts 35,673 sign changes of Riemann's function below height 30,000 against 35,672.6 expected. The window is 21.7° wide at height 200 and 0.088° wide at height 30,000, so the valley around Riemann's own function is computed to narrow in the same way as the valley around the L-function modulo 5. The positive edge has been set since height 5,229 by one pair of zeros that lie 0.041 apart, and the window did not move between 10,000 and 20,000, which is how a record-driven quantity behaves and is also what a window that has stopped closing would look like at first. A longer run decides between the two. This circle has no single functional equation behind it, so the heat dial of the first circle does not carry over, and the second circle supports the valley reading without measuring Λ.</p>
+<h2>What would snap it</h2>
+<p>The conjecture that the flat window closes dies if a longer run finds the window stuck at a fixed width over several decades of height, and <code style="overflow-wrap:anywhere">thresholds.py</code> with a larger height is the cheapest test. The crowd rule dies as an upper estimate if a landing is found that exceeds it by more than the error of the computation. The claim that Λ(φ) is new dies if the curve is found in print, in which case the page stays and credits the source. The lower bound 0.05765 for the Davenport-Heilbronn function cannot die short of a mistake in the scripts. <code style="overflow-wrap:anywhere">independent_check.py</code> recomputed the landing of the pair at height 240.4047 by a different formula, the heat-kernel integral of mpmath's own L-function at 25 digits, and found a double zero at the claimed point to six parts in ten million, with the pair still off the wire at t − 0.003 and on it at t + 0.003. A check by a second person remains open.</p>
+<h2>What died, and what casts the shadow</h2>
+<p>The first estimate of the crowd's pull treated the beads on the wire as an even sea and predicted that the pair at height 85.70 would land at t = 0.026. The pair lands at 0.0441, so the even sea died. The shadow is cast by the pair itself. A pair that has left the wire took two places out of the crowd, so the beads nearest to it are missing, and the comb model that respects this gave the crowd rule.</p>
+<p>The expectation that the Davenport-Heilbronn function is the most broken member of its circle died. The function sits in the gentle half, and its odd partner at −45° needs twenty-five times more heat. The shadow is cast by the first coefficient of the Dirichlet series. On the wild half the leading terms of the two mixed series nearly cancel, 0.386 against 1.36 for the second term at −45°, and a series with a weak first term can vanish far to the right, here out to real part 2.3.</p>
+<p>Mixing Riemann's ξ with the other function after dividing both by one fixed number gives a window that hardly narrows after height 111 and still reads −0.09° to +0.40° at height 10,000, which by this page's own rule would count against the conjecture. The shadow is cast by a factor of s(s − 1) that ξ carries and the other function does not, which makes ξ grow like the height to the power 1.5 against its partner, so that one fixed mixing angle means a weaker and weaker mix at greater heights. Dividing by the smooth growth removes the stall, and the lesson for every circle of this kind is that a mixing angle only means something between partners of equal size.</p>
+<p>Reading the critical angles from the turning points of the ratio is wrong and disagrees with the scan by a factor of twenty. <code style="overflow-wrap:anywhere">thresholds.py</code> uses the bumps between neighbouring zeros and agrees with the scan at both ends of the window.</p>
+<h2>A note on the golden ratio</h2>
+<p>The phase w has argument arctan(1/φ_g), where φ_g is the golden ratio, because the character lives on the fifth roots of unity. Davenport and Heilbronn's own mixing constant 0.28408 is the tangent of half that angle. The simplest function known to break Riemann's rule is built on the pentagon, which is established and gives the atlas an honest link between its golden ratio node and its zeta node.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>Library against mpmath at four points up to height 150</td>
+<td>agreement to 1e-11 or better</td>
+<td><code style="overflow-wrap:anywhere">mirror_lib.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Known stray zeros of the Davenport-Heilbronn function at φ = 45°</td>
+<td>reproduced to every digit compared</td>
+<td><code style="overflow-wrap:anywhere">mirror_circle.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Λ around the circle, heights below 200</td>
+<td>computed, 0.0521 at most on the gentle half and 1.0886 on the wild half</td>
+<td><code style="overflow-wrap:anywhere">mirror_circle.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Davenport-Heilbronn function to height 2,000</td>
+<td>80 stray pairs, Λ at least 0.057652</td>
+<td><code style="overflow-wrap:anywhere">high_scan.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Landing of the pair at height 240.4047 recomputed by the heat-kernel formula with mpmath</td>
+<td>survived, double zero at the claimed point to 6e-7</td>
+<td><code style="overflow-wrap:anywhere">independent_check.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Flat window around the L-function to height 30,000</td>
+<td>narrows from 6.6° wide to 0.024° wide</td>
+<td><code style="overflow-wrap:anywhere">thresholds.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Count of zeros of the L-function on the line below height 30,000</td>
+<td>43,356 found against 43,356.6 expected</td>
+<td><code style="overflow-wrap:anywhere">thresholds.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Even-sea estimate of the crowd's pull</td>
+<td>died, 0.026 against 0.0441</td>
+<td>this page</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Crowd rule against 1,859 landings</td>
+<td>survived as an upper estimate, exact to 0.2% for small offsets</td>
+<td><code style="overflow-wrap:anywhere">mirror_circle.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Davenport-Heilbronn as the most broken member</td>
+<td>died, its odd partner needs 25 times more heat</td>
+<td><code style="overflow-wrap:anywhere">mirror_circle.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>First reading of the critical angles</td>
+<td>died, wrong turning points</td>
+<td><code style="overflow-wrap:anywhere">thresholds.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Flat window around Riemann's own function, mixed with L(χ₄) on an equal footing, to height 30,000</td>
+<td>narrows from 21.7° wide to 0.088° wide</td>
+<td><code style="overflow-wrap:anywhere">zeta_window.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>The same window with one fixed normaliser</td>
+<td>died, the stall was an artefact of the unequal growth of the two partners</td>
+<td><code style="overflow-wrap:anywhere">zeta_window.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>Riemann zeta function, the golden ratio, and the flat-end zeros node of conjecture 010.</p>
+<h2>Prior work</h2>
+<p>De Bruijn 1950 and Newman 1976 for the heat dial, Rodgers and Tao 2018 and Dobner 2020 for Λ ≥ 0, Davenport and Heilbronn 1936 for the function, and Spira 1994 for its stray zeros, all quoted from memory except Dobner's paper, which was confirmed by search on 2026-12-21. Bombieri and Hejhal studied the zeros of such mixtures on the line in 1995, also quoted from memory. Searches on 2026-12-21 for the de Bruijn-Newman constant of the Davenport-Heilbronn function, and for the heat flow applied to mixtures of L-functions, found papers on Λ for single L-functions and nothing on this circle. A search that finds nothing is evidence and never proof that the curve is new.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

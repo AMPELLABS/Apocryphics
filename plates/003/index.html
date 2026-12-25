@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why 2√2 · Apocryphics</title>
+<meta name="description" content="Why 2√2, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/003/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 003</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 003. An open question on established results, read by one reader.</p>
+  <h1>Why 2√2</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 003 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture a game for two players, Alice and Bob, who sit in separate rooms and cannot talk. In every round, each player is handed a coin showing heads or tails and must call out a word, red or blue. They win the round when they call the same word, except when both were handed tails, and then they win by calling different words. They can plan as much as they like before the game starts, but once it starts they are cut off.</p>
+<h2>The three ceilings</h2>
+<p>Players who agree on a plan in advance can win at most three rounds out of four, and the project checked every possible plan to confirm that.</p>
+<p>Players who share a pair of entangled particles can do better. Entanglement is the quantum link between two particles that makes them behave as one system however far apart they are. By measuring their particles in a clever way before they answer, the players can win about 85 rounds out of 100. Experiments since 2015 have shown, with every known loophole closed, that nature really does let players beat the advance plan.</p>
+<p>A world that obeys only one rule, that no message can travel faster than light, would allow the players to win every single round. The project checked that such a perfect strategy would still not let Alice send Bob a message, so the speed limit alone does not forbid it.</p>
+<p>Nature stops at 85 out of 100. Physicists usually turn the win rate into a score, and in that score the three ceilings are 2, about 2.83, and 4. The middle number is two times the square root of two, which gives the conjecture its name.</p>
+<h2>The question</h2>
+<p>Nature allows more than an advance plan and less than the speed limit permits. No accepted law of physics explains why nature stops exactly at 2.83. The speed limit is too weak to explain it, so something other than the speed limit holds entanglement back.</p>
+<p>Theo's starting idea is that entanglement breaks the speed limit and that the speed limit is the weak point of physics. The arithmetic points to a sharper version of that intuition. Entanglement does not send messages faster than light, and the speed limit is still not the thing that sets nature's ceiling. This page leaves the speed limit itself untouched. Conjecture 016 changes the rule that gives quantum chances and finds that almost any change lets a message slip past the speed limit, and conjecture 027 asks whether the speed limit is a law or a leak that closed by itself.</p>
+<h2>What was found</h2>
+<p>The project computed all three ceilings from scratch and confirmed the known gap. One published argument shows that any world scoring above about 3.27 would make every shared computation trivially easy with a single bit of talk, which most physicists take as too good to be real. That still leaves a band of scores from 2.83 to 3.27 that neither the speed limit nor that argument rules out. One proposed principle, called information causality, closes the band exactly at 2.83, but physicists do not yet accept information causality as a law of nature.</p>
+<h2>How sure anyone can be</h2>
+<p>The three ceilings are established, and the project's program reproduces them. The question of why nature stops at 2.83 is open, here and everywhere else.</p>
+<h2>What would prove it wrong</h2>
+<p>The claim dies on the day a principle that physicists accept is shown to force the ceiling down to 2.83. Information causality would do it if it were accepted as a law of nature or derived from one.</p>
+<h2>Why it might matter</h2>
+<p>The ceiling on entanglement is one of the cleanest numbers in physics, and the reason for it is missing. Whatever sets that ceiling is a rule of nature that nobody has written down yet, and on the project's map entanglement is the idea that most other ideas lean on.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is open. The three ceilings and the gap between them were computed from scratch on 2026-12-11.</p>
+<h2>The picture first</h2>
+<p>Two players, Alice and Bob, sit in separate rooms. Each one is handed a random bit and must answer with a bit, and they win a round when their answers agree, except in the round where both were handed a 1, when they win by disagreeing. Turn the win rate into a score called S, the CHSH score, and three different worlds give three different ceilings.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>World</th>
+<th>Best score</th>
+<th>Win rate</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Players who agree on a plan in advance</td>
+<td>2</td>
+<td>75%</td>
+<td>every plan checked, <code style="overflow-wrap:anywhere">chsh_three_ceilings.py</code></td>
+</tr>
+<tr>
+<td>Players who share entangled particles</td>
+<td>2√2 = 2.828</td>
+<td>85.4%</td>
+<td>Tsirelson 1980, and the script finds it</td>
+</tr>
+<tr>
+<td>Any world that only forbids sending a message</td>
+<td>4</td>
+<td>100%</td>
+<td>the Popescu-Rohrlich box, which the script checks sends nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Experiments since 2015 beat the advance plan with every loophole closed, and experiments that close fewer loopholes come close to 2.828. Nature still stops at 2.828, though the speed limit alone would let it reach 4.</p>
+<h2>The claim</h2>
+<p>No accepted physical principle explains why the quantum ceiling is 2√2. The speed limit is too weak to explain it, so something other than the speed limit holds entanglement back.</p>
+<h2>What it bends</h2>
+<p>The page bends the speed limit, which the atlas writes as no-signaling, P(a | A, B) = P(a | A). Theo's starting idea is that entanglement is faster than light and that the speed limit is the weak point. The arithmetic points at a sharper version of that intuition. The speed limit holds, and it is also not the thing that sets nature's ceiling. This page does not turn the speed limit itself. Conjecture 016 turns the rule that gives quantum chances and finds that almost every setting lets a message leak past the speed limit, and conjecture 027 asks whether the speed limit is a law or a leak that closed by itself.</p>
+<h2>The dial</h2>
+<p>The dial mixes a Popescu-Rohrlich box with pure noise at strength v, so that S = 4v. At v = 1/2 the box is no better than an advance plan, at v = 1/√2 it matches entanglement, and at v = 1 it is the full box.</p>
+<h2>What it springs back to</h2>
+<p>At v = 1/√2 the dial returns exactly to quantum theory's ceiling, and below v = 1/2 it returns to a classical world.</p>
+<h2>What would snap it</h2>
+<p>The claim dies when a principle that physicists accept is shown to force S ≤ 2√2. Information causality (Pawłowski and coworkers, Nature 2009) recovers 2√2 for this dial, so the claim dies the day information causality is accepted as a law of nature or derived from one. A computation that finds a world with S between 2.828 and 4 which breaks no accepted principle would make the question sharper without killing it.</p>
+<h2>The measured gap</h2>
+<p>Brassard and coworkers showed in 2006 that any box scoring above 4√(2/3) = 3.266 makes every distributed computation trivial with a single bit of talk, which is widely taken as too good to be physical. The speed limit and that communication argument together still leave the band from 2.828 to 3.266 open, and only information causality, which is not yet an accepted law, closes it.</p>
+<pre><code style="overflow-wrap:anywhere">2.8284  &lt;  S  &lt;  3.2660     the band that neither the speed limit nor the communication argument rules out
+</code></pre>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-11</td>
+<td>Every advance plan</td>
+<td>the best score is 2</td>
+<td><code style="overflow-wrap:anywhere">chsh_three_ceilings.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Entangled qubits, angles searched</td>
+<td>2.828427125, matching 2√2 to nine places</td>
+<td><code style="overflow-wrap:anywhere">chsh_three_ceilings.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Popescu-Rohrlich box</td>
+<td>score 4, and Alice's own odds change by 0 when Bob switches setting</td>
+<td><code style="overflow-wrap:anywhere">chsh_three_ceilings.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Next tests</h2>
+<p>The almost-quantum set of correlations is the natural next object, because it is slightly larger than the quantum set and satisfies every proposed principle except possibly information causality. Placing it on the same dial would show how much of the band it fills.</p>
+<h2>Links into the atlas</h2>
+<p>Why 2 sqrt 2?, Quantum ceiling 2 sqrt 2, No-signaling ceiling 4, Classical ceiling 2, Information causality, No-signaling, Entanglement.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The size law at the Page curve · Apocryphics</title>
+<meta name="description" content="The size law at the Page curve, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/007/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 007</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 007. A conjecture on a computed toy model and published results, read by one reader.</p>
+  <h1>The size law at the Page curve</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 007 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture a hotel with a fixed number of rooms. Every guest who checks out keeps up a phone call with someone who is still inside. While fewer than half the guests have left, every caller can find a partner in the building. Once more than half have left, the building does not have enough rooms to hold a partner for every caller, so something has to change about who is talking to whom.</p>
+<h2>The question</h2>
+<p>A black hole is that hotel. Its rooms are the hidden arrangements inside it, the number that the size of its skin measures, and the guests checking out are the faint glow of particles that Stephen Hawking showed every black hole gives off. Conjecture 005 said that when two things combine, the number of arrangements going in, multiplied together, is exactly the number coming out. Conjecture 006 found that a merging black hole seems to break that rule, because the merged hole has far more rooms than the two holes had together. The question here is whether the rule still holds exactly once every guest who left is counted too.</p>
+<h2>What was found</h2>
+<p>The project built small computer models of black holes out of quantum bits and ran them on 2026-12-12. In the first model two small holes merged into a bigger one, so the number of rooms grew, just as it does for real black holes. The exact count of arrangements actually in use did not change at all, to fifteen decimal places. The extra rooms were simply empty rooms.</p>
+<p>In the second model a hole let its bits out one at a time. If the hole keeps its count, the number of arrangements the escaped bits use grows until half of them are out and then shrinks back to nothing, which physicists call the Page curve, after Don Page. If the hole loses information, as Hawking argued in 1976, the count keeps growing, and after the halfway point the escaped bits would need more partners inside than the hotel has rooms. The model showed exactly that overflow at every step after halfway, which is why the information puzzle and the counting rule of 005 are the same question.</p>
+<p>The models also found why merging black holes never get into trouble. Hawking's law that a black hole's skin never shrinks guarantees that a merged hole always has at least as many rooms as its two parents together, so there is always room for every partner of everything the parents gave off before. A merged hole even looks younger than an old one, using about 64 percent of its rooms when two equal holes merge.</p>
+<h2>Two matches that were followed up</h2>
+<p>At the halfway point the numbers that measure how mixed the escaped bits are turned out to be the Catalan numbers 1, 2, 5, 14 and so on. The same numbers count the ways that an even number of electrons can pair off into nothing, from the arithmetic of conjecture 005. The project treats matches like this as rare and investigated it instead of calling it chance, and the match has a real cause. Both counts come from drawing pairs of points joined by arcs that never cross, and the 2019 gravity calculations sum over shapes of space built on the same rule.</p>
+<p>The number 1.41, the square root of 2, also came back. In the simplest version a hole reaches its halfway point when its mass has fallen to its starting mass divided by 1.41, and two equal holes that merge can never end up lighter than 1.41 times one of them. Both come from the same fact, that a hole's skin grows with the square of its mass.</p>
+<h2>How sure anyone can be</h2>
+<p>The computer results are computed and match published work. The rule that the count is kept exactly is a conjecture, and it holds only if black holes never destroy information. The 2019 calculations by Penington and by Almheiri, Engelhardt, Marolf and Maxfield support that, and every model on this page reproduces results that others published first. Those calculations were done in a simplified two-dimensional version of gravity, and a group led by Geng and Karch argued in 2022 that the same method may not carry over to gravity as it works in our universe. The reading that the skin law is what keeps the count safe is this project's own way of putting it, and nobody has yet checked whether someone said it first.</p>
+<h2>What would prove it wrong</h2>
+<p>The conjecture dies if black holes are shown to keep giving off unrelated glow after their halfway point, which is the overflow the model showed for Hawking's original picture. No experiment can test that today, because the glow of a real black hole is far too faint to catch.</p>
+<h2>Why it might matter</h2>
+<p>The black hole information puzzle is where gravity and quantum mechanics disagree most sharply. This page shows that the puzzle is the same question as the project's simple rule about one plus one, and it points to two new things to compute, a black hole that gives off golden-ratio particles and a comparison with the doughnut of conjecture 001.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a derived core. The toy models were computed on 2026-12-12 with <code style="overflow-wrap:anywhere">size_law_information.py</code>, and the papers cited below were checked against their arXiv records.</p>
+<h2>The picture first</h2>
+<p>Picture a hotel with a fixed number of rooms, where every guest who checks out keeps up a phone call with someone still inside. While fewer than half the guests have left, every caller can find a partner in the building. Once more than half have left, the building no longer has enough rooms to hold a partner for every caller, so either the calls start pairing up among the guests outside or some calls are connected to nobody. A black hole is that hotel, the rooms are its inner states, and the guests leaving are the quanta of Hawking radiation.</p>
+<h2>The claim</h2>
+<p>The size law of conjecture 005 is conjectured to survive gravity exactly in its fine-grained form, which means that the ranks of the two holes going into a merger multiply, and the rank of everything coming out, the final hole together with every wave and every quantum of radiation, equals that product at every moment. The coarse count of 006, the horizon area, is conjectured to play a single role in that law, which is to guarantee that the hotel always has enough rooms. The hole is never asked to hold more partners than its area allows, and the area theorem is what keeps that promise through a merger.</p>
+<h2>What it bends</h2>
+<p>The page bends the size law of 005, fusion sizes multiplying going in and adding back coming out, by switching on G and hbar together and letting the system leak into its surroundings. Its nodes in the atlas are Fusion rule, Information paradox and the new node Page curve.</p>
+<h2>The dial</h2>
+<p>The dial is the Rényi order n of the entropy used to count states. At n = 0 the entropy is the logarithm of the rank, the number of states the radiation actually uses, which is exactly the size that 005 multiplies and adds. At n = 1 it is the von Neumann entropy of Page's curve, and at n = 2 it is the purity that replica calculations reach first. The same Rényi family runs through conjecture 001, where the order 1/2 member is the sum of square roots of the loop shares.</p>
+<h2>What it springs back to</h2>
+<p>At n = 0 the Page curve becomes a sharp kink. A hole of N qubits that emits k of them, scrambling the rest after each emission, leaves radiation whose rank is exactly 2 to the power of the smaller of k and N - k, so the rank grows by a factor of 2 with each quantum until the halfway step and then shrinks by the same factor (<code style="overflow-wrap:anywhere">size_law_information.py</code>, part B). That kink is the size law of 005 written as a clock. With G switched off there is no horizon to set the number of rooms, and the bookkeeping is ordinary unitary quantum mechanics, where the law holds by construction.</p>
+<h2>What was computed</h2>
+<p>Part A of the script merges two toy holes of 3 qubits each, both entangled with 3 qubits of their own earlier radiation, into a final hole of 8 qubits plus 2 qubits of waves. The final hole has more room than the two inputs together, 5.5452 nats against 4.1589, which plays the part of the area growing in 006. The entropies of the inputs add, and the entropy of the final hole together with its waves equals that sum to all ten printed digits at Rényi orders 0, 1/2, 1 and 2, with the largest difference in the spectrum below 2e-16. Coarse room grew while the fine count stayed exactly fixed, which is the claim in a toy.</p>
+<p>Part B evaporates a 12-qubit hole one qubit at a time. The unitary curve stays under the room at every one of the 13 steps, and its von Neumann entropy peaks at 3.664 nats, 0.495 below the room of 4.159 at the halfway step, close to Page's deficit of 1/2. Hawking's curve, where each emitted quantum stays paired with a partner inside, exceeds the room at all 6 steps after the halfway point. That excess is the size law snapping, since the radiation would then be entangled with more states than the hole has left.</p>
+<p>Part E puts the merger of 006 on the same clock. If both parents were old holes, fully entangled with their earlier radiation, the merged equal-mass hole holds 2 units of fine-grained entropy in a room of 3.128 units, so it uses 0.6395 of its room. The area theorem's floor of 2 is exactly the condition for the merged hole to still have room for every partner of both parents' radiation, which is the sense in which the area theorem keeps the promise of the size law. With Page's 1976 ratio of 1.4847 between the entropy radiated and the entropy the hole loses, the merged hole looks like a lone hole that has lost 30.1% of its entropy, well short of the Page point at 40.25%, so a merger turns an old hole back into a younger one. As the mass ratio falls toward 0.01 the merged hole uses 0.9818 of its room and the reset disappears.</p>
+<h2>Two matches that were investigated</h2>
+<p>The first match turned up in part C. At the Page point, where the hole and the radiation have the same number m of states, the Rényi entropies fall short of ln m by ln C_n / (n - 1), where C_n is the n-th Catalan number, and simulations at m = 256 give 0.3275, 0.4997, 0.6928 and 0.8044 against predictions of 0.3278, 0.5000, 0.6931 and 0.8047 for n = 1/2, 1, 2 and 3. Part D counts the singlets, the ways to fuse to nothing, among 2n spin-1/2 particles in the arithmetic of 005, and the counts are 1, 2, 5, 14, 42, 132 and 429, which are the same Catalan numbers. Under the project's rule that coincidence is rare, this match was traced to its source, and both counts come from the same object. The singlets of 2n spins have a basis of non-crossing pairings of 2n points, which is the Rumer and Temperley-Lieb picture, and the moments of a random density matrix at the Page point are sums over non-crossing partitions of n points, which are in one-to-one correspondence with non-crossing pairings of 2n points. Penington, Shenker, Stanford and Yang computed the Page transition in their simple model of gravity by summing replica geometries over all planar topologies with methods from free probability, so the gravitational sum is built on the same non-crossing structure. The match is explained by a shared cause and is not a coincidence. The order 1/2 member has C_1/2 = 8/(3π), so the sum of square roots of the Schmidt weights at the Page point is √m times 8/(3π), the quantity that conjecture 001 studies for loop shares.</p>
+<p>The second match is the number √2. With a ratio of 1 between radiated and lost entropy, a hole reaches its Page point when half its area is gone, at 1/√2 = 0.7071 of its starting mass. The same √2 is the mass floor of an equal-mass merger in 006. Both come from area growing as mass squared, so that halving or doubling the area moves the mass by √2, and the match has that shared cause. With Page's ratio of 1.4847 the Page point moves to 0.7730 of the mass and 0.5381 of the lifetime, which agrees with the 53.81% that Page published in 2013.</p>
+<h2>What would snap it</h2>
+<p>The claim snaps if black hole evaporation is shown to follow Hawking's curve past the halfway point, because the radiation would then be entangled with more states than the hole has rooms, as part B shows. The semiclassical evidence against that comes from the quantum extremal surface and island calculations of 2019, and those calculations were done mostly in two-dimensional Jackiw-Teitelboim gravity coupled to a bath. Geng, Karch and coworkers argued in 2022 that islands may be inconsistent with long-range massless gravity in higher dimensions, because the gravitational Gauss law lets an excitation inside an island be detected from outside. If that argument holds, the claim does not snap, but the best evidence for it stops covering the universe we live in, and the question returns to the open corner of the tesseract where c, G, hbar and k_B are all switched on.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td>Merger into a larger final hole, Rényi orders 0, 1/2, 1 and 2</td>
+<td>fine count unchanged to within 2e-16 while the room grew from 4.1589 to 5.5452 nats</td>
+<td><code style="overflow-wrap:anywhere">size_law_information.py</code>, part A</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Evaporation of 12 qubits</td>
+<td>unitary curve under the room at all 13 steps, Hawking's curve over it at 6</td>
+<td><code style="overflow-wrap:anywhere">size_law_information.py</code>, part B</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Rényi deficits at the Page point against ln C_n / (n - 1)</td>
+<td>agree to 0.0003 at m = 256 for n = 1/2, 1, 2, 3</td>
+<td><code style="overflow-wrap:anywhere">size_law_information.py</code>, part C</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Singlets of 2n spin-1/2 against Catalan numbers</td>
+<td>equal for 2n up to 14, explained by non-crossing pairings</td>
+<td><code style="overflow-wrap:anywhere">size_law_information.py</code>, part D</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Page point with Page's ratio 1.4847</td>
+<td>0.5975 of the entropy, 0.7730 of the mass, 0.5381 of the lifetime, matching Page 2013</td>
+<td><code style="overflow-wrap:anywhere">size_law_information.py</code>, part E</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Merged hole on the Page clock</td>
+<td>equal masses use 0.6395 of the room, like a lone hole 30.1% into its entropy</td>
+<td><code style="overflow-wrap:anywhere">size_law_information.py</code>, part E, ratios from 006</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Leads that turned up</h2>
+<p>The first lead is an anyonic Page curve, and it is left for another page. The Catalan count of singlets is the loop weight d = 2 member of the Temperley-Lieb family, and at d = φ the same pairing rules give the Fibonacci anyon of 005, where Jones proved in 1983 that d must be 2 cos(π/k) or at least 2, a hard stop of the same kind as Ostrik's. A black hole that radiates Fibonacci anyons would gain ln φ of room per quantum instead of ln 2, and its Page curve at order 0 would count Fibonacci numbers. Whether the Page point deficits then follow a golden version of the Catalan numbers is a computation that nobody in this project has run.</p>
+<p>The second lead joins this page to 001. The order 1/2 Rényi entropy at the Page point carries the constant 8/(3π), and 001 measures the same order 1/2 functional on the shares of loops on a torus. Whether the shares of the golden-ratio (Markov) torus look like the Schmidt weights of a random state at some dimension is a question that can be answered with a histogram.</p>
+<p>The third lead is the merger reset in part E. If mergers make holes younger on the Page clock, a population of holes that merge often would sit further from their Page points than isolated ones, and the share of its room a merged hole uses climbs from 0.6395 to 0.9818 as the mass ratio falls. That is an observation about bookkeeping and makes no prediction anyone can measure today.</p>
+<h2>Links into the atlas</h2>
+<p>Page curve, Non-crossing pairings, Information paradox, Fusion rule, Two spins make 3 and 1, Area theorem, Merger arithmetic, Renyi entanglement entropy, Fibonacci anyon, Bekenstein-Hawking entropy.</p>
+<h2>Prior work</h2>
+<p>Every computed result on this page is known. Page derived the average entropy of a subsystem in 1993 and the time dependence of radiation entropy, with the ratio 1.4847 from his 1976 work, in 2013. The quantum extremal surface calculations are Penington's (arXiv 1905.08255, JHEP 09 (2020) 002) and Almheiri, Engelhardt, Marolf and Maxfield's (arXiv 1905.08762, JHEP 12 (2019) 063). The replica wormholes are Penington, Shenker, Stanford and Yang's (arXiv 1911.11977, JHEP 03 (2022) 205) and Almheiri, Hartman, Maldacena, Shaghoulian and Tajdini's (arXiv 1911.12333, JHEP 05 (2020) 013). The objection about long-range gravity is Geng, Karch and coworkers' (JHEP 01 (2022) 182). Catalan moments at the Page point are standard random matrix theory, the Marchenko-Pastur law at ratio 1. The framing is the only part offered as this project's own, which reads the area theorem as the room that the size law needs and the Rényi order as the dial between the size law and the Page curve. A search for that framing has not been made yet.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

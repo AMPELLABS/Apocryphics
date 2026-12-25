@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The group-size dial · Apocryphics</title>
+<meta name="description" content="The group-size dial, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/034/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 034</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 034. A conjecture on an established core, with computed numbers, read by one reader.</p>
+  <h1>The group-size dial</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 034 in everyday words. The work was computed on 22 December 2026 and nobody outside the project has checked it.</p>
+<h2>A picture from ordinary life</h2>
+<p>A stone hangs on a string above a pond. While it hangs, the water is smooth. Lower the string and the stone comes nearer, and when it touches, a ring spreads from one point.</p>
+<h2>The question</h2>
+<p>An earlier page of this project, number 019, looked at the theories that describe light and the strong force, and asked when such a theory changes suddenly, the way ice lets go, and when it changes smoothly, the way butter softens. In a flat world of two dimensions every theory it tried changed smoothly. That page only tried the two smallest kinds of theory. Each such theory has a size, the size of its family of symmetries. The question here is what happens as that size grows.</p>
+<h2>What was found</h2>
+<p>In two dimensions the theory changes smoothly at every size the computer tried, from 2 to 32. It has been known since 1980 that a theory of endless size does not. It has one special setting at which its behaviour changes.</p>
+<p>The stone in the picture is a setting at which the theory's main sum comes to nothing. For a theory of any finite size these settings are not real settings. They sit off to the side, among numbers that have an imaginary part, like a stone above the water. The computer found that the nearest stone comes down toward the special setting as the size grows, and that its distance from that setting is about 1.16 divided by the size raised to the power two thirds. It never touches for a finite size.</p>
+<p>The spot where the stone is headed turned out to belong to a famous curve from the study of chance, the Tracy and Widom law, which describes the largest of a big set of random numbers of a certain kind. The stone is headed for the place where that curve comes to nothing.</p>
+<p>The size was also turned to values that are not whole numbers and to values below zero, which a formula from the published work allows. A theory of size two and a half behaves well. Below zero the main sum comes to nothing at every whole negative size, more deeply at each one, in the same pattern as a function that measures how big the family of symmetries is.</p>
+<h2>How sure anyone can be</h2>
+<p>The sudden change at endless size and the link to the famous curve are published results, quoted here from memory. The computed numbers agree with them to about one part in a hundred. The idea that the height of the stone tells how close any such theory is to a sudden change is a conjecture.</p>
+<h2>What would prove it wrong</h2>
+<p>A longer run at larger sizes would prove the landing spot wrong if the stone headed somewhere else. A theory whose stone touched the water without any change in the theory would prove the wider idea wrong.</p>
+<h2>Why it might matter</h2>
+<p>The same kind of theory in four dimensions, with no ruler to measure by, is the subject of one of the seven prize problems in mathematics, and when it changes suddenly is not settled there. This page works where the answer is already known, and it shows what the answer looks like there. A stone on a string is something that can be measured in the hard case too.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on an established core. The numbers were computed on 2026-12-22 by <code style="overflow-wrap:anywhere">group_size.py</code>, and nobody outside the project has checked them yet. The change at infinite group size is Gross and Witten's and Wadia's, published in 1980, and the link from the same determinant to the Tracy and Widom law is Baik, Deift and Johansson's, published in 1999. Both are recalled from memory here and were not read again for this page. The reading of the two together as a second dial on conjecture 019 is this page's own.</p>
+<h2>The picture first</h2>
+<p>A stone hangs on a string above a pond. While it hangs, the water under it is smooth, and nothing on the surface says that a stone is there. Lower the string and the stone comes nearer, and at the moment it touches, a ring spreads from one point on the water. This page is about a family of theories in which the stone never touches for any size of theory a person could write down, and the length of the string is set by one number that can be turned.</p>
+<h2>The claim</h2>
+<p>Conjecture 019 took the force fields of physics through two, three, four, five and six dimensions and found that each one softens smoothly for as long as it has a ruler. In two dimensions every theory has a ruler, and every theory on that page softened smoothly there.</p>
+<p>That page turned one dial, the dimension. A gauge theory has a second number, the size N of its symmetry group, and conjecture 019 held it at 1 and 2. This page turns it. In two dimensions the theory with group U(N) is computed here to soften smoothly at every N from 2 to 32, as conjecture 019 says it should, and it is published that at endless N it does not. At endless N the theory has a point, at coupling x = 1/2, where it changes its behaviour, and the change is gentler than ice letting go, because only the third rate of change jumps.</p>
+<p>The stone of the picture is a zero of the theory's partition function, a setting of the coupling at which the sum over all field shapes comes to nothing. For a real coupling the sum is positive, so every zero hangs off the real line, in the plane of complex couplings. The page computes that the nearest zero comes down on the point x = 1/2 as the group grows, at a distance that the computed numbers put at 1.164 divided by N to the power 2/3, close to the 1.166 that the Tracy and Widom law predicts, and that it never arrives for a finite group.</p>
+<p>The conjectured part is a reading of where it lands. The place the stone comes down, measured in its natural units, is computed to be a zero of the Tracy and Widom law, the law that governs the largest eigenvalue of a large random matrix. That law is positive on the real line, and its nearest zero sits at t = −0.2612 ± 2.9266 i. The rule of conjecture 019, that a theory holds together for as long as it has a ruler, is conjectured to hold at every finite group size and to fail only at the endless one, and the distance of this one zero from the real line is conjectured to be the measure of how far a given theory is from failing.</p>
+<h2>What it bends</h2>
+<p>The page bends the size N of the symmetry group of a gauge theory, a number that conjecture 019 kept at its two smallest values. No other page of the project turns this dial.</p>
+<h2>The dials</h2>
+<p>The dial is N. It was turned through every whole number from 2 to 20 and then to 24, 28 and 32, and the endless end was reached through the published limit. The coupling x is the inverse of the usual coupling λ, and it was allowed to be complex, because the zeros live there.</p>
+<p>A second script, <code style="overflow-wrap:anywhere">through_zero.py</code>, turns the dial between the whole numbers and below zero. The determinant that defines the theory has N rows, so a fractional N needs another formula, and a published one exists, a determinant over the numbers N, N + 1, N + 2 and onward in which N enters as an ordinary number. It was turned from −4.5 to 4 in steps of a quarter. Complex N was not tried.</p>
+<h2>How far it goes</h2>
+<p>The computed range is N from 2 to 32 in two dimensions for the group U(N). The claim about the landing place rests on the published limit and on the agreement below, which is to about one percent after the numbers are carried to endless N.</p>
+<h2>What was computed</h2>
+<p>The partition function for one elementary square of the lattice is the determinant of an N by N table of Bessel functions, Z_N(x) = det I_(j−k)(2 N x). In two dimensions the whole lattice is a product of such squares, so this one function carries the theory.</p>
+<p>The script first checks the determinant against the published free energy at endless N, which is x² below x = 1/2 and 2x − ln(2x)/2 − 3/4 above it. At N = 18 the two agree to 0.09000 against 0.09000 at x = 0.3, 0.24991 against 0.25000 at x = 0.5 and 0.61412 against 0.61500 at x = 0.8.</p>
+<p>It then computes the Tracy and Widom law from its definition, the determinant of one minus the Airy kernel, and continues it to complex t. On the real line the value at t = −2 comes out 0.4132241425, the published value. Off the real line the script finds zeros at t = −0.2612 ± 2.9266 i and at t = 0.7743 ± 4.3170 i, and further ones far to the left.</p>
+<p>Last it follows the zero of Z_N nearest to x = 1/2 up the dial.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>N</th>
+<th>zero x</th>
+<th>distance from 1/2</th>
+<th>distance times N^(2/3)</th>
+<th>scaled place t_N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.31990 + 0.74510 i</td>
+<td>0.76655</td>
+<td>1.2168</td>
+<td>−0.393 − 2.580 i</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.44196 + 0.46522 i</td>
+<td>0.46883</td>
+<td>1.1814</td>
+<td>−0.399 − 2.710 i</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.48605 + 0.29173 i</td>
+<td>0.29206</td>
+<td>1.1683</td>
+<td>−0.373 − 2.798 i</td>
+</tr>
+<tr>
+<td>16</td>
+<td>0.50036 + 0.18335 i</td>
+<td>0.18335</td>
+<td>1.1642</td>
+<td>−0.341 − 2.852 i</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0.50313 + 0.13982 i</td>
+<td>0.13985</td>
+<td>1.1636</td>
+<td>−0.325 − 2.872 i</td>
+</tr>
+<tr>
+<td>32</td>
+<td>0.50391 + 0.11537 i</td>
+<td>0.11544</td>
+<td>1.1636</td>
+<td>−0.315 − 2.882 i</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scaled place is t_N = (N − 2 N x) / (N x)^(1/3), the variable in which the published limit is stated. The zero of the Tracy and Widom law predicts that the third column tends to 2.9382 divided by 2^(4/3), which is 1.1660, and the column has settled at 1.164. The scaled place at N = 32 is 0.070 from the zero of the law. Carried to endless N from the values at 16 and 32, on the assumption that the error falls as N^(−2/3), it is −0.271 − 2.935 i, which is 0.013 from the zero of the law.</p>
+<p>The stone does not come straight down. Its real part crosses 1/2 between N = 15 and N = 16, and the zero of the law says that the angle of approach tends to 84.9 degrees from the real line.</p>
+<h3>The dial turned through zero</h3>
+<p>The second formula is the determinant of one minus the discrete Bessel kernel on the numbers from N upward, and it is recalled from the work of Borodin, Okounkov and Olshanski and of Johansson. The script first checks it against the table of Bessel functions at whole N, and the two agree to eight digits at fifteen settings.</p>
+<p>Between the whole numbers the function is smooth, so a group of size two and a half has a perfectly good partition function, 0.942 at g = 1.5 between the values 0.864 at size 2 and 0.978 at size 3. At N = 0 the value is e^(−g²), and below zero the function does not stop. It vanishes at every negative whole number, and it vanishes more deeply at each one. At N = −m the value divided by the m-th power of the distance from −m settles on a constant, for m = 1, 2, 3 and 4 at two couplings, so the zero at −m has order m. The sign follows, positive between −1 and 0, negative between −2 and −1 and again between −3 and −2, positive between −4 and −3 and again between −5 and −4.</p>
+<p>Barnes's function G(N + 1) has exactly these zeros with exactly these orders, and the partition function divided by it is positive at every setting tried from −4.5 to 1.5. The same function, inverted, gives the volume of the group U(N). The reading this page offers is that the stone of the picture has a second family of landing places that no coupling can move, the negative whole sizes, where the theory comes to nothing for a reason that belongs to the group alone. That is a reading of a computed pattern, and nobody has yet said what a group of negative size is in this setting. Conjecture 005 recorded from memory that a negative size turns one family of groups into another, and that is the place to look.</p>
+<p>The same function has an everyday meaning at whole N. It is the chance that the longest rising run in a random shuffle is at most N long, when the size of the deck is itself drawn at random. Read that way, the page has computed a chance for run lengths that are not whole numbers, and the chance is negative for lengths between −2 and −1.</p>
+<h2>What it springs back to</h2>
+<p>At N = 1 the function is a single Bessel function, which is positive on the real line and has all its zeros on the imaginary axis, and the theory is the theory of light of conjecture 019, which softens smoothly in two dimensions. At every finite N the function is positive for every real coupling, so the free energy is smooth there and the table of conjecture 019 stands.</p>
+<h2>What would snap it</h2>
+<p>The reading of the landing place dies if the scaled place, followed to larger N at higher precision, settles somewhere other than −0.2612 − 2.9266 i. The wider conjecture, that the distance of the nearest zero measures how far a theory is from letting go, dies if a theory is found whose nearest zero comes down on the real line and whose free energy stays smooth there, or the reverse. The claim that the rule of conjecture 019 survives at every finite N in two dimensions is a known fact for this lattice, and it carries no risk.</p>
+<h2>Shadows</h2>
+<p>The zeros crowd together as N grows, about nineteen in the searched window by N = 10, so a search on a grid can lose the nearest zero and a root finder can jump to a different one. The crowd is the shadow worth keeping. A single stone decides when the pond is first touched, and the rest of the crowd decides what kind of ring spreads, and this page has measured only the first.</p>
+<h2>Open questions</h2>
+<p>Conjecture 033 found zeros of a black hole's replica sum on a line, and the random states of that page are governed at their upper edge by the same Tracy and Widom law that appears here. The lead that the nearest zero of conjecture 033 comes down the way this one does was checked against numbers that page already holds, and it died. At the Page time the lowest zero of the exact finite-size polynomial falls roughly as 2.63 divided by ln(4k), a logarithm, while the zero here falls as a power, N^(−2/3). The shadow is that the two stones hang over different edges. The zero here comes down where the spread of eigenvalues first closes a gap, which is the soft edge that the Airy function rules, and the zero of conjecture 033 comes down where the smallest weight reaches nothing, which is the hard edge that Bessel functions rule, as that page's own early heights showed.</p>
+<p>Conjecture 019 found that the theory of the strong-force kind in four dimensions, with no ruler, still does not let go. Lattice workers report that the same theory with a large group does let go on the lattice, at a point that has nothing to do with the physics of the continuum. That statement is recalled from memory and needs a source. If it holds, the group-size dial in four dimensions repeats what this page computed in two, and the endless group is the edge that conjecture 022 would ask about.</p>
+<p>Conjecture 026 measured the angle at which the nearest zero of a counting problem sits from the real line, and found it flat as the problem grew. Here the angle closes as N^(−2/3). The two pages measure the same thing on a hard problem and on a solved one, and the comparison has not been made yet.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Determinant against the published free energy at endless N</td>
+<td>survived, agreement to three or four digits at N = 18</td>
+<td><code style="overflow-wrap:anywhere">group_size.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Tracy and Widom law on the real line</td>
+<td>survived, ten digits at t = −2</td>
+<td><code style="overflow-wrap:anywhere">group_size.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Nearest zero of Z_N falling as N^(−2/3)</td>
+<td>survived, the scaled distance settles at 1.164 against a predicted 1.166</td>
+<td><code style="overflow-wrap:anywhere">group_size.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Landing place equal to the nearest zero of the Tracy and Widom law</td>
+<td>survived, 0.070 away at N = 32 and 0.013 away after carrying to endless N</td>
+<td><code style="overflow-wrap:anywhere">group_size.py</code> parts 2 and 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The guess that the stone comes straight down</td>
+<td>died, the limit angle is 84.9 degrees and the real part crosses 1/2 near N = 16</td>
+<td><code style="overflow-wrap:anywhere">group_size.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The nearest zero of conjecture 033 coming down by the same law</td>
+<td>died, 1 / ln(4k) there against N^(−2/3) here; shadow: hard edge against soft edge</td>
+<td>conjecture 033, <code style="overflow-wrap:anywhere">page_line.py</code> part 8</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Second formula against the first at whole N</td>
+<td>survived, eight digits at fifteen settings</td>
+<td><code style="overflow-wrap:anywhere">through_zero.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Group size turned between the whole numbers and below zero</td>
+<td>computed, smooth between, a zero of order m at every N = −m, the zeros and signs of Barnes's G(N + 1)</td>
+<td><code style="overflow-wrap:anywhere">through_zero.py</code> parts 2 to 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The guess that below zero the value scales with the coupling as g^(N²)</td>
+<td>died, wrong by many powers of ten; shadow: the zeros belong to the group and the coupling only sets the smooth factor</td>
+<td><code style="overflow-wrap:anywhere">through_zero.py</code> part 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Search in print</td>
+<td>found near work, zeros of matrix models in the complex plane and the poles of the Hastings and McLeod function; titles only, bodies not read</td>
+<td>hep-lat/9307016, arXiv 1410.3338</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The page proposes a node for the group-size dial, joined to the gauge ruler of conjecture 019, to the edge census of conjecture 022 and to the zeros of conjectures 026 and 033.</p>
+<h2>Prior work</h2>
+<p>Gross and Witten in 1980 and Wadia in 1980 found the change at endless N. Baik, Deift and Johansson in 1999 tied the same determinant to the Tracy and Widom law. These three are recalled from memory. A paper titled "On Spin and Matrix Models in the Complex Plane", hep-lat/9307016, studies zeros of such models at complex coupling, and a paper by Huang, Xu and Zhang, arXiv 1410.3338, locates the poles of the Hastings and McLeod function, which are the zeros of the Tracy and Widom law. Only the titles were read, and the number −0.2612 ± 2.9266 i may well be in print there. What this page adds is the reading of the pair as a second dial on conjecture 019 and the computed approach of the zero.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

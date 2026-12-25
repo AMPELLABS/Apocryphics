@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The order dial has a wall, and its rocks stop near one half · Apocryphics</title>
+<meta name="description" content="The order dial has a wall, and its rocks stop near one half, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/036/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 036</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 036. A conjecture on a computed core, read by one reader.</p>
+  <h1>The order dial has a wall, and its rocks stop near one half</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 036 in everyday words. The work was computed on 22 December 2026 and nobody outside the project has checked it.</p>
+<h2>A picture from ordinary life</h2>
+<p>A harbour chart marks every rock. A pilot needs to know only the outermost one, because beyond it the water is clear. Close in, the rocks grow thicker until they become the shore.</p>
+<h2>The question</h2>
+<p>Two earlier pages, 001 and 010, study a doughnut-shaped surface with one point pulled out to infinity. Every simple loop on it owns a share of a whole, and the shares always add up to one. Those pages raised each share to a power, added them up, and compared shapes of doughnut. They only used ordinary powers of one half and more. The question here is what the same sum does for powers that are complex numbers, numbers with an imaginary part.</p>
+<h2>What was found</h2>
+<p>For some complex powers the sum comes out exactly zero. Those powers are the rocks. At a rock, the measure of spread that page 001 compares does not exist.</p>
+<p>For the most symmetric doughnut, the golden-ratio one, there are no rocks at all once the real part of the power is above 0.5465. Below that there are many, and they crowd together as the real part falls toward zero. At zero the sum is infinite, and the crowding suggests that the dial simply ends there.</p>
+<p>Every shape of doughnut has its own outermost rock. For the square one it is at 0.796. For a doughnut pinched almost shut it creeps down toward one half and has not been seen to get there. One half is exactly where page 001 found that its own comparison stops working.</p>
+<h2>How sure anyone can be</h2>
+<p>The clear water beyond the outermost rock is certain, because it follows from one simple comparison of sizes. The crowding near zero was seen in a small window and is not settled. The idea that one half is the floor for every shape is a conjecture.</p>
+<h2>What would prove it wrong</h2>
+<p>A finer search that finds the rocks thinning out near zero would undo the wall. A doughnut whose outermost rock lies at or below one half would undo the floor.</p>
+<h2>Why it might matter</h2>
+<p>Page 001 turns its dial over only half a line. This page turns it the rest of the way and finds that one end of the line is a real wall and that the other limit, one half, shows up again from a new direction.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a computed core. The numbers were made on 2026-12-22 by <code style="overflow-wrap:anywhere">order_wall.py</code> and <code style="overflow-wrap:anywhere">ties.py</code>, and nobody outside the project has checked them yet. McShane's identity is published, and so is Zagier's count of the Markov numbers, which is recalled from memory here. No search in print was made for the zeros on this page.</p>
+<h2>The picture first</h2>
+<p>A harbour chart marks every rock, and a pilot needs only one of them, the outermost. Seaward of that rock the water is clear, and the pilot can sail there without the chart. Close in, the rocks grow thicker until they become the shore. This page draws that chart for the order dial of conjectures 001 and 010, with the open sea at high orders, the shore at order zero and the rocks between.</p>
+<h2>The claim</h2>
+<p>Conjecture 001 raises each of McShane's shares to a power a, adds them up over all the simple loops of a once-punctured torus, and compares shapes of torus at every order a from 1/2 upward. Conjecture 010 found an order near 0.48 at which the sum hardly depends on the shape. Those pages turn this dial over half a line and never to negative or complex orders.</p>
+<p>This page turns it into the complex plane. The rocks of the picture are the complex orders at which the sum is exactly zero. At such an order the entropy that conjecture 001 compares, which is a logarithm of the sum, does not exist.</p>
+<p>Three things are computed. The first is the shore. For the Markov torus the sum grows as 0.542 divided by a² as the order falls to zero, the growth that Zagier's count of the Markov numbers predicts, and the zeros gather toward the line of zero order. The second is the outermost rock. For the golden-ratio (Markov) torus no zero can lie at a real part above 0.546547, the order at which its three shortest loops, taken together, outweigh all its other loops together, and the zeros found reach 0.5255. The third is how that edge moves with the shape. It is 0.7958 for the square torus, it is larger still for a torus whose shortest loops almost tie, and it sinks slowly toward one half as a torus is pinched.</p>
+<p>The conjectured part has two halves. The order dial is conjectured to stop at zero, in the sense that the sum cannot be continued past the line of zero order at all, because zeros pile up against every part of that line. That would make zero a wall of the dial and not a box that a page drew. And the edge of the zeros is conjectured to be greater than one half for every torus and to come down to one half only at the pinched end. One half is the order at which conjecture 001 found its own sharp edge on the real line. This page conjectures that the two edges are one, seen once along the real line and once from the complex plane.</p>
+<h2>What it bends</h2>
+<p>The page bends the order a of conjectures 001 and 010, the Rényi order, which the project's census of dials places on the project's one complex dial together with the exponent of chance.</p>
+<h2>The dials</h2>
+<p>The order was turned over complex values with real part from 0.018 to 0.6 and height up to 400 on the Markov torus. The shape was turned along one line of tori, those with traces (x, y, y), from x − 2 = 10⁻⁷ to x = 12. Negative real parts were not reached, and the first half of the conjecture says why.</p>
+<h2>How far it goes</h2>
+<p>The zero-free region is exact for each torus it was computed for, because it rests on one inequality. The gathering of zeros at the shore is seen only below height 3 and down to a real part of 0.02. The sinking of the edge toward one half is seen over nine decades of pinching and has not arrived.</p>
+<h2>What was computed</h2>
+<p>For the Markov torus the loops are counted by the Markov numbers, and the script uses 13,905 of them, up to 10¹²⁰. The sum at order 1 is 1 to fifteen digits, and at order 1/2 it is 3.294129835, the number conjecture 001 quotes.</p>
+<p>Toward order zero the product of the sum and a² is 0.704 at a = 0.3, 0.643 at 0.2, 0.587 at 0.1 and 0.563 at 0.05, heading for three times Zagier's constant, 0.542.</p>
+<p>The edge is the order s at which 3 p₁^s equals the sum of every other loop's p^s, where p₁ is the share of a shortest loop. Above it one term of the sum is larger than all the others together, so the sum cannot vanish. For the Markov torus the edge is 0.546546639.</p>
+<p>Below the edge the script finds 153 zeros with real part above 0.25 and height below 400. The furthest right are at 0.5255 + 199.78 i, 0.5204 + 94.73 i and 0.5126 + 23.29 i, so the outermost rock found sits 0.021 inside the edge. The lowest zero of all is at 0.0380 + 0.3467 i.</p>
+<p>Near the shore, with 470,137 Markov numbers up to 10⁷⁰⁰, the number of zeros below height 3 grows as the margin shrinks. There is 1 with real part above 0.2, there are 3 above 0.1, 8 above 0.05, 11 above 0.04, 13 above 0.03 and 14 above 0.02. The grid of the search is too coarse to trust the last step.</p>
+<p>The second script moves along the line of tori with traces (x, y, y).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>shortest loops that tie</th>
+<th>edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.5</td>
+<td>1</td>
+<td>1.2972</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>1</td>
+<td>5.6019</td>
+</tr>
+<tr>
+<td>2.99</td>
+<td>1</td>
+<td>58.88</td>
+</tr>
+<tr>
+<td>3, the Markov torus</td>
+<td>3</td>
+<td>0.5465</td>
+</tr>
+<tr>
+<td>3.01</td>
+<td>2</td>
+<td>0.9578</td>
+</tr>
+<tr>
+<td>4, the square torus</td>
+<td>2</td>
+<td>0.7958</td>
+</tr>
+<tr>
+<td>6, the Markov torus again</td>
+<td>3</td>
+<td>0.5465</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td>1.1239</td>
+</tr>
+</tbody>
+</table></div>
+<p>The edge jumps up without bound as x nears 3 from below, where three loops almost tie and no one of them outweighs the other two, and it falls to its lowest value on this stretch exactly at the tie. Toward the pinched end it behaves differently.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>x − 2</th>
+<th>share of the shortest loop</th>
+<th>edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10⁻¹</td>
+<td>0.6951</td>
+<td>0.7647</td>
+</tr>
+<tr>
+<td>10⁻³</td>
+<td>0.9684</td>
+<td>0.5928</td>
+</tr>
+<tr>
+<td>10⁻⁵</td>
+<td>0.9968</td>
+<td>0.5593</td>
+</tr>
+<tr>
+<td>10⁻⁷</td>
+<td>0.9997</td>
+<td>0.5440</td>
+</tr>
+</tbody>
+</table></div>
+<p>A further run at 10⁻⁹, which takes several minutes and is not in the saved output, gave 0.5351. The edge passes below the Markov torus's 0.5465 between 10⁻⁶ and 10⁻⁷. The edge minus one half, multiplied by the logarithm of 1/(x − 2), creeps from 0.61 to 0.71 across the table and reaches 0.73 at 10⁻⁹, so the approach to one half is slower than one over that logarithm.</p>
+<h3>Conjecture 010's tipping order, looked at from the complex plane</h3>
+<p>A third script, <code style="overflow-wrap:anywhere">curvature.py</code>, takes the quantity behind conjecture 010. It is the curvature of the sum as the shape leaves the Markov torus, which is positive at low orders, where the Markov torus is a dip, and negative at higher ones, where it is a peak. The script computes it loop by loop from 7,440 loops, and on the real line it vanishes at 0.479390. That is conjecture 010's tipping order to six digits, reached here by a different route.</p>
+<p>At complex orders the curvature has 62 zeros with real part between 0.3 and 1.6 below height 60. They are scattered, from 0.31 out to 1.107, and no single loop's term outweighs the rest until about order 2, so the curvature's own edge lies far to the right of the sum's. The complex plane does not single out 0.48 by any line or edge. One near match is investigated below. The third-lowest complex zero is at 0.47932 + 2.30944 i, and its real part is within 0.00007 of the tipping order.</p>
+<h2>What it springs back to</h2>
+<p>On the real line at orders of 1/2 and above, nothing on this page changes any number of conjecture 001, and the sum at order 1 is 1 for every shape tried, as McShane's identity requires.</p>
+<h2>What would snap it</h2>
+<p>The wall at zero dies if the sum can be continued across the line of zero order, for instance if the count of zeros near the shore stops growing once the search is made finer. The second half dies if any torus has an edge at or below one half, or if the edge of the pinched tori levels off above one half. A proof would come from the loops that wind many times round the short loop, whose shares fall as one over the square of the winding number, which is why sums of their a-th powers stop converging at a = 1/2.</p>
+<h2>Shadows</h2>
+<p>The guess that the Markov torus has the smallest edge of any torus, as the complex twin of conjecture 001's claim that it has the highest entropy, dies at x − 2 = 10⁻⁷, where a pinched torus has an edge of 0.5440. Its shadow is the table above. The Markov torus has the smallest edge of any torus that is not pinched almost shut, and it has it because three loops tie exactly. An exact tie is what the edge rewards, and conjecture 001's own ledger records that entropy falls as the three shortest loops grow lopsided. The two pages may be measuring the same tie.</p>
+<h2>Open questions</h2>
+<p>The Markov torus's edge, 0.5465, the tipping order of conjecture 010, 0.4794, and one half lie within 0.07 of each other. Under the project's rule they are not set aside as chance. The pinched limit explains why one half appears on both pages. The curvature script found no line or edge at 0.48, and it found one complex zero whose real part matches the tipping order to 0.00007. The ten lowest zeros have real parts spread between 0.31 and 1.10, so a match that close to a given number among them would happen by chance about once in five hundred tries.</p>
+<p>The match was investigated by opening the hole of conjecture 010, with <code style="overflow-wrap:anywhere">hole.py</code>. The script first reproduces that page's table of tipping orders, 0.479810 at b = 0.5, 0.481054 at b = 1 and 0.485794 at b = 2. It then follows the complex zero. As the hole opens the tipping order rises and the real part of the complex zero falls, to 0.4774 at b = 0.5, 0.4720 at b = 1 and 0.4520 at b = 2, so the two do not move together and the match is not a law. The gap between them grows as the square of b, from 0.00007 at the closed hole, which is its smallest value on the real dial. The trend said that on a hole of imaginary length, which is a torus with a cone point in place of the puncture, the gap would close at a cone angle of about 0.09 radians. A last script, <code style="overflow-wrap:anywhere">cone.py</code>, turned the hole dial that way, using the form of the identity for cone points that Tan, Wong and Zhang published, recalled from memory, and the shares add up to 1 to ten digits at every angle tried up to π. The gap closes at an angle of 0.089, where the trend said, and nothing else happens there. The two curves cross and go on. The match at the closed hole is therefore two unrelated curves passing close to each other near the place where both are flattest, and it is recorded as dead. What the investigation leaves behind is the cone side of conjecture 010's dial, which no other page computes. On it the tipping order falls from 0.479390 at the puncture to 0.477681 at an angle of 1 radian and 0.460168 at the angle π, where the symmetric torus has traces 1 + √3.</p>
+<p>The zeros of conjecture 033 lie on a line because its weights have a mirror. McShane's shares have no mirror, and their zeros fill a strip. Whether any natural family of shares has both an identity that fixes the sum at order 1 and a mirror has not been investigated yet.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>The sum at orders 1 and 1/2 on the Markov torus</td>
+<td>survived, 1 to fifteen digits and 3.294129835</td>
+<td><code style="overflow-wrap:anywhere">order_wall.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Growth toward order zero against Zagier's constant</td>
+<td>survived, heading for 0.542</td>
+<td><code style="overflow-wrap:anywhere">order_wall.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Zeros of the sum at complex order, Markov torus</td>
+<td>computed, 153 with real part above 0.25 below height 400, none beyond 0.5255, edge at 0.546547</td>
+<td><code style="overflow-wrap:anywhere">order_wall.py</code> parts 2 and 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Zeros gathering at the line of zero order</td>
+<td>grew, 1 to 14 as the margin shrinks from 0.2 to 0.02; not settled</td>
+<td><code style="overflow-wrap:anywhere">order_wall.py</code> part 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Conjecture 010's tipping order recomputed as the real zero of the curvature</td>
+<td>survived, 0.479390</td>
+<td><code style="overflow-wrap:anywhere">curvature.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>A line or edge at 0.48 in the complex zeros of the curvature</td>
+<td>not found, the zeros scatter from 0.31 to 1.107; one zero at 0.47932 + 2.30944 i, investigated in the rows below</td>
+<td><code style="overflow-wrap:anywhere">curvature.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Conjecture 010's table of tipping orders against the hole, recomputed</td>
+<td>survived, six digits at b = 0.5, 1 and 2</td>
+<td><code style="overflow-wrap:anywhere">hole.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The tipping order and the complex zero beside it moving together as the hole opens</td>
+<td>died, they part as the square of b; shadow: closest at the closed hole, and a cone point of about 0.09 radians is where the trend would close the gap</td>
+<td><code style="overflow-wrap:anywhere">hole.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The hole dial of conjecture 010 turned to a cone point</td>
+<td>computed, the identity holds to ten digits up to the angle π and the tipping order falls to 0.460168 there; the near match closes at 0.089 radians with nothing else happening, and is dead</td>
+<td><code style="overflow-wrap:anywhere">cone.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The guess that the Markov torus has the smallest edge of all tori</td>
+<td>died, a torus pinched to x − 2 = 10⁻⁷ has 0.5440; shadow in the section above</td>
+<td><code style="overflow-wrap:anywhere">ties.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Edge of the pinched tori against one half</td>
+<td>computed, sinking through 0.5440 and still falling, slower than one over the logarithm</td>
+<td><code style="overflow-wrap:anywhere">ties.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The page proposes edges from the Rényi order of conjectures 001 and 010 to the zeros of conjectures 026, 032, 033 and 034.</p>
+<h2>Prior work</h2>
+<p>McShane's identity is McShane's, 1991 and 1998, and the pinched limit is in his paper of 2004, as conjecture 001 records. The count of Markov numbers is Zagier's, 1982, recalled. The fact that a sum of powers cannot vanish where one term outweighs the rest is elementary, and the fuller theory of where such sums vanish is Bohr's. No search was made for the sum of McShane's shares at complex order, and it may have been studied.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

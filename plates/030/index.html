@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairness reads the tail and sturdiness reads the head · Apocryphics</title>
+<meta name="description" content="Fairness reads the tail and sturdiness reads the head, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/030/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 030</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 030. A computed test that killed conjecture 004 and left a conjecture in its place, read by one reader.</p>
+  <h1>Fairness reads the tail and sturdiness reads the head</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 030 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>A long word can be judged by how it begins or by how it ends. A telephone number is found by its first digits. A rhyme is made by the last syllables of a line, and two lines rhyme however differently they begin.</p>
+<h2>The question</h2>
+<p>Every number can be spelled as a list of whole numbers, and the golden ratio has the simplest spelling there is, a 1 repeated for ever. The golden ratio wins two contests that look unrelated. On a certain doughnut shape it gives the fairest sharing among loops, which is conjecture 001 of this project, and among planets or particles that are kicked again and again, the orbit timed by the golden ratio is the last to break up. An earlier page, conjecture 004, guessed that the runners-up in the two contests also come in the same order, and this page ran the test.</p>
+<h2>What was found</h2>
+<p>The guess is wrong, and the way it is wrong is tidy. The page worked out by computer how hard more than thirty different orbits have to be kicked before they break. The runner-up in the fairness contest, the silver ratio, broke earlier than the numbers that come third, fourth and fifth in fairness. Along one family of numbers the two orders are exactly opposite, so that each step down in fairness is a step up in sturdiness.</p>
+<p>The reason showed up when the page changed the spellings on purpose. Fairness depends only on how a number's spelling ends, and no change to the beginning can touch it. Sturdiness depends almost entirely on how the spelling begins. Two numbers with the same first six terms and completely different endings broke at the same kick strength to three digits. One contest is a rhyme and the other is a telephone number.</p>
+<h2>How sure anyone can be</h2>
+<p>The method is a standard one from 1979, and the computer run here reproduced the published result for the golden ratio to six digits before it was used on anything else. The breaking strengths are computed and are good to about three parts in ten thousand. That fairness depends only on the ending is a proved fact of number theory. That sturdiness depends mostly on the beginning is this page's reading of its own tables, and it has not been reviewed outside the project. Specialists already know that numbers with golden endings break at different strengths.</p>
+<h2>What would prove it wrong</h2>
+<p>The reading dies if two numbers that begin with the same eight terms are found to break at clearly different kick strengths. Testing that needs a program that carries more digits than this one did.</p>
+<h2>Why it might matter</h2>
+<p>The golden ratio wins both contests because it is the only number whose beginning and ending are the same simple thing. Everywhere else the two contests come apart, and that tells the project something about its own first conjecture. The fairest doughnut is a statement about endings, about what a shape does in the long run, and it should not be expected to say which shapes hold together when they are shaken. An idea that died in this test left behind a sharper question, which is what a number's beginning and its ending each stand for in the shapes and orbits they describe.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is computed and unreviewed, last tested on 2026-12-22. This page is the first numerical test of conjecture 004. The breaking strengths were computed with <code style="overflow-wrap:anywhere">greene.py</code>, <code style="overflow-wrap:anywhere">ladder.py</code> and <code style="overflow-wrap:anywhere">quarter.py</code> by Greene's residue method, and the script reproduces Greene's published value for the golden orbit to six digits.</p>
+<h2>The picture first</h2>
+<p>A long word can be judged by how it begins or by how it ends. A telephone number is found by its first digits, and a rhyme is made by the last syllables of a line. Every number between 0 and 1 has a spelling as a list of whole numbers, its continued fraction, and the golden ratio's spelling is 1, 1, 1 and so on for ever. Conjecture 004 proposed that two contests, the one for the fairest loop on a torus and the one for the orbit that best survives being kicked, are won in the same order. This page ran the second contest and found that the two contests read the same spelling from opposite ends.</p>
+<h2>The claim</h2>
+<p>The order in which orbits of the standard map survive kicking is computed here to disagree with the order of the Lagrange spectrum from the second rung onward. The orbit with the silver winding breaks at a kick strength of 0.9574, before orbits on the third, fourth and fifth Markov rungs, which hold until 0.9641, 0.9685 and 0.9705. Conjecture 004's claim that fairest is sturdiest rung for rung is therefore dead in its stated form and in the restricted form its own page proposed. What takes its place is a conjecture with a clear shape. The Lagrange value of a number depends only on the far tail of its continued fraction, and the breaking strength of its orbit is computed to depend mostly on the first handful of terms, so fairness is conjectured to read the tail of a number and sturdiness to read its head.</p>
+<h2>What it bends</h2>
+<p>The page bends conjecture 004, Fairest is sturdiest, whose node in the atlas has the same name. Its page named the test and said what would kill it.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markov rung of the winding</td>
+<td>the golden ratio</td>
+<td>rungs 1, 2, 5, 13, 29, 34, 89, 169 and 194, in several cyclic shifts each</td>
+<td>higher rungs, which need more precision than a double holds</td>
+</tr>
+<tr>
+<td>Head put in front of a fixed tail</td>
+<td>no head</td>
+<td>ten heads in front of the golden tail</td>
+<td>heads longer than six terms</td>
+</tr>
+<tr>
+<td>Repeating words that are not Markov words</td>
+<td>none</td>
+<td>12, 112, 122, 1112, 11112, 111112, 13, 113 and 3</td>
+<td>longer words</td>
+</tr>
+<tr>
+<td>The map being kicked</td>
+<td>the standard map</td>
+<td>one map</td>
+<td>other maps, where the order of heads may differ</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How far it goes</h2>
+<p>The spread inside one rung is as wide as the spread between rungs. All noble numbers share the first rung, and their orbits break anywhere from 0.9716 down to 0.820 for the head 4 and lower for larger heads. Nothing stops that spread, because a head can be as bad as one likes. In the other direction every rung contains orbits that break as late as the script can distinguish from the golden orbit, since a long run of 1s can be put in front of any tail.</p>
+<h2>What was computed</h2>
+<p>For each winding the script finds the periodic orbits whose windings are the convergents of the continued fraction, computes their residues, and locates the kick strength at which the residues stop shrinking from one convergent to the next. A second method finds the kick strength at which one long orbit's residue reaches one quarter. The two methods agree to about 0.0003, and orbits longer than about 700 steps are beyond what double precision can follow near breaking, so differences smaller than 0.0003 are not resolved.</p>
+<p>The rungs of the Markov ladder, each with its sturdiest cyclic shift.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Markov rung</th>
+<th>Lagrange value</th>
+<th>Spelling of the sturdiest shift</th>
+<th>Breaks at K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, golden</td>
+<td>2.23607</td>
+<td>1, 1, 1, …</td>
+<td>0.97163 (Greene 1979: 0.971635)</td>
+</tr>
+<tr>
+<td>2, silver</td>
+<td>2.82843</td>
+<td>2, 2, 2, …</td>
+<td>0.9574</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.97321</td>
+<td>2, 1, 1, 2 repeated</td>
+<td>0.9641</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2.99605</td>
+<td>2, 1, 1, 1, 1, 2 repeated</td>
+<td>0.9685</td>
+</tr>
+<tr>
+<td>29</td>
+<td>2.99921</td>
+<td>2, 1, 1, 2, 2, 2 repeated</td>
+<td>0.9640</td>
+</tr>
+<tr>
+<td>34</td>
+<td>2.99942</td>
+<td>2, 1, 1, 1, 1, 1, 1, 2 repeated</td>
+<td>0.9705</td>
+</tr>
+<tr>
+<td>89</td>
+<td>2.99991</td>
+<td>2, then eight 1s, then 2, repeated</td>
+<td>0.9712, not resolved from golden</td>
+</tr>
+</tbody>
+</table></div>
+<p>Along the branch of the Markov tree that runs 1, 5, 13, 34, 89 the loops become less fair at every step and the orbits become sturdier at every step. The two orders are opposite on that branch.</p>
+<p>Other shifts of the same rungs break much earlier. On rung 5 the shifts break at 0.9641 and 0.9575, on rung 13 at 0.9685 and 0.9587, and on rung 29 at 0.9640, 0.9581 and 0.9572. A rung is one tail, and the shifts are different heads.</p>
+<p>Heads in front of the golden tail, all with the same Lagrange value √5.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Spelling</th>
+<th>Breaks at K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2, 1, 1, 1, …</td>
+<td>0.97163</td>
+</tr>
+<tr>
+<td>2, 1, 1, 1, 1, 2, 1, 1, 1, …</td>
+<td>0.9683</td>
+</tr>
+<tr>
+<td>2, 1, 1, 2, 1, 1, 1, …</td>
+<td>0.9642</td>
+</tr>
+<tr>
+<td>2, 2, 1, 1, 1, …</td>
+<td>0.9598</td>
+</tr>
+<tr>
+<td>2, 2, 2, 1, 1, 1, …</td>
+<td>0.9590</td>
+</tr>
+<tr>
+<td>2, 1, 2, 1, 1, 1, …</td>
+<td>0.9507</td>
+</tr>
+<tr>
+<td>2, 3, 1, 1, 1, …</td>
+<td>0.9215</td>
+</tr>
+<tr>
+<td>3, 2, 1, 1, 1, …</td>
+<td>0.9126</td>
+</tr>
+<tr>
+<td>3, 1, 1, 1, …</td>
+<td>0.9045</td>
+</tr>
+<tr>
+<td>4, 1, 1, 1, …</td>
+<td>0.8200</td>
+</tr>
+</tbody>
+</table></div>
+<p>The head decides. The number 2, 1, 1, 2, 1, 1, 1, … has the golden tail and breaks at 0.9642, and the rung-5 number 2, 1, 1, 2, 2, 1, 1, 2, … has a different tail, the same first four terms, and breaks at 0.9641. The first pair of rows in the list below shows the same thing for rung 13.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Same head, different tails</th>
+<th>Breaks at K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2, 1, 1, 1, 1, 2 then the golden tail</td>
+<td>0.9683</td>
+</tr>
+<tr>
+<td>2, 1, 1, 1, 1, 2 repeated (rung 13)</td>
+<td>0.9685</td>
+</tr>
+<tr>
+<td>2, 1, 1, 2, 2, 2 repeated (rung 29)</td>
+<td>0.9640</td>
+</tr>
+<tr>
+<td>2, 1, 1, 2, 2, 2, 2, 2 repeated (rung 169)</td>
+<td>0.9640</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counting the 1s between the first 2 and the next 2 gives 0.9575 to 0.9598 for none, 0.9507 for one, 0.9641 for two, 0.9643 for three, 0.9685 for four, 0.9692 for five, 0.9705 for six and 0.9712 for eight. The sequence is not monotone, since a single 1 is worse than none, and from two onward it rises in pairs.</p>
+<h2>What it springs back to</h2>
+<p>At the first rung the two contests still agree. The golden ratio is the fairest in the computations of conjecture 001 and the sturdiest by Greene's result, which this page reproduced.</p>
+<h2>What would snap it</h2>
+<p>The head-and-tail reading dies if two windings with the same first eight terms are found to break at kick strengths that differ by more than a few parts in a thousand. A script with more digits than double precision can make that test at longer periods.</p>
+<h2>Shadows</h2>
+<p>Conjecture 004 is dead as a rung-for-rung match and its shadow is clean. It was pointing at the fact that both contests are read from the same continued fraction, and its bridge identity, which ties each loop's share to its Lagrange value, still holds. The idea it missed is that the two contests cannot be one contest, because one of them is blind to any finite beginning and the other is nearly blind to everything else. The golden ratio wins both because it is the only number whose head and tail are the same simple thing.</p>
+<h2>Open questions</h2>
+<p>The Brjuno sum, which weighs each term of the continued fraction by how early it comes, is the standard yardstick for sturdiness, and Marmi and Stark conjectured in 1992 that it tracks the breaking strength, a result recalled from memory. In the table of <code style="overflow-wrap:anywhere">ladder.py</code> the Brjuno sum orders the windings correctly in most rows and wrongly in a few. The numbers 2, 2, 1, 1, 1, … and 2, 1, 1, 2 repeated have Brjuno sums of 1.4740 and 1.4736 and break at 0.9598 and 0.9641. That gap is ten times the script's error, and what the Brjuno sum misses there is open and has not been investigated yet.</p>
+<p>The rise in pairs as 1s are added has not been explained. Convergents of a continued fraction approach the number from alternate sides, and a pair may be one step from each side.</p>
+<p>Conjecture 001 measures fairness on the torus by the length of a loop, and the growth rate of a winding's denominators per step is that same length divided by the number of steps in the loop's word. <code style="overflow-wrap:anywhere">ladder.py</code> prints the rate for every word, and it does not order the breaking strengths either. Whether some other quantity read from the loop does is open.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Greene's value for the golden orbit</td>
+<td>reproduced, 0.971628 to 0.971637 against 0.971635</td>
+<td><code style="overflow-wrap:anywhere">greene.py</code>, <code style="overflow-wrap:anywhere">quarter.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Conjecture 004's kill test, silver against higher rungs</td>
+<td>died, silver breaks at 0.9574 before rungs 5, 13 and 34 at 0.9641, 0.9685 and 0.9705</td>
+<td><code style="overflow-wrap:anywhere">ladder.py</code>, <code style="overflow-wrap:anywhere">quarter.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Conjecture 004's restricted form, purely periodic Markov words with the best shift</td>
+<td>died, the order along rungs 1, 2, 5, 13, 29, 34 is not monotone</td>
+<td><code style="overflow-wrap:anywhere">ladder.py</code>, <code style="overflow-wrap:anywhere">quarter.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Noble numbers with ten different heads</td>
+<td>computed, 0.9716 down to 0.8200 on a single rung</td>
+<td><code style="overflow-wrap:anywhere">ladder.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Same head with different tails, four pairs</td>
+<td>survived, breaking strengths agree within 0.0003</td>
+<td><code style="overflow-wrap:anywhere">quarter.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Orbits longer than about 700 steps</td>
+<td>failed for want of precision, the residues turn to noise</td>
+<td><code style="overflow-wrap:anywhere">quarter.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>Fairest is sturdiest?, KAM golden torus, Lagrange spectrum below 3, Hurwitz's theorem.</p>
+<h2>Prior work</h2>
+<p>Greene (1979) gave the residue method and the golden value. MacKay and Stark (1992) studied which circles are locally most robust, and Marmi and Stark (1992) related breaking to the Brjuno function, both recalled from memory. That noble numbers break at different strengths is well known in that literature. Berretti and Gentile, Scaling of the critical function for the standard map (arXiv math/0305220, 2003), read in part on 2026-12-22, state the conjecture that the logarithm of the breaking strength plus a multiple of the Brjuno function stays bounded, and the Brjuno function is built from the continued fraction term by term with the early terms weighing most. The head half of this page's statement is therefore the standing conjecture of that field in other words. The comparison with the Markov ladder and the head-and-tail statement were not searched for in print on 2026-12-22.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

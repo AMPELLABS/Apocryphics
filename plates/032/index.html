@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exponent is an angle · Apocryphics</title>
+<meta name="description" content="The exponent is an angle, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/032/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 032</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 032. A conjecture reading published results, checked by computation, read by one reader.</p>
+  <h1>The exponent is an angle</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 032 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>A sheet of paper lies flat on a table. Around any point on it there is one full turn of paper. Cut a wedge out and tape the edges together, and the sheet stands up as a party hat with a sharp tip. Tape an extra wedge in, and the sheet ruffles. The tip appears the moment the amount of paper around the point is anything other than one full turn.</p>
+<h2>The question</h2>
+<p>Quantum physics turns waves into chances by a rule with the number 2 in it. An earlier page of this project, conjecture 016, changed that 2 to other numbers and found that the world breaks in a particular way when it is anything else. Another page, conjecture 013, found that the edge of what an observer can see, which physicists call a horizon, always carries a circle of exactly one full turn. This page asked whether the 2 and the full turn are the same fact.</p>
+<h2>What was found</h2>
+<p>For anything that is partly seen and partly hidden, the rule with a changed number turns out to be a sum that physicists already use, and they already know what it means at a horizon. It means the amount of paper around the horizon. The number 2 is one full turn and a flat sheet. The number 4 is two full turns, and the number 1 is half a turn and a sharp hat.</p>
+<p>A computer checked this on a line of simple quantum particles for nine settings of the number, and the cost of the tip matched the published formula for a paper cone to five digits near the flat setting.</p>
+<p>The computer also found something that was not expected. For a system in which half the chance sits on one outcome and half is spread over very many, the special points of the sum all stand in a row at exactly the setting 2, and they close in on it as the many grows. In the language of heat, that is how ice and water meet. For such a system the number 2 is a melting point.</p>
+<h2>How sure anyone can be</h2>
+<p>The paper cone, its cost and the heat at a horizon are other people's published results, recalled here from memory and recomputed. Reading the number in the rule of chance as the angle of the cone is this project's, and nobody outside has reviewed it. The reading works only when chances are taken in the one way the horizon itself picks out, and conjecture 016 used the rule more freely than that.</p>
+<h2>What would prove it wrong</h2>
+<p>The idea dies if someone shows a world with smooth horizons and a different rule of chance, or the other way round. The cheapest test is to redo conjecture 016's leak for two observers with a horizon between them and ask whether either of them can read chances in any way other than the horizon's own.</p>
+<h2>Why it might matter</h2>
+<p>Nobody knows why the rule of chance has a 2 in it. If the 2 is the one full turn of a flat sheet, the answer would be that any other number puts a sharp tip at the edge of everything anyone can see. That would tie the oldest puzzle of quantum theory to the shape of space at a horizon, which is where this project's pages on black holes already point.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is computed and unreviewed, last tested on 2026-12-22. The formulas that <code style="overflow-wrap:anywhere">angle.py</code> recomputed are published results of entanglement theory, and the reading that joins them to conjectures 013, 016, 023 and 027 is this page's.</p>
+<h2>The picture first</h2>
+<p>A sheet of paper lies flat on a table, and around any point on it there is one full turn of paper. Cut a wedge out, tape the edges, and the sheet stands up as a party hat with a sharp tip. Tape an extra wedge in, and the sheet ruffles around the same point. The amount of paper around the point is the only thing that changed, and the tip appears the moment that amount is anything other than one full turn.</p>
+<p>Conjecture 016 turned the exponent in the rule that makes chances out of quantum waves and found that the world sits at exactly 2. Conjecture 013 found that every horizon keeps a circle of exactly 2π. This page proposes that those are one fact, and that the exponent is the amount of paper around the edge of what an observer can see.</p>
+<h2>The claim</h2>
+<p>For a system cut into a seen part and an unseen part, the rule of conjecture 016 with exponent p has the normaliser Z(p) = Σ w^(p/2), summed over the weights w that the cut gives the seen part. That sum is the trace of the p/2 power of the state of the seen part, and physicists know it as the replica sum with n = p/2. When the cut is a horizon, a published result going back to Bisognano and Wichmann in 1975 and to Unruh in 1976 says that the state is a heat state in the boost that turns around the horizon, with a circle of 2π, and its n-th power is the same field on a cone of angle 2πn.</p>
+<p>The page therefore reads the exponent p as the angle πp around the horizon. The Born rule is the one setting at which the sheet is flat. The page conjectures that the 2 of the Born rule and the 2π of every horizon are the same number, so that a world with a different rule of chance would have a sharp tip at the edge of everything it can see.</p>
+<h2>What it bends</h2>
+<p>The page bends the Born rule and the smoothness of horizons, whose nodes in the atlas are Born rule and Locked switch of 013. Conjecture 016 treated the exponent as a bare number. Conjecture 018 read it as an inverse temperature and did not say what was hot. Conjecture 023 read it as a curvature spread over a plane, and that reading died by its own tests.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exponent p on the real line</td>
+<td>2</td>
+<td>0.5 to 6, which is a quarter turn to three turns</td>
+<td>negative p</td>
+</tr>
+<tr>
+<td>Exponent p in the complex plane</td>
+<td>2</td>
+<td>zeros of Z(p) located for four kinds of system</td>
+<td>the zeros for a chain with interactions</td>
+</tr>
+<tr>
+<td>Kind of system</td>
+<td>free fermions on a line</td>
+<td>two outcomes, three outcomes, two levels, one mode across a horizon</td>
+<td>chains with interactions, more than one dimension, a real black hole</td>
+</tr>
+<tr>
+<td>Size L of the seen block</td>
+<td>none</td>
+<td>16 to 512 sites</td>
+<td>larger blocks at small p, where the corrections are biggest</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How far it goes</h2>
+<p>The angle has no largest value. At p = 4 the paper goes twice around the point and at p = 6 three times. Below 2 the cone sharpens, and as p falls toward 0 the paper around the point runs out.</p>
+<h2>What was computed</h2>
+<p>A line of free fermions was cut so that a block of L sites is seen. The published weight of a cone point of angle 2πn in a theory of this kind is (1/12)(n − 1/n), from Holzhey, Larsen and Wilczek in 1994, and it makes ln Z fall with ln L at the rate (1/6)(n − 1/n).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Exponent p</th>
+<th>Turns of paper</th>
+<th>Computed slope</th>
+<th>Slope from the cone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>0.25</td>
+<td>+0.65322</td>
+<td>+0.62500</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.5</td>
+<td>+0.25001</td>
+<td>+0.25000</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.75</td>
+<td>+0.09722</td>
+<td>+0.09722</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>0.95</td>
+<td>+0.01711</td>
+<td>+0.01711</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0.00000</td>
+<td>0.00000</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>1.05</td>
+<td>−0.01627</td>
+<td>−0.01627</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.5</td>
+<td>−0.13892</td>
+<td>−0.13889</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>−0.25048</td>
+<td>−0.25000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>−0.44993</td>
+<td>−0.44444</td>
+</tr>
+</tbody>
+</table></div>
+<p>The agreement is five digits near the Born rule and worsens to 1% at three turns and 4.5% at a quarter turn, where published corrections that fade slowly with L are known to be large.</p>
+<p>A cone of angle 2πn and a cone of angle 2π/n have weights that are equal and opposite, so the exponents p and 4/p are mirror images about the Born rule. The sum ln Z(p) + ln Z(4/p) was computed to stop changing with L. For p = 1.5 it moves from −0.01609 at 16 sites to −0.01621 at 512, and for p = 1.9 it is −0.00050 at every size.</p>
+<p>The zeros of Z(p) for complex p were located for four kinds of system.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Where the zeros of Z(p) lie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two outcomes, at the angle used in conjecture 016</td>
+<td>on the imaginary axis at 3.56443 times every odd number, to sixteen digits</td>
+</tr>
+<tr>
+<td>Free fermions, block of 4 sites</td>
+<td>on the imaginary axis, at the five predicted heights below 12</td>
+</tr>
+<tr>
+<td>Three unequal outcomes, 0.6, 0.3 and 0.1</td>
+<td>scattered, with real parts from −0.97 to +1.05</td>
+</tr>
+<tr>
+<td>Two levels that carry equal total weight, the lower one split m ways</td>
+<td>on the line whose real part is exactly 2, at heights 2π/ln m times every odd number</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row was not expected. When half the chance sits on one outcome and half is spread evenly over m others, every zero stands on the Born line, and as m grows the first zero comes down toward the real axis as 2π/ln m. It was computed at 4.53236 for m = 4, 1.51079 for m = 64 and 0.75539 for m = 4096. With unequal halves, 0.7 against 0.3, the first zero moves off the line to a real part of 1.66150. In the language of heat a zero that reaches the real axis is a change of phase, so for such a system the exponent dial has a change of phase at exactly the Born rule.</p>
+<p>For one mode of a field seen across a horizon, with weights in the ratio e^(−2πw), the rule with exponent p gives the weights of a heat state whose circle of imaginary time is πp to six digits, which is 3.14159 at p = 1, 6.28319 at p = 2 and 12.56637 at p = 4.</p>
+<h2>What it springs back to</h2>
+<p>At p = 2 the slope is zero, the cone is flat, the circle is 2π and the state across the horizon has the Unruh temperature.</p>
+<h2>What would snap it</h2>
+<p>The reading holds only when the chances are taken in the basis that the cut itself picks out. Conjecture 016 applies its rule in any basis, and in another basis the normaliser is not the replica sum. When one observer turns to a basis U away from the cut, the other observer's chances are multiplied outcome by outcome by Σ |U|^p taken down a column of U, which is 1 for every column only at p = 2. That factor is the leak of conjecture 016, so the leak measures how far an observer has stepped off the basis of the cut. The reading dies if a horizon is shown to allow no such step, because the exponent would then have no leak to explain.</p>
+<p>The claim that the two numbers are one dies if a consistent account of horizons is found in which the circle is 2π and the rule of chance is not the Born rule, or the reverse.</p>
+<h2>Shadows</h2>
+<p>The mirror between p and 4/p does not appear in conjecture 016's ceiling 4 tanh(pΔ/2), which has no such symmetry. What the failure points at is that the mirror belongs to systems that look the same at every scale, and a pair of two-outcome particles is not one.</p>
+<p>Conjecture 023 read the exponent as curvature spread evenly over a plane, and it died. A cone has all its curvature at the tip, in the amount 2π − πp, and none elsewhere. The death of 023 and the survival here point the same way. The exponent measures curvature gathered at one point, the edge of sight.</p>
+<h2>Open questions</h2>
+<p>The zeros in the first row of the table climb the imaginary axis in equal steps of 2π divided by a logarithm. Conjecture 005 found the same kind of ladder for the complex answers to one plus one, with steps of 2π in the bending constant. The two ladders have not been compared term by term.</p>
+<p>The published account of an evaporating black hole by Penington, Shenker, Stanford and Yang in 2019, recalled from memory, uses as a shortcut a replica sum of two terms, one for a radiation of k states and one for a hole of e^S states. That sum has the form of two flat levels of equal total weight, and <code style="overflow-wrap:anywhere">angle.py</code> computed that its zeros stand on the Born line. The lead that the zeros of the true sum stand there too died in conjecture 033. The true zeros stand on a different line, the one where the real part of n is −1/2, and conjecture 033 is about that line.</p>
+<p>Conjecture 024 is about the far ringing of a black hole, whose published condition for an uncharged hole is e^(ω/T) = −3. Written as 1 + 3e^(−ω/T) = 0, that condition says that a heat sum over two levels, a single state and a triple of states a step ω apart, is zero. The ringing notes are then the zeros of a sum of the same form as the sums of this page, and they stand on the line where the single state and the triple carry equal total weight, which is where the ln 3 comes from. For the charged hole the published condition has three terms with weights 1, 2 and 3, the sizes of spins 0, one half and 1. The rewriting is exact, and what it means is not known. Under the project's rule on coincidences it has to be investigated before it can be set aside, and that investigation has not been made yet, nor for the likeness that conjecture 024 counts whole turns around the centre while this page counts turns of paper around the horizon.</p>
+<p>Conjecture 027 found that a cloud at the wrong exponent heals to 2. On this page's reading a healing cloud is a horizon losing its tip, which is what the published accounts call a horizon settling to its own temperature. That equivalence has not been computed.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Slope of ln Z against ln L for free fermions, nine exponents</td>
+<td>survived, equals the weight of a cone of angle πp to five digits near p = 2</td>
+<td><code style="overflow-wrap:anywhere">angle.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Mirror between p and 4/p</td>
+<td>survived for the fermion line, the sum stops changing with L</td>
+<td><code style="overflow-wrap:anywhere">angle.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Mirror in conjecture 016's ceiling formula</td>
+<td>died, the formula has no such symmetry</td>
+<td>by inspection</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Zeros of Z(p), two outcomes and free fermions</td>
+<td>survived, all on the imaginary axis</td>
+<td><code style="overflow-wrap:anywhere">angle.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Zeros of Z(p), two levels of equal total weight</td>
+<td>grew, all on the Born line, approaching the real axis as the lower level widens</td>
+<td><code style="overflow-wrap:anywhere">angle.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Lead, zeros of the black hole replica sum on the Born line</td>
+<td>died in conjecture 033, the two-term shortcut has them and the exact sum does not</td>
+<td><code style="overflow-wrap:anywhere">page_line.py</code> of conjecture 033 part 5</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>One mode across a horizon under exponent p</td>
+<td>survived, circle of imaginary time πp</td>
+<td><code style="overflow-wrap:anywhere">angle.py</code> part 4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>Born rule, Exponent dial of 016, Temperature of chance of 018, Locked switch of 013, Plane of chance of 023, Page curve of 007.</p>
+<h2>Prior work</h2>
+<p>Bisognano and Wichmann (1975) and Unruh (1976) gave the heat state across a horizon. Callan and Wilczek (1994) and Holzhey, Larsen and Wilczek (1994) gave the cone and its weight, and Calabrese and Cardy (2004) the general formula. Jin and Korepin (2004) computed the fermion line. Fisher (1965) introduced zeros of a heat sum in the complex plane. All of these are recalled from memory.</p>
+<p>A search on 2026-12-22 for the reading of the Born exponent as a cone angle found nothing under those words. It did turn up Dong, The gravity dual of Rényi entropy (arXiv 1601.06788), which is recalled from memory as giving the tip of the cone a tension of (n − 1)/(4nG). In the exponent of this page that is (p − 2)/(4pG), zero at the Born rule and of opposite signs on its two sides. The page makes no claim that its reading is new.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

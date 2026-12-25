@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dimension dial · Apocryphics</title>
+<meta name="description" content="The dimension dial, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/011/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 011</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 011. A conjecture built on published results and a computed check, read by one reader.</p>
+  <h1>The dimension dial</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 011 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Anyone who has tuned an old radio knows how it goes. One station comes in clearly, and a little further along the dial another station is buried in static. A careful listener tunes the clear station first to be sure the needle reads true, and then turns the dial slowly toward the faint station, listening for the signal to hold.</p>
+<h2>The question</h2>
+<p>Physics has two great theories, one for gravity and one for the quantum world, and nobody has yet joined them into one theory of quantum gravity. That is the hardest open problem in physics. This page treats the number of dimensions of space and time as a radio dial. In a world with two dimensions quantum gravity comes in clearly, because mathematicians have solved it there. In three dimensions it still comes in clearly. In our four dimensions it is mostly static. The project asks what the clear stations can tell us about the faint one.</p>
+<h2>What was found</h2>
+<p>The first finding explains a puzzle. Many different attempts at quantum gravity agree that at the very smallest distances space behaves as if it had only two dimensions, and the project's rule says that an agreement like that cannot be waved away as luck. A computer calculation on this page traced the 2 to one cause. The strength of gravity normally depends on the size of the ruler you measure it with, and once it stops depending on the ruler at tiny distances, a random walker in that space always behaves as if space had two dimensions, whatever the dimension really is. Two physicists, Lauscher and Reuter, made the same argument in 2005.</p>
+<p>The second finding is about the needle. Gravity can only carry so much matter before its quantum version breaks, and a well-known calculation sets that limit in our world at 46 units. The same calculation, turned down to the two-dimensional station where the true answer is known to be 25, reads 19. The needle is off on the clear station, which means the 46 cannot yet be trusted, and a version of the calculation that reads 25 correctly becomes unsteady in four dimensions. The page proposes that a calculation should only be trusted in our world if it reads true on the clear station as well.</p>
+<p>The third finding links quantum gravity to an earlier idea in this project. In three dimensions, quantum gravity is built from the same rules for combining things that conjecture 005 uses, the rules in which one plus one can have several answers. A computer check confirmed the counting rule of 005 holds there at every setting tried. The largest piece those rules allow turns out to match the size of the whole universe in that world.</p>
+<h2>How sure anyone can be</h2>
+<p>The tie between the 2 and gravity's strength is computed and agrees with published work. The table of how much matter gravity can carry in each dimension is read from a published formula, and the reading in high dimensions is a rough toy. The link to 005 in three dimensions rests on work that is established, and the reading of the largest piece as the size of the universe is computed here and has not been reviewed. The main idea, that one continuous line runs from two dimensions to four, is a conjecture.</p>
+<h2>What would prove it wrong</h2>
+<p>The idea dies if a calculation that reads exactly 25 in two dimensions finds that quantum gravity in four dimensions cannot carry the matter we actually see, or holds it only for some arbitrary choices in how the calculation is set up. The cheapest place to look is a known calculation from 2015 that already reads 25, with the matter added and the dial turned slowly from two to four.</p>
+<h2>Why it might matter</h2>
+<p>If the line holds, the two clear stations can be used to check every attempt at quantum gravity in our world, and the static becomes something that can be tuned through step by step.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture, built on published results and on numbers computed with <code style="overflow-wrap:anywhere">dimension_dial.py</code> on 2026-12-12. Nothing on this page has been reviewed by anyone outside the project. Quantum gravity is the hardest open problem in physics, and this page does not claim to solve it. The page claims a route into it that can be checked one step at a time.</p>
+<h2>The picture first</h2>
+<p>Anyone who has tuned an old radio knows the feeling of turning the dial from a station that comes in clearly toward one buried in static. The trick is to tune carefully on the clear station first, so that the needle is known to be true, and then to move slowly toward the faint one while listening for the signal to hold. Gravity has a dial of this kind, the number of dimensions of spacetime. In two dimensions quantum gravity comes in clearly, because the theory is solved. In three dimensions it still comes in, because the theory is solved when space is allowed a small curvature. In four dimensions, where people live, it is mostly static. This page treats the number of dimensions as a dial that can be turned smoothly and asks what the clear stations say about the faint one.</p>
+<h2>The claim</h2>
+<p>Quantum gravity in four dimensions is conjectured to be the far end of one continuous line that starts at two dimensions, where Newton's constant is a pure number and the theory is solved, passes three dimensions, where the theory is built from the fusion rules of conjecture 005, and reaches four. Two consequences follow if the line holds. The first is that every approach to quantum gravity that stays on the line is expected to see space behave as two dimensional at the shortest distances, and the page traces that 2 to a single cause. The second is that a calculation in four dimensions is conjectured to be trustworthy only if the same calculation, turned down to two dimensions, lands exactly on the solved answer, which for the largest amount of matter gravity can carry is a central charge of 25.</p>
+<h2>What it bends</h2>
+<p>The page bends the number D of spacetime dimensions, which sits outside the c, G, ħ and k_B tesseract of the atlas and runs through every corner of it. The node it aims at is the corner Quantum gravity (unknown), where c, G and ħ are all switched on. Newton's constant has units of length to the power D minus 2 once ħ and c are set to 1, which is the whole reason gravity cannot be handled like the other forces in four dimensions and the reason it becomes a pure number at D = 2. Weinberg proposed in 1979 to start at D = 2 + ε and continue upward, so the dial itself is his, and this page follows it with the tools of the project.</p>
+<h2>The dial</h2>
+<p>The dial is D, treated as a real number. Its resting value is D = 4. Its clear end is D = 2, and D = 3 is a second clear station.</p>
+<h2>What it springs back to</h2>
+<p>At D = 4 and at distances far above the Planck length the line is required to give general relativity, and the scripts are built so that it does. The random walk in part 1 of the script recovers the full D dimensions at long distances, and the coupling in part 2 becomes Newton's ordinary constant at low energy. When ħ is switched off the dial reduces to classical general relativity in D dimensions, and when G is switched off it reduces to quantum fields in D dimensions, the two working neighbours of the open corner.</p>
+<h2>The neighbouring corners</h2>
+<p>The open corner has four neighbours that work, and each one shows what quantum gravity has to spring back to and where it snaps.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Neighbour</th>
+<th>Switch turned on to reach the corner</th>
+<th>What springs back</th>
+<th>What snaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General relativity (c, G)</td>
+<td>ħ</td>
+<td>semiclassical gravity, quantum fields on a fixed curved background, the Unruh effect</td>
+<td>the background cannot respond to quantum superpositions of mass</td>
+</tr>
+<tr>
+<td>Quantum field theory (c, ħ)</td>
+<td>G</td>
+<td>the graviton as a spin-2 field, the Newtonian potential with small quantum corrections that are computed and trusted</td>
+<td>the corrections at the Planck scale need infinitely many new constants, which is non-renormalisability</td>
+</tr>
+<tr>
+<td>Newtonian quantum gravity (G, ħ)</td>
+<td>c</td>
+<td>the COW neutron experiment of 1975, quantum particles falling in Newton's field</td>
+<td>nothing yet, because gravity there is still a fixed outside field</td>
+</tr>
+<tr>
+<td>Black hole thermodynamics (c, G, ħ, k_B)</td>
+<td>already on</td>
+<td>Hawking temperature, Bekenstein entropy as a quarter of the area, the Page curve of conjecture 007</td>
+<td>the information paradox and the microscopic count of the entropy</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What was computed</h2>
+<h3>Why short-distance space looks two dimensional</h3>
+<p>A random walk measures the dimension of a space by how fast it returns to its starting point, and that measure is called the spectral dimension. Carlip's 2017 review (arXiv 1705.05417) lists approaches to quantum gravity that find the spectral dimension falling to about 2 at the shortest distances. They include causal dynamical triangulations, asymptotic safety, Modesto's area scaling in loop quantum gravity, Hořava's gravity, curvature-squared models and several spaces with a curved momentum space. The review also lists approaches that disagree. Causal sets give a rising value with one choice of wave operator and 2 with another, loop quantum cosmology gives 2.5 or 1 depending on the model, and Connes's spectral action gives 0.</p>
+<p>The project's rule on coincidences says that agreement across so many approaches needs a real investigation, and part 1 of <code style="overflow-wrap:anywhere">dimension_dial.py</code> gives it one. A field whose propagator falls like one over p to the power 2 minus η gives a spectral dimension of 2D/(2 − η). Newton's constant becomes a pure number at short distances exactly when η = 2 − D, and then the spectral dimension is 2D/D = 2 in every dimension. The script runs the walk on a spacetime whose coupling crosses over to a pure number above one mass scale and finds the spectral dimension falling from D at long distances to 2.000 at short distances for D = 3, 4, 5, 6 and 10. Hořava's version gives 1 + (D − 1)/z, and the smallest z that makes the coupling renormalisable by counting powers is z = D − 1, which again gives 2 in every D. The 2 is therefore traced to one shared cause, a Newton's constant that stops having units at short distances, and Lauscher and Reuter gave the same argument for asymptotic safety in 2005. The approaches that do not give 2 are, on this reading, approaches whose short-distance gravity does not become a pure number, and that is a prediction this page can be held to.</p>
+<h3>The largest amount of matter gravity can carry, along the dial</h3>
+<p>Donà, Eichhorn and Percacci (arXiv 1311.2898) computed in 2013 how matter fields change the fixed point of asymptotic safety and wrote the flow of Newton's constant for general dimension d in their Eq. 22. Part 2 of the script reads that formula with the anomalous dimensions and the cosmological constant set to zero, which is their own one-loop approximation. The fixed point exists while N_S + w_D N_D − (8 − d) N_V stays below Q(d) = (5d² − 3d + 24)/2, where N_S, N_D and N_V count scalars, Dirac fermions and vectors, and w_D = 2^(d/2)/2 is the Dirac weight.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>d</th>
+<th>Gravity's allowance Q(d)</th>
+<th>Dirac weight</th>
+<th>Vector weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>19</td>
+<td>1</td>
+<td>−6, vectors help</td>
+</tr>
+<tr>
+<td>3</td>
+<td>30</td>
+<td>1.41</td>
+<td>−5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>46</td>
+<td>2</td>
+<td>−4, the published wall N_S + 2N_D − 4N_V &lt; 46</td>
+</tr>
+<tr>
+<td>6</td>
+<td>93</td>
+<td>4</td>
+<td>−2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>160</td>
+<td>8</td>
+<td>0, vectors stop helping</td>
+</tr>
+<tr>
+<td>10</td>
+<td>247</td>
+<td>16</td>
+<td>+2, vectors hurt</td>
+</tr>
+</tbody>
+</table></div>
+<p>At d = 4 the script reproduces the published wall and the published one-loop fixed point for the Standard Model, G* = 12π/45 = 0.838. Carrying the Standard Model's four-dimensional content of 4 scalars, 45/2 Dirac fermions and 12 vectors up the dial, the room left under the wall shrinks from 45 at d = 4 to zero at d = 7.1994. That last number treats the spinor weight as smooth and keeps the field content fixed, so it is a toy reading and is labelled as one.</p>
+<h3>Calibrating on the clear station</h3>
+<p>At d = 2 the formula gives an allowance of 19 scalars. The solved two-dimensional theory gives 25. Kawai, Kitazawa and Ninomiya found the fixed point exists for matter central charge between 0 and 25 (hep-th/9303123), and Nink showed in 2015 (arXiv 1410.7816) that the same flow written with the metric as an exponential gives (2/3)(25 − c) in place of (2/3)(19 − c). The 25 splits as 26 − 1, the 26 coming from the symmetry of relabelling points and the 1 from the size of the metric itself. The gap of 6 comes from how the conformal mode, the overall size of the metric, is handled, and Nink and Reuter showed in 2016 (arXiv 1512.06805) that the 25 belongs to a unitary conformal field theory.</p>
+<p>The published four-dimensional wall of 46 therefore comes from the calculation whose needle reads 19 on the clear station and not 25. The exponential version reads 25 on the clear station, and Nink found that in four dimensions its fixed point is attractive with a sharp cutoff, repulsive with the optimised cutoff and missing altogether for some exponential cutoffs. No calculation known to this page reads true at d = 2 and also holds a steady fixed point at d = 4 with matter included. That is the gap the conjecture names as its test.</p>
+<h3>Three dimensions and the size law</h3>
+<p>The Turaev-Viro state sum is three-dimensional quantum gravity with a positive cosmological constant, and Mizoguchi and Tada showed in 1992 (hep-th/9110057) that its cosmological constant is 4π²/r² in units of the spin length, where q = e^(iπ/r). The sum is built from SU(2) at level r − 2, the same quantum groups that conjecture 005 uses for anyons, so the fusion rule 2 (x) 2 = 3 (+) 1 bent by q is literally the bookkeeping of quantum gravity in three dimensions. Part 3 of the script checks that the sizes d_j of the allowed spins satisfy Σ d_j² = r/(2 sin²(π/r)) at every r, which is the size law of 005 in this setting.</p>
+<p>The spin ladder stops at j = (r − 2)/2, which is the hard stop of the fusion rules, and the script finds that the longest edge, of length (r − 1)/2, equals πR − 1/2, where R = r/2π is the radius of the universe set by the cosmological constant. The hard stop in the size law is therefore the size of the universe, half a step short of the distance to the far side of the 3-sphere. The golden ratio appears at r = 5, where the spin-1 size is φ = 1.618034, and the universe there has a radius of only 0.80 spin lengths. The total count of states grows like 3 ln r while the entropy of a horizon of radius R grows in proportion to r, so the state sum counts too few states to hold the entropy of the de Sitter horizon. That mismatch is known in the field and is recorded here as the place where the three-dimensional station stops helping.</p>
+<h2>What would snap it</h2>
+<p>The line from 2 to 4 snaps if a calculation that reads exactly 25 when turned down to d = 2 finds no fixed point at d = 4 once the Standard Model's matter is included, or finds one only for some choices of cutoff and not others after the truncation is enlarged. The cheapest place to look is Nink's exponential flow with the matter terms of Donà, Eichhorn and Percacci added, followed continuously from d = 2 to d = 4. The short-distance reading snaps if an approach whose Newton's constant does become a pure number at short distances shows a spectral dimension other than 2 in a calculation that controls its own errors.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td>spectral dimension of a walk with a coupling that becomes a pure number, D = 3 to 10</td>
+<td>survived, 2.000 at short distance in every D</td>
+<td><code style="overflow-wrap:anywhere">dimension_dial.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>spectral dimension 2 across approaches, investigated under the coincidence rule</td>
+<td>grew, traced to one cause, a unitless Newton's constant</td>
+<td>part 1, Carlip 1705.05417, Lauscher and Reuter 2005</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>matter wall from DEP Eq. 22 at d = 4</td>
+<td>survived, reproduces 46 and G* = 0.838 for the Standard Model</td>
+<td>part 2</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>matter wall turned down to d = 2</td>
+<td>died as a calibrated calculation, reads 19 against the solved 25</td>
+<td>part 4, hep-th/9303123, 1410.7816</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Standard Model content carried up the dial</td>
+<td>toy result, room under the wall reaches zero at d = 7.1994</td>
+<td>part 2</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Turaev-Viro sizes against the size law of 005</td>
+<td>survived at every r tested from 3 to 1,000</td>
+<td>part 3</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>the hard stop of the spin ladder</td>
+<td>grew, longest edge equals πR − 1/2</td>
+<td>part 3</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Turaev-Viro count against de Sitter horizon entropy</td>
+<td>died as a horizon count, 3 ln r against a count growing like r</td>
+<td>part 3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The page reaches the corner Quantum gravity (unknown) through the dimension dial, and it touches asymptotic safety, the spectral dimension, the Turaev-Viro state sum and the two-dimensional gravity wall at c = 25. The Turaev-Viro state sum derives from the size law of 005, and it matches the far ringing of 009, because SU(2) at level 3 gives the Fibonacci size in both places. No mechanism ties those two yet, and the match has not been investigated.</p>
+<h2>Prior work</h2>
+<p>A search on 2026-12-12 found Weinberg's 2 + ε proposal, the Kawai, Kitazawa and Ninomiya fixed point, the matter bounds of Donà, Eichhorn and Percacci, Nink's study of the exponential parametrisation, Nink and Reuter's unitary c = 25, Mizoguchi and Tada's Turaev-Viro gravity and Carlip's review of dimensional reduction. Nink and Reuter already used the two-dimensional limit to judge between parametrisations. The search did not find the matter wall tabulated as a function of dimension, the requirement that one calculation read true at both ends of the dial, or the reading of the spin ladder's hard stop as the size of the universe, and a search that finds nothing is evidence and never proof that an idea is new.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The golden ratio off the line · Apocryphics</title>
+<meta name="description" content="The golden ratio off the line, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/028/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 028</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 028. A law derived exactly and checked by computation, read by one reader.</p>
+  <h1>The golden ratio off the line</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 028 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Hold a lantern above a long straight road at night. The pool of light on the road has a middle, straight under the lantern, and a width that grows as the lantern is lifted. A lantern resting on the road lights a single spot.</p>
+<h2>The question</h2>
+<p>The golden ratio, 1.618, is the number a simple recipe always settles on. Take any number, turn it upside down, add 1, and repeat. An earlier page of this project, conjecture 002, shook that recipe gently at every step and found that the blur of results leans slightly upward. This page asked what happens when the shaking is as rough as shaking can be, the kind where an occasional kick is enormous.</p>
+<h2>What was found</h2>
+<p>With the roughest kind of noise the blur has exactly the shape of the lantern's pool of light, and the page derived an exact rule for where the lantern hangs. The strength of the noise is an angle. At an angle of zero the lantern rests on the road at the golden ratio. As the angle opens, the lantern rises and drifts toward the number 1, and at a right angle it comes back down onto the road at 1. Along the way the spot under the lantern passes through 1.5 at thirty degrees and through two other tidy values at forty-five and sixty degrees. A computer simulation of 400,000 values agreed with the rule at every setting tried.</p>
+<p>The rough noise makes the middle of the blur move down, where conjecture 002 had found it moving up. Both are right. Conjecture 002 measured the average of the blur, and this page measured the spot that splits the blur in half, and under gentle noise those two middles move in opposite directions. The earlier page had asked one question of the blur where there were two.</p>
+<p>The page also let the recipe itself be shaken, so that at each step it sometimes subtracts where it should add. The golden ratio then slides smoothly down to 1, and halfway there it passes a constant that a mathematician named Viswanath found in 2000.</p>
+<h2>How sure anyone can be</h2>
+<p>The exact rule is derived in four lines from textbook facts and was checked by computer to eight digits. The simulation results are computed. Whether the rule is new is not known, because the same textbook facts were used in physics in 1969 and nobody has yet searched that literature for it.</p>
+<h2>What would prove it wrong</h2>
+<p>The rule dies if a longer simulation puts the middle of the blur somewhere other than under the lantern. The cheapest test is to run the published script for longer.</p>
+<h2>Why it might matter</h2>
+<p>A fixed number became a point that travels, and the amount of noise became its height above the line. The plane above the line is the same curved plane that two other pages of this project found, one under the fairest doughnut and one under the rule of chance. If the three planes are one plane, then noise, fairness and chance are measured on one map, and that is a guess the project has not yet tested.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is derived and computed, unreviewed, last tested on 2026-12-22. The exact law below was derived for this page and checked against iteration and simulation with <code style="overflow-wrap:anywhere">exact_law.py</code>. The loud-noise runs are in <code style="overflow-wrap:anywhere">loud.py</code>.</p>
+<h2>The picture first</h2>
+<p>Hold a lantern above a long straight road at night. The pool of light on the road has a middle, which is the spot straight under the lantern, and a width, which grows as the lantern is lifted. Conjecture 002 took the golden ratio as a spot on the number line, shook it gently, and asked where the middle of the blur sits. This page lifts the lantern as high as it will go. The noise turns out to be the height of the lantern, and the golden ratio leaves the line and travels through the plane above it.</p>
+<h2>The claim</h2>
+<p>The map x → 1 + 1/x settles on the golden ratio φ. When noise of the Cauchy kind with half-width g is added at every step, so that x → 1 + 1/(x + η), the cloud of values settles into a Cauchy cloud whose centre m and half-width w are derived to be exactly</p>
+<pre><code style="overflow-wrap:anywhere">m² = m + cos²θ,      w = (m − 1) tan θ,      tan θ = g.
+</code></pre>
+<p>The law holds at every strength of noise, with no expansion and no leading order. Written as one complex number, the cloud m + iw sits on the ray that leaves the point 1 at the angle θ, so the strength of the noise is an angle and the noisy golden ratio is a point of the upper half plane. The same derivation gives m² = nm + cos²θ with tan θ = g/n for every metallic mean, the number that x → n + 1/x settles on.</p>
+<h2>What it bends</h2>
+<p>The page bends the golden ratio as a fixed point, which the atlas calls the box of fixed-point constants, and it bends conjecture 002. Conjecture 002 kept the noise gentle and bell-shaped, found that the average sits above φ by s²/5, and stopped at the first term of an expansion. This page goes to the loud end of that dial.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noise angle θ, Cauchy noise</td>
+<td>0°</td>
+<td>0° to 90°, exactly</td>
+<td>negative and complex angles</td>
+</tr>
+<tr>
+<td>Strength s of bell-curve noise</td>
+<td>0</td>
+<td>0.05 to 100 by simulation</td>
+<td>an exact law, if one exists</td>
+</tr>
+<tr>
+<td>Shape of the noise between the bell curve and the Cauchy curve</td>
+<td>bell curve</td>
+<td>the two ends only</td>
+<td>the stable laws in between</td>
+</tr>
+<tr>
+<td>Chance q that the rule itself flips to x → 1 − 1/x</td>
+<td>0</td>
+<td>0 to 1 in thirteen steps</td>
+<td>complex q, and flips with memory</td>
+</tr>
+<tr>
+<td>The whole number n in x → n + 1/x</td>
+<td>1</td>
+<td>1, 2, 3</td>
+<td>n below 1 and negative n</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How far it goes</h2>
+<p>The Cauchy dial runs its whole length. At 90° the cloud has shrunk onto the number 1, because a wild enough kick makes 1/(x + η) nearly zero, and nothing forces a stop before that. The answer set is the whole arc of points between φ on the line and 1 on the line, one for every angle.</p>
+<h2>What was computed</h2>
+<p>A Cauchy cloud with centre m and half-width w is named by the complex number m + iw. Three facts about such clouds are textbook. Adding Cauchy noise of half-width g adds ig to the name. Taking 1/x of every member sends the cloud named u to the cloud named 1 over the conjugate of u. Adding 1 adds 1. The resting cloud therefore solves z = 1 + 1/conj(z + ig), and separating real and imaginary parts gives the law above in four lines.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>θ</th>
+<th>The law</th>
+<th>Centre</th>
+<th>Simulated median, 400,000 values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0°</td>
+<td>m² = m + 1</td>
+<td>1.61803399, φ</td>
+<td></td>
+</tr>
+<tr>
+<td>5.711° (g = 0.1)</td>
+<td></td>
+<td>1.61359733</td>
+<td>1.61347</td>
+</tr>
+<tr>
+<td>30°</td>
+<td>m² = m + 3/4</td>
+<td>1.5 exactly</td>
+<td></td>
+</tr>
+<tr>
+<td>45° (g = 1)</td>
+<td>m² = m + 1/2</td>
+<td>1.36602540, which is (1 + √3)/2</td>
+<td>1.36690</td>
+</tr>
+<tr>
+<td>60°</td>
+<td>m² = m + 1/4</td>
+<td>1.20710678, which is (1 + √2)/2</td>
+<td>1.20813</td>
+</tr>
+<tr>
+<td>84.289° (g = 10)</td>
+<td></td>
+<td>1.00980485</td>
+<td>1.00999</td>
+</tr>
+<tr>
+<td>90°</td>
+<td>m² = m</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Iterating the cloud's name agrees with the law to all eight printed digits for n = 1, 2 and 3 at four noise settings each. For small noise the law gives m = φ − g²/√5, so the middle of the cloud moves down, and it moves by one over the square root of 5 where conjecture 002 found one fifth going up.</p>
+<p>The two results do not contradict each other, and the reason is worth more than either number. Conjecture 002 measured the average of a bell-shaped blur. A Cauchy cloud has no average at all, so its middle has to be read as its median. Read by the median, the bell-shaped blur also moves down, by about 0.06 s² in three simulations of 2,000,000 values, while its average moves up by 0.19 to 0.21 s² as conjecture 002 derived. Which way the noisy golden ratio leans depends on what is asked of the cloud, and conjecture 002 asked one question.</p>
+<p>Under loud bell-curve noise the average stops existing and the median still moves toward 1, reaching 1.0037 at s = 100 with a half-width of 1.486/s.</p>
+<p>The other kind of loudness puts the noise on the rule. When each step is x → 1 + 1/x with chance 1 − q and x → 1 − 1/x with chance q, the growth rate of the matching Fibonacci-style sequence falls from φ at q = 0 through 1.13195 at q = 1/2 to 1 at q = 1. The value at one half is Viswanath's constant, 1.13198824, published in 2000, which the simulation reproduces to four digits. The curve has no kink and never drops below 1.</p>
+<h2>What it springs back to</h2>
+<p>At θ = 0 the law is m² = m + 1 and the cloud is the single point φ. For small noise the half-width is g/φ.</p>
+<h2>What would snap it</h2>
+<p>The law dies if a long simulation with Cauchy noise gives a median that leaves the root of m² = m + cos²θ by more than its sampling error. The claim that the law is new dies easily, because the same three facts about Cauchy clouds are what make the Lloyd model of a disordered wire exactly solvable, a result of 1969 recalled from memory, and a reader who knows that literature may find this law inside it.</p>
+<h2>Shadows</h2>
+<p>Conjecture 002's one fifth did not die. It is the answer to the question about the average under a bell curve, and it survived again here at three settings. What the loud end shows is that the one fifth was pointing at a pair of numbers, 1/5 for the average and −1/√5 for the centre of a Cauchy cloud, both made of the same 5 that sits under the golden ratio.</p>
+<h2>Open questions</h2>
+<p>The centre obeys m² = m + cos²θ, so the noise weakens the 1 in the golden equation by the factor cos²θ. In quantum theory cos²θ is the chance that a state turned through the angle θ is still found where it was. The page does not know whether that is the same cos². Under the project's rule on coincidences the match has to be investigated before it can be set aside, and that investigation has not been made yet.</p>
+<p>The upper half plane in which the noisy golden ratio moves is the hyperbolic plane, the map x → 1 + 1/x acts on it as a rigid motion composed with a mirror, and φ is one end of the closed path on the punctured torus that conjecture 001 calls the golden loop. Conjecture 023 found the same plane under the rule of chance. A noise level would then be a height above the boundary of that plane, which is a reading of this page and has not been tested.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Exact law against iteration of the cloud's name, n = 1, 2, 3, four noise settings each</td>
+<td>survived to eight digits</td>
+<td><code style="overflow-wrap:anywhere">exact_law.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Exact law against simulation, 400,000 values per setting</td>
+<td>survived within sampling error</td>
+<td><code style="overflow-wrap:anywhere">exact_law.py</code>, <code style="overflow-wrap:anywhere">loud.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Conjecture 002's upward lean, read by the median</td>
+<td>narrowed, the average leans up by s²/5 and the median leans down</td>
+<td><code style="overflow-wrap:anywhere">loud.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Noise on the rule, thirteen settings of q</td>
+<td>computed, φ falls smoothly to 1 through Viswanath's constant</td>
+<td><code style="overflow-wrap:anywhere">loud.py</code> part 3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>Golden ratio, Fixed-point constants, Noisy golden ratio (002), Plane of chance (023), Golden loop (001).</p>
+<h2>Prior work</h2>
+<p>Viswanath (2000) computed the growth rate of the random Fibonacci sequence. The closure of Cauchy clouds under maps of the form (ax + b)/(cx + d) is textbook, and McCullagh's complex naming of the clouds is recalled from memory. A search on 2026-12-22 found Cammarota and Orsingher, Angular processes related to Cauchy random walks (arXiv 1107.4910, published 2010), whose abstract says that continued fractions built from Cauchy variables stay Cauchy, with parameters tied to the Fibonacci numbers, and converge to the golden ratio. Only the abstract was read. Their fractions appear to put the chance at the bottom of the fraction, where it washes out, and this page puts fresh noise in at every step, where it does not. The law m² = m + cos²θ was not found in that abstract, the body of the paper may contain it, and the page makes no claim that it is new.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last stable orbit and the Markov 2 loop · Apocryphics</title>
+<meta name="description" content="The last stable orbit and the Markov 2 loop, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/008/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 008</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 008. An open question, investigated by computation and left open, read by one reader.</p>
+  <h1>The last stable orbit and the Markov 2 loop</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 008 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Two strangers at a party find out that they were born on the same day. Most people laugh and call it chance, but someone curious could ask whether the two are related, look up both family trees, and find either a shared grandparent or two families that never crossed. This page is that search, for two numbers that turned out to share a birthday.</p>
+<h2>The question</h2>
+<p>The first stranger comes from black holes. When a small black hole spirals into a much bigger one, the small hole loses 5.72% of its own mass to gravitational waves before it reaches the last circle it can hold and falls in. The second stranger comes from the doughnut-shaped surface of conjecture 001, where every loop on the surface gets a share of one whole, and the loop with Markov number 2 gets a share of exactly 5.72%. The question is whether these two numbers are related or only share a birthday.</p>
+<h2>What was found</h2>
+<p>A computer check confirmed that the two numbers are equal to 40 decimal places, and the algebra shows they are exactly equal. Both family trees were then traced. On the black hole side the number comes from the last stable circle sitting at 6 times the big hole's mass, and the 6 comes from the fact that Einstein's gravity adds one extra term to Newton's. On the loop side the number comes from the loop's size label being 6, which is 3 times the Markov number 2, and the 3 comes from the surface having three equal shortest loops. So the two numbers are equal because two different 6s are equal.</p>
+<p>The search then asked whether other members of the two families also match. Spinning the big black hole gives other last circles, and only one other loop finds a partner that way, while every larger loop finds none. Other circles around a black hole that does not spin give partners only at messy irrational distances. A count of small whole numbers showed that about one in ten of them is a loop label, so a match of this kind is not as rare as it first looks.</p>
+<p>One real family resemblance did turn up. The path of an orbiting particle can be described by a second doughnut-shaped surface, and at the angular momentum of the last stable circle that surface takes on the same six-sided symmetry as the surface of conjecture 001. On that symmetric surface the loop that describes the orbit switches from a Markov 1 loop to a Markov 2 loop exactly as the energy passes the last stable circle. That shared symmetry is a real connection between the two families, and so far it does not explain why the sizes match.</p>
+<h2>How sure anyone can be</h2>
+<p>The two numbers are proved equal, and the formula behind the black hole number is a known result of Bardeen, Press and Teukolsky from 1972. The finding that the match does not spread to other loops is a computer check and holds. The switch from a Markov 1 loop to a Markov 2 loop is computed and has not been reviewed, and it is probably a property of any curve of this kind, not only of black holes. Read as a whole, the match is conjectured to be a shared birthday that comes from the number 3, with one real family resemblance underneath.</p>
+<h2>What would prove it wrong</h2>
+<p>The shared birthday reading would fall if someone found a rule that turns every orbit around a black hole into a loop on a surface like the one in conjecture 001, so that the energy of the orbit always matches the share of the loop. The cheapest next step is to check whether the switch at the last circle happens for every curve with the same shape, which would make it a general fact about such curves.</p>
+<h2>Why it might matter</h2>
+<p>If a rule like that exists, black hole orbits and loops on curved surfaces would be two views of one structure, and the many exact results about loops could be read as statements about orbits. If no such rule exists, the project has a worked example of a coincidence that was fully investigated before it was set aside, which is what the project's own rule asks for.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is open. The match was investigated on 2026-12-12 with <code style="overflow-wrap:anywhere">isco_markov.py</code>, and no dial connecting the two sides was found.</p>
+<h2>The picture first</h2>
+<p>A small black hole that spirals into a much larger one gives off gravitational waves on the way in, and it stops spiralling gently at the last stable circle, six times the larger hole's mass from its centre, where it plunges. By then it has radiated 5.72% of its own mass. Conjecture 001 gives an unrelated number, the share of McShane's whole that belongs to the loop with Markov number 2 on the Markov torus, and that share is also 5.72%. Conjecture 006 found the match. This page treats it as a coincidence that has to earn the name, following the project's rule that coincidence is rare and gets a full investigation before it is set aside.</p>
+<h2>The two numbers</h2>
+<p>Both numbers agree to all 40 digits that <code style="overflow-wrap:anywhere">isco_markov.py</code> computes.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Side</th>
+<th>Quantity</th>
+<th>Exact value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>black hole</td>
+<td>energy left per unit mass at the last stable circle, E_isco</td>
+<td>2√2/3 = √(1 - 1/9) = 0.94280904158</td>
+</tr>
+<tr>
+<td>black hole</td>
+<td>share of the room used in conjecture 006 as the mass ratio goes to 0</td>
+<td>tends to E_isco, 0.942809026 at ratio 1e-8 with the exact Kerr area</td>
+</tr>
+<tr>
+<td>loop</td>
+<td>McShane share of a loop with trace t</td>
+<td>1 - √(1 - 4/t²) = 1 - tanh(ℓ/2)</td>
+</tr>
+<tr>
+<td>loop</td>
+<td>Markov 2 loop, trace 6</td>
+<td>1 - √(8/9) = 0.05719095842</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the match says that tanh of half the Markov 2 loop's length equals the orbital energy at the last stable circle, and both equal tanh of a number whose hyperbolic cosine is 3.</p>
+<h2>Where the 9 comes from on each side</h2>
+<p>On the black hole side, Bardeen, Press and Teukolsky showed in 1972 that the energy at the last stable circle obeys E² = 1 - 2M/(3 r_isco) for every spin of the larger hole, and the script confirms this to 1e-40 over 40 spins. For a hole without spin r_isco = 6M, so 1 - E² = 1/9. The 6 itself is the inflection point of the cubic 2Mu³ - u² in the orbit equation, with u = 1/r, and that cubic is a cubic because general relativity adds one power of 1/r to Newton's effective potential. The 6 is therefore 3 × 2, where the 3 is the degree of the cubic and the 2 comes from the 2M of the horizon.</p>
+<p>On the loop side, a loop's trace t sets its share through 4/t², and Markov traces are 3m. The Markov torus has traces (3, 3, 3), which is the one solution of Fricke's equation x² + y² + z² = xyz with all three loops equal, and flipping one loop gives the trace 3 × 3 - 3 = 6. The 3 here counts the three shortest loops that the torus's threefold symmetry makes equal.</p>
+<p>Putting the two together, a loop of trace t matches the last stable circle exactly when t² = 6 r_isco/M. For a hole without spin that reads t = r_isco/M = 6, so the whole match reduces to the statement that the radius of the last stable circle and the trace of the Markov 2 loop are the same integer.</p>
+<h2>Does the match travel</h2>
+<p>The match was pushed along three dials, and it stops quickly on each.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>What happens</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spin of the larger hole</td>
+<td>a Markov number m needs r_isco = 3m²/2, and Kerr allows 1M to 9M, so only m = 1 (at spin 0.98750, an unremarkable value) and m = 2 (at spin 0) have partners, and every Markov number from 5 up has none</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 4</td>
+</tr>
+<tr>
+<td>other circular orbits</td>
+<td>a circle at radius r matches trace t when 4r² - (12 + t²) r + 4t² = 0, whose discriminant is (t - 2)(t - 6)(t + 2)(t + 6), so trace 6 is the one Markov trace with a rational radius and every higher Markov trace lands on two irrational radii</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 5</td>
+</tr>
+<tr>
+<td>chance</td>
+<td>among the integers 3 to 39, the Markov traces are 3, 6, 15 and 39, so an integer of the size the black hole side produces lands on a Markov trace roughly one time in ten, which is not rare</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 8</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A shared structure that was found</h2>
+<p>The orbit equation of a particle around a hole without spin can be written in Weierstrass form as (dw/dφ)² = 4w³ - g₂w - g₃, a torus in the complex sense, with g₂ = 1/12 - M²/L² and g₃ = (L² + 36M² - 54E²M²)/(216L²), after Hagihara's treatment of 1931. The script finds that g₂ vanishes exactly when L² = 12M², the angular momentum of the last stable circle, so every orbit with that angular momentum has a torus of hexagonal shape. The Markov torus of conjecture 001 has the same hexagonal shape once its puncture is filled in, because both carry the same threefold symmetry.</p>
+<p>On the hexagonal torus the shortest loops are the three Markov 1 loops and the next shortest are the three Markov 2 loops, which are their flips. The script finds that at the angular momentum of the last stable circle, orbits with energy below √(8/9) have a real cycle in the shortest class, and orbits with energy above √(8/9) have a real cycle √3 times longer, in the Markov 2 class. At exactly E² = 8/9 both g₂ and g₃ vanish, the orbit's torus pinches along both cycles at once, and the real cycle swaps from the Markov 1 class to the Markov 2 class as the energy crosses the last stable value. This links the last stable circle to the Markov 2 loop as a class of loops, and it says nothing yet about the loop's length, because the orbit's torus carries no hyperbolic metric in which the McShane share could be read.</p>
+<p>The Lagrange number of Markov 2 is √(9 - 4/4) = 2√2, so E_isco = L₂/3 by the bridge of conjecture 004, and the 2√2 is the same number as the Tsirelson ceiling of conjecture 003. On the black hole side the √2 comes from √(1 - 3M/r) at r = 6M, the ratio of the photon circle to the last stable circle.</p>
+<h2>The claim</h2>
+<p>The numerical match between E_isco and one minus the Markov 2 share is conjectured to be a coincidence of the number 3, with no dial connecting the two sides, while the hexagonal symmetry that both sides share is a real structure that is conjectured to explain why the Markov 2 class appears at the last stable circle at all.</p>
+<h2>What it bends</h2>
+<p>The page bends the Schwarzschild orbit equation along the angular momentum and energy dials, and McShane's identity along the Markov tree, and asks whether the two meet.</p>
+<h2>The dial</h2>
+<p>The dials are the spin of the larger hole, the radius of the circular orbit and the energy at fixed angular momentum. The match holds only at spin 0, radius 6M and the energy √(8/9).</p>
+<h2>What it springs back to</h2>
+<p>At spin 0 and the last stable circle both sides give 2√2/3 exactly. Away from that point each side springs back to its own known physics, Bardeen, Press and Teukolsky on one side and McShane on the other, and no known result is broken.</p>
+<h2>What would snap it</h2>
+<p>The coincidence reading snaps if a map is found from orbits to hyperbolic once-punctured tori, for example by uniformizing the orbit's torus with the puncture at r = ∞ or at the horizon, under which E becomes tanh of half a loop length for more than this one orbit. The hexagonal reading snaps if the class swap at E² = 8/9 turns out to follow from any cubic with an inflection, with nothing special to Schwarzschild, which is the cheapest thing to check next and is expected, since g₂ = 0 is the algebraic form of an inflection.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td>Both numbers from scratch</td>
+<td>agree to 40 digits</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 1</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Share of the room with the exact Kerr area</td>
+<td>tends to E_isco, 0.942809026 at ratio 1e-8</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 2</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>E_isco² = 1 - 2/(3 r_isco) over 40 spins</td>
+<td>holds to 1e-40</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 3, Bardeen, Press and Teukolsky 1972</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Other Markov numbers through spin</td>
+<td>died after m = 2, only m = 1 and 2 have partners</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 4</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Other circular orbits</td>
+<td>trace 6 is the only Markov trace with a rational radius</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 5</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Orbit torus at the ISCO angular momentum</td>
+<td>hexagonal, real cycle swaps from the Markov 1 to the Markov 2 class at E² = 8/9</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> sections 6 and 7</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Base rate of a Markov trace among small integers</td>
+<td>4 out of 37, not rare</td>
+<td><code style="overflow-wrap:anywhere">isco_markov.py</code> section 8</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Prior work</h2>
+<p>The formula E_isco² = 1 - 2/(3 r_isco) is in Bardeen, Press and Teukolsky, ApJ 178 (1972) 347. The Weierstrass form of Schwarzschild orbits goes back to Hagihara 1931, and the condition g₂ = 0 at the inflection is expected to be known in that literature, although a search on 2026-12-12 did not find it stated. Searches on 2026-12-12 for McShane's identity or Markov numbers together with black hole orbits found nothing. Nothing on this page is claimed as new except the class swap and its link to the Markov tree, which are computed and unreviewed.</p>
+<h2>Links into the atlas</h2>
+<p>Last stable orbit, Orbit torus, Merger arithmetic, McShane's identity, Golden-ratio (Markov) torus, Gap equals distance of Lagrange value from 3, Lagrange spectrum below 3, Modular group, General relativity.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

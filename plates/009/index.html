@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three in a black hole&#x27;s ringing · Apocryphics</title>
+<meta name="description" content="The three in a black hole&#x27;s ringing, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/009/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 009</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 009. A conjecture on published formulas and a computed check, read by one reader.</p>
+  <h1>The three in a black hole&#x27;s ringing</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 009 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Strike a church bell and it rings with one main note and then a ladder of higher, fainter notes that each fade faster than the one before. A black hole rings the same way when something falls into it, and in 2015 the LIGO detectors heard the main note of two black holes that had just merged.</p>
+<h2>The question</h2>
+<p>Far up a black hole's ladder of notes, where each note fades almost as soon as it starts, the pitch settles on a fixed value that contains the number 3. A physicist named Hod suggested in 1998 that this 3 means the black hole's surface is tiled with tiny patches that can each be in one of 3 states. The project asked whether that idea survives when the black hole is changed, by setting it spinning or giving it an electric charge.</p>
+<h2>What was found</h2>
+<p>The project first checked the 3 itself by computer, working out the notes of a black hole that does not spin from scratch, two and a half thousand notes up the ladder, and the pitch landed on the predicted value to within a tenth of a percent.</p>
+<p>Then the black hole was changed. Published work shows that a spinning black hole's highest notes move away from the 3, and the project's own calculation shows that a black hole with even the smallest electric charge never returns to it. A 3 that belonged to the surface of every black hole would have stayed, so the idea of three-state patches on every black hole's surface did not survive.</p>
+<p>The search turned up something else. Earlier work had found that the 3 is set not by the black hole's surface but by its very centre. The formula that produces it has exactly the shape of a well-known count in physics, the 3 states that two electrons share when they line up, one of the several answers that conjecture 005 gives to one plus one. When the same formula is applied to light ringing a black hole in a world with more dimensions, the 3 bends into other special numbers, and in seven dimensions it becomes the golden ratio, the size of the Fibonacci anyon from conjecture 005. The computer confirmed the match for every number of dimensions from 4 to 12.</p>
+<h2>How sure anyone can be</h2>
+<p>The 3 for a still, uncharged black hole is proved and was checked again here by computer. The idea of three-state patches on every black hole's surface is dead, because spin and charge both move the note. The new idea, that the 3 counts the same three states as the two lined-up electrons, is a hope. The formulas match exactly, and nobody yet knows why they should.</p>
+<h2>What would prove it wrong</h2>
+<p>The new idea dies if any black hole that does not spin rings with a formula that cannot be written in the same shape. Other researchers have already listed the formulas for many kinds of black hole, so the cheapest test is to go through that list one formula at a time.</p>
+<h2>Why it might matter</h2>
+<p>If the match holds, the centre of a black hole, the place where our theories of gravity break down, carries the same counting that governs how small particles combine. That would be a small clue about what lives at the centre, and it would give one of the answers to one plus one a home inside black holes after all, at their heart rather than on their surface.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is open. The reading of ln 3 as three-state patches on every horizon is dead under the spin and charge dials, and the conjecture on this page is a narrower one about where the 3 comes from. The numbers were computed with <code style="overflow-wrap:anywhere">three_state_horizon.py</code> and checked against the published formulas named below.</p>
+<h2>The picture first</h2>
+<p>Strike a bell and it rings at a main note and then a ladder of higher notes, each one dying away faster than the one before. A black hole rings the same way when something falls into it, and the LIGO detectors heard the main note of the 2015 merger. Far up the ladder, where each note dies almost as soon as it starts, the pitch of a black hole that does not spin settles on a fixed value, its Hawking temperature times ln 3. This page follows that 3 and asks what it is counting.</p>
+<h2>The claim</h2>
+<p>Hod proposed in 1998 that the ln 3 means the horizon is tiled with patches of 4 ln 3 Planck areas that each hold 3 states. If the 3 belonged to the horizon it would survive whatever is done to the hole, so this page turned the dials of spin, charge, dimension and kind of wave, and the 3 did not survive. The narrower claim that replaces it is that the 3 is conjectured to be the count of the spin-1 triplet, the 3 in 2 (x) 2 = 3 (+) 1 of conjecture 005, read off at the singularity in the middle of the hole rather than at its horizon. The factor that sets the far ringing has exactly the form of the triplet's count, and every bend tested so far changes that factor in the way a bent triplet changes, which is why the match is treated as a lead and not as a coincidence. No mechanism for the match is known yet.</p>
+<h2>What it bends</h2>
+<p>The page bends the far ringing of a black hole, written e^(ω/T_H) = -(1 + 2 cos πj), whose node in the atlas is Far ringing of a black hole. The Schwarzschild case j = 0 gives e^(ω/T_H) = -3, so the real part of ω approaches T_H ln 3. Motl proved this for four dimensions in 2002, and Motl and Neitzke extended it to every dimension in 2003.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>What the far ringing does</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spin a of the hole</td>
+<td>a = 0 gives ln 3</td>
+<td>Moves to a value set by the spin, close to 2Ω for the l = m = 2 wave, and Hod's own guess T_H ln 3 + mΩ fails to fit</td>
+<td>Berti and Kokkotas 2003, numerical</td>
+</tr>
+<tr>
+<td>Spin at very small a</td>
+<td>a = 0</td>
+<td>Returns smoothly to ln 3 only while a stays small compared to one over the overtone number</td>
+<td>Daghigh, Green and Mulligan 2010</td>
+</tr>
+<tr>
+<td>Charge Q of the hole</td>
+<td>Q = 0 gives ln 3</td>
+<td>The condition becomes e^x + 2 + 3 e^(k² x) = 0, the real part wanders over a band, and where the inner horizon is felt but small it sits at ln 5</td>
+<td>Motl and Neitzke 2003, <code style="overflow-wrap:anywhere">three_state_horizon.py</code> part 2</td>
+</tr>
+<tr>
+<td>Dimension D, gravitational waves</td>
+<td>D = 4</td>
+<td>Stays at ln 3 in every dimension</td>
+<td>Motl and Neitzke 2003, Natário and Schiappa 2004</td>
+</tr>
+<tr>
+<td>Kind of wave</td>
+<td>gravitational</td>
+<td>Light in four dimensions has real part 0, and light in D dimensions gives ln(1 + 2 cos(2π/(D - 2)))</td>
+<td>López-Ortega 2006, <code style="overflow-wrap:anywhere">three_state_horizon.py</code> part 3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What it springs back to</h2>
+<p>The spin dial springs back to ln 3, but only when the spin goes to zero faster than the overtones climb. The charge dial does not spring back at all inside the asymptotic formula, because a hole with the smallest charge has an inner horizon that a hole with no charge lacks, and the far ringing feels that inner horizon however small it is. Taking the charge to zero and taking the overtone number to infinity give different answers depending on which is done first, which makes this a clean example of two dials that do not commute.</p>
+<h2>What was computed</h2>
+<p>The Schwarzschild ringing was computed from scratch with Leaver's continued fraction and Nollert's tail. The script reproduces Leaver's published first two notes to six digits, follows the ladder up to overtone 2,560, and extrapolates the real part to 0.0875103 in units where 2M = 1, against T_H ln 3 = 0.0874248, a match to 0.1%. The ln 3 itself is therefore solid for the hole that does not spin and carries no charge.</p>
+<p>Motl and Neitzke found that the temperature in e^(ω/T_H) comes from the horizon while the factor 3 comes from the behaviour of the waves near the singularity at r = 0. The factor is 1 + 2 cos πj, where j is set by how the wave's potential grows near the singularity. The expression 1 + 2 cos θ equals e^(iθ) + 1 + e^(-iθ), which is the trace of a spin-1 rotation through the angle θ, and at θ = 0 that trace counts the 3 states of the triplet.</p>
+<p>In the quantum groups SU(2)_k that describe anyons, the size of the spin-1 particle is 1 + 2 cos(2π/(k + 2)). Light ringing a hole in D dimensions has j = 2(D - 3)/(D - 2), and the script confirms that its factor equals the spin-1 size in SU(2)_k with k = D - 4 for every D from 4 to 12.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>D</th>
+<th>Factor for light</th>
+<th>Spin-1 size in SU(2)_(D-4)</th>
+<th>Far ringing over T_H</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>-1</td>
+<td>-1</td>
+<td>none, the real part goes to 0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>0, spin 1 does not exist at k = 1</td>
+<td>none, the formula gives the log of 0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1.618034, the golden ratio</td>
+<td>1.618034, the Fibonacci anyon</td>
+<td>0.481212 = ln φ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>2</td>
+<td>ln 2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2.414214, the silver ratio</td>
+<td>2.414214</td>
+<td>ln(1 + √2)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2.618034 = φ²</td>
+<td>2.618034</td>
+<td>2 ln φ</td>
+</tr>
+<tr>
+<td>infinite</td>
+<td>3</td>
+<td>3, the ordinary triplet</td>
+<td>ln 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The row at D = 5 is the strongest check. López-Ortega found that the formula for light breaks down in five dimensions because it asks for the log of 0, and SU(2)_1 is exactly the level at which the spin-1 particle is missing. The row at D = 7 puts the golden ratio of conjecture 005 into the ringing, because the spin-1 particle of SU(2)_3 is the Fibonacci anyon. The row at D = 10 puts in the silver ratio, which Ostrik's theorem forbids as the size of a lone self-fusing object but which SU(2)_6 allows as one member of a larger family.</p>
+<p>The charged hole carries the same structure. Natário and Schiappa write its condition as e^(ω/T₊) + (1 + 2 cos πj) + (2 + 2 cos πj) e^(-ω/T₋) = 0 with j = 1/3 in four dimensions. The first coefficient is the triplet's trace and the second is 2 + 2 cos θ = (2 cos(θ/2))², the trace of two spin-1/2 particles combined, which splits as 1 + (1 + 2 cos θ), the size law 2 (x) 2 = 3 (+) 1 of conjecture 005. At j = 1/3 the two coefficients are 2 and 3, and together they give the 5 of the small-charge limit.</p>
+<h2>Counting patches</h2>
+<p>A patch of k states carries entropy ln k, so with entropy equal to a quarter of the area each patch covers 4 ln k Planck areas. Bekenstein and Mukhanov proposed two states per patch in 1995, a reference that this page has not checked against the paper. Hod's reading gives three. Maggiore argued in 2008 that the right frequency is the whole damped frequency, which makes the area step 8π Planck areas, an entropy step of 2π and e^(2π) = 535.49 states per patch, a number that is not a whole number and so cannot count states in a patch at all. Dreyer used the ln 3 in 2003 to fix the Immirzi parameter of loop quantum gravity with spin-1 punctures, each carrying 3 states, which was already a triplet reading. Domagala and Lewandowski and separately Meissner corrected the state counting in 2004 to include every spin, and the corrected answer involves the log of a transcendental number, so loop quantum gravity no longer matches ln 3.</p>
+<p>On Hod's reading two equal holes of n patches each merge into one hole of 3.1282 n patches, so the count of states goes from 3 to the 2n to 3 to the 3.1282 n. The closeness of 3.128 to 3 was checked under the project's rule on coincidences. The 3.128 is set by the radiated energy and the final spin of the merger, it moves continuously with the mass ratio, and nothing in the patch picture predicts 3, so no link was found between the two.</p>
+<h2>What would snap it</h2>
+<p>The triplet conjecture snaps if some non-rotating black hole has a far-ringing condition whose coefficients cannot be written as traces of SU(2) spins at a common angle. Natário and Schiappa classified the far ringing of black holes with a cosmological constant as well, and checking every coefficient in that classification is the cheapest test. The conjecture also stays empty unless the triplet reading predicts something the formula alone does not, and the first place to look is the spinning hole, whose far ringing has no closed formula of this kind.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td>Schwarzschild far ringing from scratch, overtones up to 2,560</td>
+<td>real part extrapolates to T_H ln 3 within 0.1%</td>
+<td><code style="overflow-wrap:anywhere">three_state_horizon.py</code> part 1, Leaver 1985, Nollert 1993</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Spin dial on the three-state reading</td>
+<td>died, the far ringing leaves ln 3</td>
+<td>Berti and Kokkotas 2003, Daghigh, Green and Mulligan 2010</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Charge dial on the three-state reading</td>
+<td>died, the far ringing wanders and never springs back to ln 3</td>
+<td>Motl and Neitzke 2003, <code style="overflow-wrap:anywhere">three_state_horizon.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Dimension dial for gravitational waves</td>
+<td>survived, ln 3 in every dimension</td>
+<td>Motl and Neitzke 2003, Natário and Schiappa 2004</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Factor for light in D dimensions against spin-1 size in SU(2)_(D-4)</td>
+<td>equal for D = 4 to 12, golden ratio at D = 7</td>
+<td><code style="overflow-wrap:anywhere">three_state_horizon.py</code> part 3, López-Ortega 2006</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Charged-hole coefficients as triplet and pair traces</td>
+<td>1 + 2 cos θ and (2 cos(θ/2))² fit the formula exactly</td>
+<td>Natário and Schiappa 2004</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Patch size across readings</td>
+<td>2, 3 and 535.49 states per patch, the last not a whole number</td>
+<td><code style="overflow-wrap:anywhere">three_state_horizon.py</code> part 4, Maggiore 2008</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Leads that turned up</h2>
+<p>The first lead is the whole Natário and Schiappa classification read as traces of SU(2) spins, which is a finite check that no page has made yet. The second lead is the charge dial as a worked case of two dials that do not commute, which is a lesson for the method itself. The third lead is that a seven-dimensional hole rings light at T_H ln φ with φ the Fibonacci anyon's size, and a ten-dimensional hole rings at the silver ratio, which places conjecture 005's dial of metallic sizes inside black hole ringing. The match is exact by the identity sin 3a / sin a = 1 + 2 cos 2a, so the open question is why the singularity's waves behave like a quantum group at level D - 4.</p>
+<h2>Prior work</h2>
+<p>Hod's reading is Phys. Rev. Lett. 81, 4293 (1998), Motl's proof is gr-qc/0212096 (2002), Motl and Neitzke is hep-th/0301173 (2003), Dreyer is Phys. Rev. Lett. 90, 081301 (2003), Berti and Kokkotas is hep-th/0303029 (2003), Natário and Schiappa is hep-th/0411267 (2004), López-Ortega is gr-qc/0605034 (2006), Maggiore is Phys. Rev. Lett. 100, 141301 (2008), and Daghigh, Green and Mulligan is arXiv 1009.4632. Motl and Neitzke already noted that the 3 comes from the singularity, and López-Ortega already noted that the log is of a whole number only in four and six dimensions. A search on 2026-12-12 for asymptotic quasinormal modes together with quantum dimension, golden ratio and 1 + 2 cos found no paper that reads the factor as a spin-1 trace or ties the D-dimensional factors to SU(2)_k, which is evidence and never proof that the reading is new.</p>
+<h2>Links into the atlas</h2>
+<p>Far ringing of a black hole, Three-state horizon patches, Spin 1 in a quantum group, Triplet in the ringing, Two spins make 3 and 1, Fibonacci anyon, Silver ratio, Hawking temperature, Bekenstein-Hawking entropy, Merger arithmetic, Fusion rule.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The temperature of chance · Apocryphics</title>
+<meta name="description" content="The temperature of chance, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/018/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 018</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 018. A conjecture on a derived core with computed checks, read by one reader.</p>
+  <h1>The temperature of chance</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 018 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Heat decides how things spread out. Steam fills a whole kitchen, water stays in the pan and ice keeps one shape. Physicists have a rule, found by Ludwig Boltzmann, that says how a gas shares itself among its possible states at any temperature. When the gas is hot it spreads over all of them, and when it is cold it settles into the lowest one.</p>
+<h2>The question</h2>
+<p>Quantum theory gives the chance of every result of an experiment by squaring a number called an amplitude. Two earlier pages of this project turned that square into a dial and turned ordinary addition into a dial. The project asked whether those two dials have anything to do with each other.</p>
+<h2>What was found</h2>
+<p>They are the same dial, and the dial is a temperature. A short derivation, confirmed by computer to sixteen decimal places, shows that the quantum rule of chance is Boltzmann's rule for heat at one particular temperature. Using a higher power than the square is the same as cooling the world, and using a lower power is the same as heating it.</p>
+<p>The cooling has consequences that the computer checked. In a very cold world the most likely result always happens, two separated players can win their game every time, and a search through ten billion items takes about six steps. In our world the same search takes about fifty-eight thousand quantum steps. In a hot enough world the quantum search is no better than guessing. The score of 2.83 that nature allows the two players turns out to be the same formula that describes how strongly a simple magnet lines up at a given temperature.</p>
+<p>The project's conjecture is that quantum theory is best seen as the one temperature at which no message can leak between separated rooms, which the page on conjecture 016 found to be the square and nothing else.</p>
+<h2>How sure anyone can be</h2>
+<p>The link between the rule of chance and Boltzmann's rule is derived and is simple enough to check by hand. The search results are computed, and the part of them that says a colder rule searches faster was published by Ning Bao, Adam Bouland and Stephen Jordan in 2016. The reading of the magnet formula and the idea that the dial counts copies of the amplitude are the project's own and are conjectures. Nobody outside the project has checked any of it.</p>
+<p>One guess died. The project guessed that a single setting of the dial marks the edge of ordinary, non-quantum behaviour in every game, and the search game put its edge at a different setting from the two-player game. What the dead guess was pointing at is that each game rewards a different thing, so each game feels the heat differently.</p>
+<h2>What would prove it wrong</h2>
+<p>The search results would be wrong if someone found a cleverer way to search under the bent rule than the one the project tried. The conjecture about the silent temperature would be wrong if someone found another way to bend the rule of chance that leaks no message at a different setting.</p>
+<h2>Why it might matter</h2>
+<p>Two of the project's dials have become one, and that one is a temperature, which the project's map of physics already has a switch for. If the conjecture holds, the strangeness of quantum chance and the ordinary physics of heat are closer relatives than they look.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a derived core. The identities and the search table were computed on 2026-12-21 by <code style="overflow-wrap:anywhere">temperature_of_chance.py</code>, and nobody outside the project has checked them yet.</p>
+<h2>The picture first</h2>
+<p>A gas in a box can sit on many energy levels, and its temperature decides how it spreads over them. A hot gas spreads almost evenly over every level, a cold gas crowds onto the lowest level, and the rule that gives the share on each level is Boltzmann's, share proportional to e^(−E/T). This page shows that the chance rule of quantum theory is Boltzmann's rule at one fixed temperature, and it asks what the world would look like hotter or colder.</p>
+<h2>The claim</h2>
+<p>The rule that turns an amplitude a into a chance proportional to |a|^p is derived to be Boltzmann's rule for outcomes with energy E = −ln|a| at inverse temperature p, and its normaliser is derived to be the bent sum of conjecture 017 at spacing h = 1/p. The exponent dial of conjecture 016 and the addition dial of conjecture 017 are therefore one dial. Quantum theory is conjectured to be best read as the setting p = 2 of this thermal family, the setting at which no message leaks, and the number p is conjectured to count the copies of the amplitude that a chance is built from.</p>
+<h2>What it bends</h2>
+<p>The page bends the Born rule P = |a|², as conjecture 016 does, and it bends 1 + 1 = 2 along Maslov's dial, as conjecture 017 does. The new content is that the two bends are the same bend.</p>
+<h2>The dial</h2>
+<p>The dial is the inverse temperature p, equal to 1/h in the language of conjecture 017. Nothing is bent at p = 2, which is h = 1/2.</p>
+<h2>What it springs back to</h2>
+<p>At p = 2 the rule is Born's. As p goes to zero the temperature is infinite and every outcome with a nonzero amplitude is equally likely. As p grows without limit the temperature falls to zero, the bent sum becomes the plain maximum, and the outcome with the largest amplitude takes every chance. That cold end is the merging arithmetic at the hard end of conjecture 017, and it is the end at which conjecture 016 reaches the Popescu-Rohrlich score of 4.</p>
+<h2>Three things the thermal reading gives</h2>
+<p>The first is the identity itself. For a random six-level state the script finds that the |a|^p rule and the Boltzmann rule agree to 8e-17 at five settings, and that ln Z / p equals the bent sum of the numbers ln|a| at h = 1/p to six places.</p>
+<p>The second is a reading of Tsirelson's bound. For the maximally entangled pair measured at relative angle θ the two possible relations between the outcomes, same and different, have energies whose gap is Δ(θ) = ln cot(θ/2). The correlation is then the polarisation of a two-level system,</p>
+<pre><code style="overflow-wrap:anywhere">E_p(θ) = tanh( p Δ(θ) / 2 ),
+</code></pre>
+<p>which the script confirms to twelve places at nine settings. At the textbook angle the gap is ln(1 + √2), and 2√2 is four times the polarisation of a two-level system with that gap at inverse temperature 2. The curve S(p) of conjecture 016 is the magnetisation curve of a paramagnet, the Popescu-Rohrlich box is the fully frozen magnet, and the classical world is a magnet too warm to hold a correlation that leaves 1 slowly enough.</p>
+<p>The third is a second game with the same dial. In Grover's search for one marked item among N, the script reads the state after k steps with the |a|^p rule, starts again after a wrong answer, and finds the least expected number of oracle calls for N from a thousand to ten billion.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Exponent p</th>
+<th>Fitted power of N</th>
+<th>Predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.30</td>
+<td>1.000</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>1.014</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>0.763</td>
+<td>3/2 − p = 0.750</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td>0.597</td>
+<td>3/2 − p = 0.600</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>0.518</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.500</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>0.500</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>0.402</td>
+<td>1/p = 0.400</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>0.333</td>
+<td>1/p = 0.333</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>0.248</td>
+<td>1/p = 0.250</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.089</td>
+<td>1/p = 0.100</td>
+</tr>
+</tbody>
+</table></div>
+<p>The search cost is derived to grow as N for p up to 1/2, as N^(3/2 − p) between 1/2 and 1, as √N between 1 and 2, and as N^(1/p) above 2, which in the language of conjecture 017 is N^h. At ten billion items the best number of steps falls from 58,278 at p = 2 to 1,357 at p = 3 and to 6 at p = 10. Bao, Bouland and Jordan showed in 2016 that changes to quantum theory which speed up search also allow signals, and they treat this family of rules (arXiv 1511.00657), so the speed-up above 2 is theirs. The table of four regimes was not checked against their paper line by line.</p>
+<h2>What the copies are</h2>
+<p>In quantum theory a chance is an amplitude times its mirror image, which is two copies. A tunnelling amplitude goes as e^(−S/ħ) and the tunnelling rate goes as e^(−2S/ħ), and the 2 in that exponent is the 2 of the Born rule. Under the thermal reading p is the number of copies, p = 1 is a world where an amplitude is already a chance, and p = 2 is the world with one copy running forward and one running back. The order q = p/2 is the Rényi order that conjecture 007 turned from 0 to 2 on a black hole, and the bent rule is what statisticians call the escort distribution of order q. This paragraph is a reading and no test of this page can kill it yet.</p>
+<h2>What would snap it</h2>
+<p>The identity cannot be snapped. The reading of quantum theory as the silent point of a thermal family dies with conjecture 016 if another renormalisation keeps unequal pairs silent away from p = 2. The four regimes of the search cost die if a strategy other than run, read and restart beats them at some p, and amplitude amplification with a different stopping rule is the first place to look.</p>
+<h2>What died, and what casts the shadow</h2>
+<p>The first guess was that p = 1 is the classical edge of both games, since conjecture 016 found that the entangled pair stops beating a plan made in advance there. The guess died in the search game, where the cost at p = 1 is still √N and guessing wins only below p = 1/2. The shadow is cast by what each game rewards. The two-room game depends on how slowly the correlation leaves 1 at small angles, which changes character at p = 1. The search depends on whether one large amplitude outweighs N small ones, and N items each of amplitude 1/N weigh N^(1−p) together, which changes character at p = 1 as well but leaves a gain down to p = 1/2. The exponent 1 is an edge in both games and it is a different kind of edge in each.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>The |a|^p rule against Boltzmann's rule with E = −ln|a|</td>
+<td>equal to 8e-17 at five settings</td>
+<td><code style="overflow-wrap:anywhere">temperature_of_chance.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>ln Z / p against the bent sum of 017 at h = 1/p</td>
+<td>equal to six places</td>
+<td><code style="overflow-wrap:anywhere">temperature_of_chance.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Pair correlation against tanh(p Δ/2)</td>
+<td>equal to twelve places at nine settings</td>
+<td><code style="overflow-wrap:anywhere">temperature_of_chance.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Search cost against four predicted powers of N</td>
+<td>survived, fitted powers within 0.02 of predicted</td>
+<td><code style="overflow-wrap:anywhere">temperature_of_chance.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>p = 1 as the classical edge of both games</td>
+<td>died in the search game, where the edge is at 1/2</td>
+<td><code style="overflow-wrap:anywhere">temperature_of_chance.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>The gap Δ(θ) = ln cot(θ/2) read as a hyperbolic distance</td>
+<td>survived a first check, θ is Lobachevsky's angle of parallelism of Δ, the exponent p reads as a curvature −(p/2)² with Born at −1, and p counts boosts under Einstein's velocity rule</td>
+<td><code style="overflow-wrap:anywhere">angle_of_parallelism.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>The reading of p as a curvature, tested with three settings of one device</td>
+<td>died there, the pair formula stands and Born is the one exponent at which two turns of a device equal one turn by the sum</td>
+<td><code style="overflow-wrap:anywhere">three_settings.py</code> of conjecture 023</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The nodes of conjectures 016 and 017, Quantum ceiling 2 sqrt 2, No-signaling ceiling 4, the k_B switch of the tesseract, and the Rényi orders of conjecture 007.</p>
+<h2>Prior work</h2>
+<p>Aaronson 2004 (arXiv quant-ph/0401062) for the family of rules, Bao, Bouland and Jordan 2016 (arXiv 1511.00657, confirmed by search on 2026-12-21) for search and signalling, Litvinov (arXiv math/0507014) for the bent sum, and the escort distributions of Beck and Schlögl for the thermal form of a power of a distribution, the last quoted from memory. The reading of Tsirelson's bound as a paramagnet's polarisation was not looked for in print beyond those sources.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

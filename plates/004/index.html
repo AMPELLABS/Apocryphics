@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairest is sturdiest · Apocryphics</title>
+<meta name="description" content="Fairest is sturdiest, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/004/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 004</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 004. Dead in its stated form by the computed test of conjecture 030, read by one reader.</p>
+  <h1>Fairest is sturdiest</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 004 for readers without a technical background. Its first test, on the page for conjecture 030, went against it, and that test is computed and has not been reviewed.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture a ladder whose rungs are numbers, ranked by how hard each number is to imitate with a simple fraction. The number 3.14 imitates pi well enough for most uses, but some numbers resist every fraction you try. The golden ratio stands on the top rung, because it is the hardest number of all to imitate. Below it stands the silver ratio, and below that a long line of numbers that mathematicians have ranked rung by rung for more than a century. Each rung carries a value of its own, which starts at about 2.236 for the golden ratio and creeps up toward 3 as the numbers get easier to imitate.</p>
+<h2>Two winners on the top rung</h2>
+<p>The golden ratio wins in two places that seem to have nothing to do with each other.</p>
+<p>In geometry, it is built into the doughnut shape of conjecture 001, the shape that appears to share McShane's pie most fairly among its loops.</p>
+<p>In the physics of chaos, it marks the sturdiest motion of a spinning wheel that gets kicked again and again. Gentle kicks leave most motions orderly. As the kicks grow stronger, the orderly motions break up into chaos one by one, and in 1979 John Greene found that the very last orderly motion to survive is the one whose rhythm follows the golden ratio. That motion breaks only at a kick strength of about 0.9716.</p>
+<p>Both winners stand on the top rung of the same ladder, because both depend on the golden ratio being so hard to imitate.</p>
+<h2>The question</h2>
+<p>The conjecture is that the two kinds of winner stay together all the way down the ladder. The second fairest loops in geometry belong to the silver ratio, and the second sturdiest motion in chaos is expected to belong to the silver ratio too. The conjecture says the match continues rung by rung, at least as far as the rung that belongs to the number 5 in the list of special numbers that build the ladder.</p>
+<h2>What was found</h2>
+<p>The project found a clean bridge between the pie and the ladder. On the golden-ratio doughnut, each loop's share of the pie is exactly how far that loop's rung sits below the number 3, divided by 3. A computer check confirmed this for the first 30 rungs to sixteen decimal places. The bridge is simple algebra and is very likely known to specialists in some form, and it is what makes the conjecture worth asking, because it puts the fair shares and the ladder of hard numbers on the same scale.</p>
+<h2>How sure anyone can be</h2>
+<p>The bridge is computed and checked. Conjecture 030 compared the two ladders below the top rung and computed that they disagree from the second rung down. The silver-ratio motion breaks at a kick strength of about 0.957, before motions from the third, fourth and fifth rungs, which hold until about 0.964, 0.969 and 0.971. That test has not been reviewed by anyone outside the project.</p>
+<h2>What would prove it wrong</h2>
+<p>The conjecture dies if the silver-ratio motion breaks before a motion from a lower rung, or if the breaking points along the ladder fall out of order. Conjecture 030 ran a short program using Greene's method to compute those breaking points, and the silver-ratio motion did break too early. The narrower form fails as well, because many numbers share the top rung with the golden ratio and they break at very different kick strengths, anywhere from about 0.97 down to 0.82.</p>
+<h2>Why it might matter</h2>
+<p>Fairness and sturdiness sound like different virtues, and in physics they belong to different fields that rarely talk to each other. A shared ladder would mean that one hidden ranking of numbers decides both how fairly a surface shares its parts and how long order survives against chaos.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is dead in its stated form and in the restricted form below. Conjecture 030 made the first numerical test and computed that fairest is not sturdiest rung for rung, from the second rung onward, and that result is computed and unreviewed. This page states the conjecture as it was tested. The bridge identity under it was checked on 2026-12-11.</p>
+<h2>The picture first</h2>
+<p>The name golden torus already belongs to two different objects. In geometry it is the golden-ratio (Markov) torus of conjecture 001, which appears to share McShane's whole among its loops more evenly than any other shape. In the physics of chaos it is the orbit of a kicked rotor whose winding number is the golden ratio, and Greene found in 1979 that this orbit survives the strongest kicks of any, breaking only at a kick strength of 0.971635. Both objects win for a reason rooted in the same fact, that the golden ratio is the hardest number to approximate by fractions.</p>
+<h2>The claim</h2>
+<p>The order in which shapes share McShane's whole fairly is conjectured to match the order in which orbits survive chaos, rung for rung along the Lagrange spectrum. After the golden ratio, the next fairest loops belong to the silver ratio and the next sturdiest orbit is expected to belong to the silver ratio too, and the pattern is conjectured to continue through the rung of Markov number 5.</p>
+<h2>What it bends</h2>
+<p>The claim bends the separation between two fields. KAM theory, which says which orbits survive in a nearly regular system, and the geometry of McShane's identity are not known to be connected, and the claim proposes that they climb the same ladder.</p>
+<h2>The bridge that already holds</h2>
+<p>On the Markov torus each loop's McShane share is exactly how far that loop's Lagrange value sits below 3, divided by 3.</p>
+<pre><code style="overflow-wrap:anywhere">p_m = (3 - L_m) / 3,     L_m = sqrt(9 - 4/m^2)
+</code></pre>
+<p>The three biggest loops therefore carry 3 - √5 between them and the next three carry 3 - 2√2. Summing over all the loops turns McShane's 1 into the sum of (3 - L_m) = 4 - φ - √2 that Gaster and Loustau published, once each Markov number is counted with its loops, which assumes Markov uniqueness. <code style="overflow-wrap:anywhere">check_bridge.py</code> confirms all of this to about 1e-16. The bridge is algebra and very likely known in substance, and it is what makes the conjecture worth asking, because it puts the McShane shares and the Lagrange spectrum on one ladder.</p>
+<h2>The dial</h2>
+<p>The dial is the rung of the Lagrange spectrum, which steps from √5 for the golden ratio to √8 for the silver ratio to √221/5 for Markov number 5 and upward toward 3.</p>
+<h2>What it springs back to</h2>
+<p>At the first rung both ladders already agree, since the golden ratio is the fairest shape in the computations of conjecture 001 and the sturdiest orbit by Greene's result.</p>
+<h2>What would snap it</h2>
+<p>The claim dies if the orbit with the silver-ratio winding breaks before an orbit whose winding sits on a lower rung, or if the critical kick strengths along the Markov rungs fail to fall in order. Greene's residue method computes those strengths to several digits with a short script. The first thing to check is whether noble numbers, which all share the first rung √5, break at different kick strengths. If they do, the ladder can only hold in a restricted form, for the quadratic numbers whose continued fractions follow the Markov pattern. Conjecture 030 made both checks. The orbit with the silver winding breaks at 0.9574, before orbits on the third, fourth and fifth Markov rungs, which hold until 0.9641, 0.9685 and 0.9705, and noble numbers, which all share the first rung, break anywhere from 0.9716 down to 0.820. That page reads the result as fairness depending on the far tail of a number's continued fraction and sturdiness depending mostly on its first few terms.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-11</td>
+<td>p_m = (3 - L_m)/3 over the first 30 Markov numbers</td>
+<td>holds to 1.5e-16</td>
+<td><code style="overflow-wrap:anywhere">check_bridge.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Shares of the first two layers</td>
+<td>3 - √5 = 0.763932 and 3 - 2√2 = 0.171573</td>
+<td><code style="overflow-wrap:anywhere">check_bridge.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>McShane's 1 turned into the published Lagrange sum</td>
+<td>0.967752448877008 against 4 - φ - √2 = 0.96775244887701</td>
+<td><code style="overflow-wrap:anywhere">check_bridge.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Next tests</h2>
+<p>The Greene residue script for the golden, silver and Markov windings and for noble numbers was run on the page for conjecture 030, and the tests that remain open are listed there.</p>
+<h2>Links into the atlas</h2>
+<p>Fairest is sturdiest?, KAM golden torus, Hurwitz's theorem, Lagrange spectrum below 3, Gap equals distance of Lagrange value from 3, Sum of Lagrange numbers, Snow White conjecture (working title).</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

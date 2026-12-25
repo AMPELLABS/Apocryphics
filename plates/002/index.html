@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noisy golden ratio · Apocryphics</title>
+<meta name="description" content="Noisy golden ratio, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/002/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 002</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 002. A result derived to leading order and supported by simulation, read by one reader.</p>
+  <h1>Noisy golden ratio</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 002 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture a marble rolling around inside a bowl. However you drop the marble in, it ends up resting at the bottom. Now shake the table gently and keep shaking. The marble never comes to rest, and it jiggles around near the bottom. The question is whether the marble, on average, still sits at the bottom of the bowl, or whether the shaking pushes its average position to one side.</p>
+<h2>The bowl in the mathematics</h2>
+<p>The golden ratio is a number, about 1.618, that turns up in sunflowers, in art and all over mathematics. One simple recipe always leads to the golden ratio. Take any positive number, flip it upside down, add one, and repeat. Whatever number you start with, the results settle on 1.618, the way the marble settles at the bottom of the bowl.</p>
+<p>Real processes are never perfectly steady, so the project added a small random shake to every step of the recipe. The numbers stop settling on the golden ratio and jiggle around near it.</p>
+<h2>What was found</h2>
+<p>The project worked out that the shaking pushes the average upward, above the golden ratio, and by a very particular amount. The push is exactly one fifth of the strength of the shaking, measured in the usual way statisticians measure the spread of random noise, as long as the shaking is gentle. Computer runs of four million steps each, with two different kinds of random shaking, agreed with the one fifth to within a few percent.</p>
+<p>The bowl is lopsided, which is why the marble drifts. The recipe curves more steeply on one side of the golden ratio than the other, so the shakes that push the number up count for more than the shakes that push it down. The surprise is the whole number five, which comes out of the golden ratio's own arithmetic.</p>
+<p>The same calculation works for a whole family of related numbers, called the silver and bronze ratios, which have their own recipes. For those, the push comes out as one sixteenth and one thirty-ninth, and computer runs agreed with both. Among the whole family, the golden ratio gets pushed the most.</p>
+<h2>The colour of the shaking</h2>
+<p>A further scan, which nobody has checked yet, changed the style of the shaking while keeping its strength. When each shake reversed the one before it, the average moved about 2.24 times further than with plain random shaking, which is the square root of five. When the shaking drifted slowly, the push shrank by the same factor. Computer runs matched both, and the golden ratio reacts to the style of shaking more strongly than any of its relatives.</p>
+<h2>How sure anyone can be</h2>
+<p>The one fifth is derived for gentle shaking, and computer runs support it. The project has not yet searched the published research to see whether someone found this first, so the page makes no claim that the result is new.</p>
+<h2>What would prove it wrong</h2>
+<p>Long computer runs with gentler and gentler shaking would kill the result if the push stopped matching one fifth of the shaking strength. When the shaking gets stronger, the two kinds of random noise begin to disagree, which points to a second, smaller effect that depends on the style of shaking and not only its strength. Working that effect out is the next step.</p>
+<h2>Why it might matter</h2>
+<p>Every real system is noisy, and the golden ratio is the number that is hardest to approximate with fractions, which is why it appears wherever nature tries to avoid repeating itself. Knowing exactly how noise moves it says how much of that special standing survives in a world that never sits still.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is derived to leading order, and the derivation survived its first numerical test on 2026-12-11.</p>
+<h2>The picture first</h2>
+<p>Start with any positive number, add 1 to its reciprocal, and repeat. The numbers settle on the golden ratio, 1.6180339..., because the golden ratio is the one number that the map x -&gt; 1 + 1/x leaves where it is. Now shake the map a little at every step, the way a real process would be shaken by its surroundings. The numbers no longer settle on one value. They wander in a cloud, and the question is where the middle of that cloud sits.</p>
+<h2>The claim</h2>
+<p>When independent noise with mean zero and variance s² is added inside the map, so that x -&gt; 1 + 1/(x + η), the long-run average of x sits above the golden ratio by s²/5 to leading order, and the spread of x around its average has variance s²/(√5 φ²).</p>
+<pre><code style="overflow-wrap:anywhere">mean(x) - phi  =  s^2 / 5  +  O(s^4)
+var(x)         =  s^2 / (sqrt(5) phi^2)  +  O(s^4)
+</code></pre>
+<h2>What it bends</h2>
+<p>The claim bends the golden ratio as a fixed point, which the atlas calls the box of fixed-point constants. A simpler form of this bend says only that the constant becomes a distribution. This page works out which way the distribution leans and by how much.</p>
+<h2>The dial</h2>
+<p>The dial is the noise strength s.</p>
+<h2>What it springs back to</h2>
+<p>At s = 0 the map has no noise and every orbit settles on the golden ratio again.</p>
+<h2>What would snap it</h2>
+<p>The claim dies if a long simulation at small s gives an average shift whose ratio to s²/5 does not approach 1 as s shrinks.</p>
+<h2>Why the shift is exactly one fifth</h2>
+<p>Write f(y) = 1 + 1/y, so that f(φ) = φ, f'(φ) = -1/φ² and f''(φ) = 2/φ³. Let x = φ + d. Expanding to second order and taking averages in the steady state gives two equations.</p>
+<pre><code style="overflow-wrap:anywhere">var(d)  =  f'(phi)^2 * (var(d) + s^2)              so  var(d + eta) = s^2 / (1 - f'(phi)^2)
+mean(d) =  f'(phi) * mean(d) + f''(phi)/2 * var(d + eta)
+mean(d) =  f''(phi) s^2 / ( 2 (1 - f'(phi)) (1 - f'(phi)^2) )
+        =  s^2 / ( phi^3 (1 + phi^-2) (1 - phi^-4) )
+</code></pre>
+<p>The golden ratio makes the denominator collapse. Since 1 + φ⁻² = √5/φ and 1 - φ⁻² = 1/φ, the product φ³ (1 + φ⁻²)² (1 - φ⁻²) equals φ³ times 5/φ² times 1/φ, which is exactly 5. The average leans upward because the map curves upward, which is Jensen's inequality at work, and the golden ratio's own algebra turns the size of the lean into a whole number.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-11</td>
+<td>Gaussian noise, s = 0.05 and 0.1, four million steps each</td>
+<td>survived, with ratios 0.971 and 1.021 to s²/5, inside sampling error</td>
+<td><code style="overflow-wrap:anywhere">noisy_phi.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Uniform noise with the same variance, s = 0.05 and 0.1</td>
+<td>survived, with ratios 0.979 and 1.014</td>
+<td><code style="overflow-wrap:anywhere">noisy_phi.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Variance at s = 0.05</td>
+<td>survived, 0.000430 measured against 0.000427 predicted</td>
+<td><code style="overflow-wrap:anywhere">noisy_phi.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Silver and bronze ratios, s = 0.05 and 0.1</td>
+<td>survived, with ratios between 0.983 and 1.017 to s²/(n(n²+4))</td>
+<td><code style="overflow-wrap:anywhere">noisy_phi.py</code></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Larger noise, s = 0.3</td>
+<td>grew, with ratios 1.157 for Gaussian and 1.084 for uniform noise</td>
+<td><code style="overflow-wrap:anywhere">noisy_phi.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is the start of a second prediction. The two kinds of noise have the same variance and different fourth moments, and they part ways at s = 0.3, so the next term in the shift is expected to depend on the shape of the noise and not only on its size. Working out that s⁴ term and testing it is the next step.</p>
+<h2>The whole family</h2>
+<p>The same calculation runs for every metallic mean, the number ψ that x -&gt; n + 1/x settles on. For those numbers ψ - 1/ψ = n and ψ + 1/ψ = √(n² + 4), so the denominator becomes n (n² + 4) and the shift is</p>
+<pre><code style="overflow-wrap:anywhere">mean(x) - psi_n  =  s^2 / ( n (n^2 + 4) )
+</code></pre>
+<p>The golden ratio gives 5, the silver ratio gives 16 and the bronze ratio gives 39. A run with Gaussian noise at s = 0.05 and 0.1 for n = 1, 2 and 3 gave ratios between 0.983 and 1.017 to the formula (<code style="overflow-wrap:anywhere">noisy_phi.py</code>, second table). Among all the metallic means the golden ratio leans the most under noise. That rhymes with its standing as the hardest number to approximate by fractions, and whether the two facts share a cause is an open question.</p>
+<h2>Next tests</h2>
+<p>The s⁴ term comes next, with a prediction that it depends on the fourth moment of the noise. A search for prior work on random continued fractions comes before any claim that the result is new, and no such search has been made yet.</p>
+<h2>Links into the atlas</h2>
+<p>Noisy golden ratio, Golden ratio, Box of fixed-point constants, Leaky golden ratio, Silver ratio.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

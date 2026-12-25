@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P versus NP · Apocryphics</title>
+<meta name="description" content="P versus NP, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/014/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 014</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 014. An open question, with its testable part computed, read by one reader.</p>
+  <h1>P versus NP</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 014 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture a long row of light switches on a wall, and beside it a list of demands. Each demand names two or three of the switches and is content as long as at least one of them sits the way the demand asks. One demand might say that switch 4 should be on or switch 9 should be off. Anyone can check a finished row against the list by walking down the list once. Finding a row that contents every demand is a different job, because the demands pull against one another, and a row that pleases the first ten demands may upset the eleventh.</p>
+<h2>The question</h2>
+<p>The question is whether finding a good row always has to be much slower than checking one. Mathematicians call it P versus NP. It has been open for more than fifty years, it carries a prize of one million dollars, and most researchers believe that finding really is slower. This project takes the minority side as its working direction, which is that a quick way of finding is conjectured to exist. No computer run can settle the question either way, because a run only ever tries rows of some lengths and the question is about rows of every length.</p>
+<p>What a computer can do is map where finding is easy and where it turns hard, and the project did that by treating the list of demands as something with dials on it.</p>
+<h2>What was found</h2>
+<p>The first dial is how many switches each demand names. When every demand names two switches, finding is quick, and that has been proved. When every demand names three, nobody knows a quick way. The project mixed the two kinds and turned the share of three-switch demands up slowly. A computer search stayed quick until about two demands in five named three switches, and beyond that the search began to take wildly longer as the row grew. Other researchers found that tipping point in 1999, and the project's rerun landed on it again.</p>
+<p>The same researchers proposed a reason. At the tipping point the puzzle itself changes character. Below it, the demands can be settled one at a time. Above it, a knot of demands forms in which each demand is locked to the others, and no demand in the knot can be settled alone. Their proposal was that the knot is what makes the puzzle hard.</p>
+<p>The project tested that proposal on a second kind of demand. This kind names two or three switches and asks that an odd number of them be on. Lists of such demands have a famous quick method, taught in school as solving equations by elimination, which works on the whole list together. The project found that these lists form the same knot at their own tipping point, and that a search which settles one demand at a time gets slow there in the same way. Elimination did not slow down at all. So the knot does not make a puzzle hard. The knot defeats the methods that look at one demand at a time, and a method that takes in all the demands together can pass straight through it.</p>
+<p>The project also found a simple rule for where the knot first forms. Every time a switch is set, some three-switch demands shrink into two-switch demands. The knot forms when the shrinking makes new two-switch demands as fast as a list of two-switch demands can cope with. The rule gives two in five for the first kind of demand, which is the known answer. It gives one in four for the second kind, which the project worked out from published equations and then saw in its own computer runs. The project did not find the one in four in print and cannot say that it is new.</p>
+<p>A last finding is about what the easy kinds of list have in common. Each easy kind has a recipe for blending three good rows into a fourth good row. For two-switch demands the recipe is a majority vote, switch by switch. A computer check of all 256 possible recipes found that the three-switch demands have no recipe at all, which agrees with a theorem from 1978.</p>
+<p>The project then built four different abilities into one search program, each with its own switch, and tried all sixteen combinations on four kinds of hard list. Each ability made exactly one kind of list easy and no combination made anything easy that a single ability had not already made easy. One kind of list stayed slow for every combination. A second kind was a list that one ability could finish at a glance, rewritten so that the same demands were spelled differently, and after the rewriting no combination could finish it quickly.</p>
+<h2>How sure anyone can be</h2>
+<p>That two-switch lists are quick, that the odd-number lists are quick, and that easy kinds have blending recipes are all proved results from other people. The tipping point at two in five is published and was reproduced here. The tipping point at one in four is derived here and computed here, and nobody has reviewed it. The reading that the knot measures the reach of one-at-a-time methods is supported by the project's runs and by published work on each half of it. The main direction, that a quick way of finding exists for three-switch demands, is a conjecture that most experts expect to be false, and nothing on this page counts for it or against it.</p>
+<h2>What would prove it wrong</h2>
+<p>The main direction dies if someone proves that finding is truly slower than checking and other mathematicians accept the proof. The rule for the tipping point dies if a larger computer run puts the second kind's tipping point somewhere other than one in four, and that run would take minutes. Any quick method that someone proposes for the three-switch puzzle can be put through a test bench in the project, and it dies there the moment it gives one wrong answer or slows down sharply on the lists that are known to be hard.</p>
+<h2>Why it might matter</h2>
+<p>If a quick way of finding existed, it would reach far beyond light switches, because thousands of practical problems in scheduling, design and code-breaking can be rewritten as lists of demands like these. The project's runs say something narrower. They say that if such a method exists, it cannot be one of the blending recipes, and it would have to take in the whole list together the way elimination does.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is open. The main claim is a conjecture that no script can test in either direction. The working claim was tested on 2026-12-21, and it survived as a statement about one kind of method and died as a statement about the puzzles themselves. Every number on this page was computed on 2026-12-21 and 2026-12-22 by the scripts of this page and has not been reviewed by anyone.</p>
+<p>Picture a long row of light switches and a list of demands. Each demand names two or three switches and is content if at least one of them sits the way the demand asks. Checking a finished row of switches against the list takes one pass down the list. Finding a row that contents every demand is the puzzle, and nobody knows whether finding always has to be much slower than checking. That question is P versus NP. It is one of the Clay Millennium problems, and the Clay Mathematics Institute offers one million US dollars for a resolution in either direction that mathematicians have read and accepted over at least two years.</p>
+<h2>The claim</h2>
+<p>The direction is Theo's. P is conjectured by this project to equal NP, which means that the width-3 puzzle above is conjectured to have a method that always answers correctly in a number of steps that grows like a fixed power of the number of switches. Most researchers hold the opposite view. Aaronson's survey reports 61 answers for P ≠ NP against 9 for P = NP in a poll of 2002, and 126 against 9 in 2012. The project's direction is the minority one, and nothing on this page is evidence for it or against it.</p>
+<p>A working claim that a script can test goes with it. The step from easy to hard is conjectured to happen at a definite setting on each dial that has such a step, with the cost of typical puzzles changing its growth at the same setting where the puzzle's answers change their character. The idea belongs to Monasson, Zecchina, Kirkpatrick, Selman and Troyansky, who published it in Nature in 1999.</p>
+<p>The bends on this page tested the working claim and reached three statements of their own.</p>
+<p>The first statement is that the working claim holds for a solver that branches and reads one demand at a time, and fails for the puzzle. A second family of demands, the XOR demands, shows the same change of character on the same kind of dial. The branching solver's cost turns from linear to exponential along that dial, and Gaussian elimination solves every puzzle of the family in a small power of its size at every setting. This part is computed here, and each half of it is also in print.</p>
+<p>The second statement is a balance law for where the easy stretch of a mix dial ends. The easy stretch is conjectured to end where the width-3 demands, as switches get set, turn into width-2 demands as fast as the width-2 puzzle can absorb them. The law gives p = 2/5 for OR demands, which is the published value, and p = 1/4 for XOR demands, which was derived here from the standard core equations and matched by elimination runs on 4,000 switches. The search made for this page did not find the XOR value in print, and a search that finds nothing is never proof that a result is new.</p>
+<p>The third statement concerns the direction Theo chose. Every family of two-valued demands that is known to be quick owes its quickness to a rule that blends three solutions into a fourth, and the width-3 puzzle has no such rule. A quick method for the width-3 puzzle, if one exists, is therefore conjectured here to be a method of another kind, one that reads all the demands together the way counting and elimination do. This is a reading of Schaefer's theorem and of the runs below. It is not an argument that such a method exists.</p>
+<h2>What it bends</h2>
+<p>The page bends the assumption that finding an answer takes more work than checking one. P is the class of yes-or-no problems that a computer solves in a number of steps that grows like a fixed power of the input's size. NP is the class where a proposed yes answer can be checked in that many steps. Every problem in P is in NP, which is established, and whether the two classes are equal is open. The atlas has no node for the question yet, and the section on links below proposes one.</p>
+<h2>The dials</h2>
+<p>The last four dials were found while turning the first eight.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Dial</th>
+<th>Resting value</th>
+<th>What turning it showed here</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Width, the number of switches each demand names</td>
+<td>3</td>
+<td>It looks like a whole-number dial. It is the mix dial in disguise, since a share p of width-3 demands among width-2 ones gives a mean width of 2 + p, and it was carried on to a mean width of 4</td>
+<td><code style="overflow-wrap:anywhere">mix_dial.py</code>, <code style="overflow-wrap:anywhere">far_side.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mix share p of width-3 demands among width-2 ones</td>
+<td>1</td>
+<td>Cost grew in step with size up to p = 0.3, showed its first rise at p = 0.4 and outran the node limit from p = 0.5 on</td>
+<td><code style="overflow-wrap:anywhere">mix_dial.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Density, the number of demands per switch</td>
+<td>near the edge</td>
+<td>The width-2 edge drifted toward 1 and the width-3 edge sat at 4.29 for 100 switches. Far past the edge the cost rate fell in inverse proportion to the density</td>
+<td><code style="overflow-wrap:anywhere">density_dial.py</code>, <code style="overflow-wrap:anywhere">far_side.py</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Target, the share of demands that must be met</td>
+<td>all</td>
+<td>A random setting met 0.875 of the demands and a short random walk met between 0.91 and 1.00 on typical puzzles. This only illustrates the dial</td>
+<td><code style="overflow-wrap:anywhere">target_dial.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kind of demand</td>
+<td>OR</td>
+<td>All 256 three-input blending rules were tried on each family. Each quick family kept exactly one kind of blend and the width-3 OR family kept none</td>
+<td><code style="overflow-wrap:anywhere">island_symmetries.py</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>A free helper that answers one kind of question in one step</td>
+<td>none</td>
+<td>Not turned. No script can turn it</td>
+<td>not tested</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The resource counted, memory in place of time</td>
+<td>time</td>
+<td>Not turned</td>
+<td>not tested</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The switches of the tesseract</td>
+<td>all off</td>
+<td>Read through below, with one number worked by hand from a published bound</td>
+<td>Lloyd 2002</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Mix share p for XOR demands</td>
+<td>no resting value, a new dial</td>
+<td>The edge left the width-2 line at p = 1/4 as derived, and elimination stayed quick throughout</td>
+<td><code style="overflow-wrap:anywhere">xor_theory.py</code>, <code style="overflow-wrap:anywhere">xor_island.py</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Share of XOR demands beside OR demands</td>
+<td>0</td>
+<td>The edge moved down as XOR demands were added, against this page's own guess, and keeping the XOR demands eliminated removed their cost without shortening the search among the OR demands</td>
+<td><code style="overflow-wrap:anywhere">xor_or_corner.py</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Number of values a switch can take</td>
+<td>2</td>
+<td>The demand that two switches differ kept a blending rule with two values and lost every blend with three</td>
+<td><code style="overflow-wrap:anywhere">island_symmetries.py</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>The method itself</td>
+<td>branching</td>
+<td>Four abilities were made into switches and all 16 corners were run. The abilities added and never multiplied</td>
+<td><code style="overflow-wrap:anywhere">method_tesseract.py</code>, <code style="overflow-wrap:anywhere">kill_bench.py</code>, <code style="overflow-wrap:anywhere">built_families.py</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>The way the puzzle is written</td>
+<td>one switch per pigeon and hole</td>
+<td>Writing each pigeon's hole as a binary number hid the pigeonhole puzzle from the counting ability</td>
+<td><code style="overflow-wrap:anywhere">method_tesseract.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>The three first tests</h2>
+<p>Three cheap tests were run with one solver. The solver is a complete branching search with unit propagation. It branches on a switch from a shortest open demand and first tries the value that contents the demand, a rule known as the generalized unit clause rule. The solver's cost is counted in branch nodes. The solver agreed with a brute-force check on 3,000 small random puzzles before any test was run.</p>
+<p>The first test turned the density dial. For width 2 the density at which half the puzzles are solvable was 1.37 for 100 switches, 1.22 for 400, 1.13 for 1,600 and 1.07 for 6,400, which is a steady drift toward the proved edge at 1. For width 3 the same half point was 4.52 for 25 switches, 4.32 for 50, 4.34 for 75 and 4.29 for 100, against a predicted edge near 4.267 that has not been proved. The median cost peaked just above the half point at 28, 178, 942 and 4,968 nodes for the four sizes, which is a factor of five or six for every 25 switches added. The estimate of the edge from where the curves of two sizes cross was too noisy at 300 puzzles per entry to add anything.</p>
+<p>The second test turned the mix dial. For each share p the script scanned the density around the edge and took the largest median cost. That peak cost stayed in step with size for p = 0, 0.1, 0.2 and 0.3, where it doubled each time the size doubled and reached 242, 252, 263 and 268 nodes at 800 switches. At p = 0.4 the peak was 138 nodes at 400 switches and 770 at 800, where a further doubling would have given 276, and that is the first rise. At p = 0.5 the peak was 194 nodes at 400 switches and passed the limit of 30,000 nodes at 800. From p = 0.6 on the growth was exponential at every size run, at a rate of 0.023 bits per switch for p = 0.6, 0.029 for 0.7, 0.042 for 0.8, 0.066 for 0.9 and 0.10 for p = 1. The 1999 paper put the change between p = 0.4 and p = 0.416. The rerun agrees with that and cannot sharpen it, because at these sizes it can only say that the change lies above 0.3 and no higher than 0.5. For p up to 0.4 the half point sat above the proved line 1/(1-p) and moved toward it as the puzzles grew, for example from 2.10 at 50 switches to 1.80 at 800 for p = 0.4, where the line is at 1.667.</p>
+<p>The third test turned both dials together, and no number had been predicted for it. A literature check found one. Cocco and Monasson showed in 2001 that a width-3 puzzle which the solver has partly set is a mixed puzzle, so the solver walks through the plane of the two dials as it works, starting at p = 1 and moving toward smaller p. They report that the walk first touches the line where solutions end when the starting density is about 3.003, and that it touches that line at p = 2/5 and density 5/3. The rerun followed the walk on puzzles of 40,000 switches. The number of open width-2 demands per free switch peaked at 0.971 for a starting density of 2.95, at 0.998 for 3.00 and at 1.005 for 3.05, and at a starting density of 3.00 the peak sat at p = 0.398 and density 1.66. The walk met a mean of 4.5 contradictions at 3.00, 30 at 3.05 and 115 at 3.15. Both published numbers were recovered.</p>
+<p>A coarser map of the same plane, from puzzles of 60 and 120 switches, showed cost growing in step with size everywhere for p up to 0.6, a hard band around the edge at p = 0.8, and at p = 1 a hard region that opens near density 3.5 and never closes again at higher density.</p>
+<h2>The far side of the density dial and the width past 3</h2>
+<p>The hard region does not close at high density, but the cost rate falls there. Beame, Karp, Pitassi and Saks proved in 2002 that a solver of this kind refutes a random width-3 puzzle of n switches at density d in about 2^(c n / d) steps. The rerun measured the growth rate of the median cost between sizes and multiplied the rate by the density. The product was 0.40 at density 4.5, 0.39 at 6, 0.34 at 8, 0.36 at 12, 0.39 at 16, 0.32 at 24 and 0.43 at 32, which is level within the noise of 40 puzzles per entry. So the cost rate is a quantity that the density dial moves smoothly, and the edge near 4.27 is where it is largest.</p>
+<p>The second part of <code style="overflow-wrap:anywhere">far_side.py</code> carried the mix dial past p = 1 by mixing width-3 demands with width-4 ones, so that one curve shows the cost rate against the mean width from 2 to 4. The growth rate of the peak median cost stayed at the baseline of cost growing in step with size for mean widths of 2.0, 2.2, 2.4 and 2.6. It was 0.058 bits per switch at a mean width of 2.8, 0.098 at 3.0, 0.116 at 3.2, 0.118 at 3.4, 0.127 at 3.6 and 0.155 at 3.8, and at a mean width of 4 the median cost passed the node limit by 80 switches. The rates up to 3.2 come from puzzles of 80 and 120 switches and the later ones from 40 and 80, so the curve is rough. Its shape is still plain. The textbook border between quick and NP-complete lies between the whole widths 2 and 3, and that border leaves no mark on the cost of typical puzzles. The curve passes through a mean width of 3 without a kink, and the only place where it leaves the baseline is near a mean width of 2.4.</p>
+<h2>The kill test that the working claim did not survive</h2>
+<p>An XOR demand names two or three switches and asks that an odd number of them be on, or an even number. A list of XOR demands is a set of linear equations over the two-element field, so Gaussian elimination solves any such list in about n cubed steps at most. The XOR family is quick at every setting of every dial.</p>
+<p>The mix dial exists for XOR demands too. <code style="overflow-wrap:anywhere">xor_theory.py</code> extends the standard core equations of Mézard, Ricci-Tersenghi and Zecchina from one width to two. For a share p of width-3 demands up to 1/4, solutions end on the width-2 line, at density 1/(2(1-p)), and the edge is the blurred edge of the pure width-2 puzzle. Past p = 1/4 a core of mutually locked demands jumps into being before that line, and solutions end below the line, at density 0.707 for p = 0.3, 0.767 for p = 0.4, 0.810 for p = 0.5, 0.843 for p = 0.6, 0.888 for p = 0.8 and 0.918 for p = 1. The last value is the published 0.917935, and the same equations give the published 0.818 for the density at which the core first appears at p = 1, so the extension springs back correctly. Elimination on puzzles of 4,000 switches put the half point at 0.687 for p = 0.3, 0.743 for 0.4, 0.804 for 0.5, 0.837 for 0.6, 0.895 for 0.8 and 0.926 for p = 1, each within 0.03 of the predicted end.</p>
+<p>The XOR puzzle therefore changes character on its mix dial in the way the OR puzzle does, from a continuous edge to a jump. The branching solver follows the change. Its median cost near the edge grew in step with size up to p = 0.3, showed a first rise at p = 0.4, where it reached 254 nodes at 800 switches against 81 at 400, and then turned exponential, at a rate of 0.010 bits per switch at p = 0.5, 0.015 at 0.6, 0.036 at 0.8 and 0.081 at p = 1. Elimination did not follow the change at all. Its row operations on the same puzzles grew like the size to a power between 1.1 and 1.7 across the whole dial.</p>
+<p><code style="overflow-wrap:anywhere">xor_pin.py</code> put the extended equations to a sharper test. Every puzzle in that run has 0.4908 width-2 demands per switch, just under the width-2 line at one half. The equations say that solutions end at 0.4947 for p = 0.30 and at 0.4807 for p = 0.35, so at 0.4908 the puzzles with p = 0.30 are still on the solvable side of a blurred edge and the puzzles with p = 0.35 are already past a jump. The share of solvable puzzles at 1,000, 4,000 and 16,000 switches was 0.59, 0.51 and 0.48 for p = 0.20, and 0.44, 0.39 and 0.38 for p = 0.30, which is a share that holds roughly level. It was 0.23, 0.10 and 0.01 for p = 0.35, and 0.02, 0.00 and 0.00 for p = 0.40, which is a share that falls to nothing. The prediction was made before the run and the run agreed with it.</p>
+<p>So the working claim fails as a claim about puzzles. A change in the character of the answers does not make a puzzle hard, because the XOR puzzle has the change and stays quick. Under Theo's rule the failed claim is bent and its shadow is examined, and the shadow here is a clear one. The change of character is the birth of a core, a set of demands that lock one another so that no demand can be settled by looking at it alone. A method that reads one demand at a time has to guess its way through a core, and its cost turns exponential. A method that reads all the demands together does not notice the core. What the 1999 paper measured is real, and what it measures is the reach of methods of the first kind.</p>
+<p>One detail of the XOR runs deserves its own test. The character of the XOR edge changes at p = 1/4, and the branching solver's cost showed no rise at p = 0.3 on puzzles of up to 800 switches, with the first rise at p = 0.4. The core just past the tipping point is small, a share of 0.14 of the switches at p = 0.28, so a rate too small to see at these sizes is the likely reason, and that reading has not been tested.</p>
+<h2>The balance law</h2>
+<p>The two tipping points have one explanation, and it is offered here as a conjecture with a derivation for one of its two cases.</p>
+<p>Setting a switch shortens the demands that name it. For OR demands, a width-3 demand names a given switch with a chance of 3 in the number of free switches, and half the time the switch is set against the demand's wish, so c3 width-3 demands per switch turn into width-2 demands at a rate of (3/2) c3 for each switch set. The width-2 puzzle stops being solvable at a density of 1. The easy stretch ends when the inflow reaches that critical density, (3/2) c3 = 1, so c3 = 2/3 beside c2 = 1, and p = (2/3)/(5/3) = 2/5. Achlioptas, Kirousis, Kranakis and Krizanc proved in 2001 that the edge sits on the width-2 line up to p = 2/5, and Monasson and Zecchina placed the tipping point between 2/5 and 0.416.</p>
+<p>For XOR demands every width-3 demand that names the switch becomes a width-2 demand whichever way the switch is set, so the inflow is 3 c3, and the width-2 XOR puzzle stops being solvable at a density of 1/2. The same balance gives 3 c3 = 1/2, so c3 = 1/6 beside c2 = 1/2, and p = (1/6)/(4/6) = 1/4. For this case the balance is exact within the core equations. Expanding the core equation at c2 = 1/2 gives a quadratic term of (3 c3 - 1/2), and the jump becomes possible exactly when that term turns positive.</p>
+<p>The rerun of the third test saw the OR balance from the solver's side. The walk that starts at density 3.00 is the walk that just reaches one open width-2 demand per free switch, and it reaches it at p = 0.398. A match between the solver's limit and the puzzle's tipping point could have been set aside as a coincidence. The project's rule says to look for the dial, and the dial is the balance, because both numbers mark the place where width-3 demands feed width-2 demands exactly as fast as width-2 demands can be absorbed.</p>
+<h2>What makes a family quick</h2>
+<p>Schaefer proved in 1978 that every family of two-valued demands is either quick or NP-complete. The later algebraic form of his theorem says that a family is quick exactly when some rule blends several solutions, switch by switch, into another solution. <code style="overflow-wrap:anywhere">island_symmetries.py</code> tried all 256 three-input rules on each family.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Family of demands</th>
+<th>Blending rule that the family keeps</th>
+<th>The quick method that the rule supports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Width-2 OR demands</td>
+<td>majority vote of three solutions</td>
+<td>settle demands one at a time by propagation</td>
+</tr>
+<tr>
+<td>XOR demands of width 2 and 3</td>
+<td>the odd one out, the sum of three solutions modulo 2</td>
+<td>Gaussian elimination</td>
+</tr>
+<tr>
+<td>Horn demands, with at most one wish for a switch to be on</td>
+<td>a switch is on only if it is on in all the solutions</td>
+<td>propagation</td>
+</tr>
+<tr>
+<td>Width-3 OR demands</td>
+<td>none beyond copying one of the three solutions</td>
+<td>none known</td>
+</tr>
+<tr>
+<td>One-in-three demands and not-all-equal demands</td>
+<td>none beyond copies</td>
+<td>none known</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three further checks used the same script. Adding the single demand "x or y or z" to any quick family removed that family's rule and left only copies. Joining any two quick families left only copies. The demand that two switches differ kept its rule with two-valued switches, and with three-valued switches all 12 two-input rules that survived look at one input only, which is the algebraic mark of map colouring with three colours being NP-complete.</p>
+<p>The first of those checks bends the convention that hardness is counted on the worst puzzle. On the worst-case reading the mix dial snaps at its first notch, because one width-3 demand among any number of width-2 demands is enough to remove the majority rule, and the mixed puzzle is NP-complete for every p above zero, a statement that this page attributes to the 1999 paper without having read it there again. On the typical-case reading the same dial holds until two demands in five have width 3. Both ends are measured on this page, and the stretch between them is where the two readings of hardness part ways.</p>
+<p>A plain search can also be slow on the quick side. On width-2 puzzles of 1,600 switches the plain branching search had a median cost near 430 nodes at density 1.0, and one run in twenty went past 100,000 nodes, while the classical width-2 method, which never takes back a choice that has survived propagation, finished every puzzle in a few hundred nodes. <code style="overflow-wrap:anywhere">long_runs.py</code> holds the numbers. Speed on the median says little about the worst case even inside a family that is provably quick.</p>
+<h2>The built families and the kill bench</h2>
+<p>Two built families are known to defeat a wide class of solvers. Both were run. The pigeonhole family asks n + 1 pigeons to share n holes with no hole taking two. The branching solver needed 2, 10, 62, 482, 4,790, 59,010 and 872,390 nodes for 2 to 8 holes, so each added hole multiplied the cost by a factor that itself grew from 5 to 15. Counting settles every one of those puzzles with the single comparison n + 1 &gt; n. The parity family is a list of random width-3 XOR demands at 1.1 demands per switch, where no solution exists. The branching solver needed 62, 254, 2,046 and 16,382 nodes for 50, 100, 150 and 200 switches, a rate of 0.06 bits per switch, and elimination refuted the same puzzles in 200, 547, 1,078 and 1,733 row operations.</p>
+<p>Each family that defeats the branching solver was beaten by a shortcut of a different kind, and neither shortcut looks at one demand at a time. No family is known that defeats every method, and a proof that one exists would be a proof that P differs from NP.</p>
+<p><code style="overflow-wrap:anywhere">kill_bench.py</code> turns the kill tests into a bench that accepts any proposed method. Three methods were put through it to show the bench at work. A single forward pass with no turning back was wrong on 647 of 1,500 small puzzles, and the smallest puzzle it failed has 6 switches. A random walk with a budget of n squared flips was wrong on 150 of 1,500. Both are quick by construction and both died at the first test. The complete branching search was never wrong and died at the second test, with a median cost of 19, 156, 916 and 4,109 nodes for 25, 50, 75 and 100 switches at the edge. The third kill test asks whether the proof that a method works would still go through with a free helper attached, and it has to be applied by hand.</p>
+<h2>A tesseract of methods</h2>
+<p>Theo's idea is a tesseract whose switches are abilities of a method. <code style="overflow-wrap:anywhere">method_tesseract.py</code> builds one from four abilities, and each of its 16 corners is a working method. Branching is search with backtracking, and with it off a method only propagates. Elimination finds the XOR demands hidden among the OR demands and keeps them eliminated. Counting finds groups of switches of which at most one may be on, finds demands that each need a group of their own, and compares the two counts. The walk tries a random walk of n squared flips before anything else.</p>
+<p>Each corner was run on four families. Three are the families from earlier on this page, the random puzzles at the edge, the pigeonhole family and the parity family written out as OR demands. The fourth is the pigeonhole puzzle written another way, with each pigeon's hole spelled as a binary number. A corner fails a family if it leaves a puzzle undecided, is slow if its cost grows faster than the cube of the size, and is quick otherwise.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Abilities switched on</th>
+<th>Random at the edge</th>
+<th>Pigeonhole</th>
+<th>Parity</th>
+<th>Hidden pigeonhole</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none, or the walk alone</td>
+<td>fails</td>
+<td>fails</td>
+<td>fails</td>
+<td>fails</td>
+</tr>
+<tr>
+<td>counting</td>
+<td>fails</td>
+<td>quick</td>
+<td>fails</td>
+<td>fails</td>
+</tr>
+<tr>
+<td>elimination</td>
+<td>fails</td>
+<td>fails</td>
+<td>quick</td>
+<td>fails</td>
+</tr>
+<tr>
+<td>elimination and counting</td>
+<td>fails</td>
+<td>quick</td>
+<td>quick</td>
+<td>fails</td>
+</tr>
+<tr>
+<td>branching</td>
+<td>slow</td>
+<td>slow</td>
+<td>slow</td>
+<td>slow</td>
+</tr>
+<tr>
+<td>branching and counting</td>
+<td>slow</td>
+<td>quick</td>
+<td>slow</td>
+<td>slow</td>
+</tr>
+<tr>
+<td>branching and elimination</td>
+<td>slow</td>
+<td>slow</td>
+<td>quick</td>
+<td>slow</td>
+</tr>
+<tr>
+<td>branching, elimination and counting</td>
+<td>slow</td>
+<td>quick</td>
+<td>quick</td>
+<td>slow</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table has eight rows because the walk never changed a verdict, so every corner with the walk on reads the same as the corner with the walk off. Three readings follow, and all three are this page's own.</p>
+<p>The abilities add and do not multiply. Every quick entry in the table belongs to one switch alone, counting for the pigeonhole column and elimination for the parity column. No corner is quick on a family that none of its single switches owns. On these four families, joining shortcuts made a method that is exactly as strong as its parts.</p>
+<p>A shortcut is tied to how the puzzle is written. The hidden pigeonhole puzzle is the pigeonhole puzzle, and counting settles it in one comparison for anyone who knows what the switches mean. The counting ability here looks for a pattern in the demands, the pattern is gone in the binary writing, and the corner with every switch on passed its limit of 300,000 nodes at 27 switches. The way a puzzle is written is therefore a dial of its own.</p>
+<p>The walk is a locked switch on this map. A walk can only ever find a solution, three of the four families have none, and on the random family it lowered the median cost from 76 and 666 nodes to 72 and 603 without changing the growth.</p>
+<p>The column for random puzzles at the edge is the wall. No corner is quick there. A method that is new in the sense this page cares about would be one whose row differs from all sixteen, and in particular one that is quick in a column where every switch it could be built from is slow. <code style="overflow-wrap:anywhere">kill_bench.py</code> opens with a Test 0 that takes a proposed method, runs it on the four families and reports which corners share its row. The complete branching search came back as the branching corner, as it should. The forward pass and the random walk came back with rows that match no corner, and Test 0 says of such a row that it deserves a look only if the method also passes Test 1, which neither did, because a method that answers wrongly can show any pattern.</p>
+<p>Published work, quoted from memory and not read for this page, proves much more than this table shows. Proof methods built on counting, on equations over a field and on the large relaxations into smooth optimisation each have exponential lower bounds on some family, and the methods that work by unexplained cancellation are the one known kind for which this page knows of no such wall. Those are the next switches to add, and each one needs a real implementation before it earns a column.</p>
+<h2>The corner where XOR demands meet OR demands</h2>
+<p><code style="overflow-wrap:anywhere">xor_or_corner.py</code> gives each puzzle a share a of width-3 XOR demands per switch beside its width-3 OR demands. The XOR demands leave a share 1 - a of the switches free, so the OR density is counted per free switch and called u. This corner was explored without a published number to aim at, and no literature search was made for it.</p>
+<p>A guess was written into the script before the run. If the OR demands cut the remaining settings independently of one another, solutions would end at u = 5.19 for every a, well above the 4.27 of the ordinary puzzle. The guess died. The half point was 4.27 at a = 0 and 4.31 at a = 0.2 for 100 switches, then 4.20 at a = 0.4, 3.99 at a = 0.6 and 3.14 at a = 0.8, and at a = 0.9 it fell below the bottom of the scan at 3.0. The edge moves down as XOR demands are added. The shadow of the dead guess is that XOR demands do the opposite of making the cuts independent. Each XOR demand ties switches together, so an OR demand that touches one of them constrains the others too, and each OR demand bites harder on the free switches that remain. The puzzles at a = 0.8 and 0.9 have only 10 to 40 free switches, so those two values carry a large small-size shift.</p>
+<p>The run also compared the plain branching solver with a solver that keeps the XOR demands fully eliminated at every step. For a up to 0.4 the eliminating solver opened about twice as many nodes as the plain one, 5,018 against 2,510 at a = 0.2 and 3,672 against 1,748 at a = 0.4 for 100 switches. At a = 0.6 the two were level. At a = 0.8 the eliminating solver needed 74 nodes against 1,300, and at a = 0.9 it needed 1 node against 1,206. Counted per free switch, though, its growth rate did not fall, and ran from 0.10 bits per free switch at a = 0 to 0.26 at a = 0.8. Elimination takes away the cost of the XOR demands and leaves the search among the OR demands as long as it was. On this evidence the XOR family's shortcut does not carry into the mixture, and the mixture is only as easy as its count of free switches makes it.</p>
+<h2>The tesseract switches</h2>
+<p>The question as stated lives at the corner of the tesseract where all four switches are off, in a world with unlimited time, space and precision. Each switch bends the word quick. The placements below are readings made on 2026-12-21, and only the 10^120 was read at its source.</p>
+<p>With ħ on, a quantum computer searches an unsorted list in about the square root of the classical number of steps, and it is not known to solve NP-complete puzzles quickly. With k_B on, erasing a bit costs energy at a given temperature, which is Landauer's principle, and reversible computing avoids the cost in principle. With c and G on, a computer cannot be made arbitrarily dense or arbitrarily fast without collapsing.</p>
+<p>With all four on, the budget is finite. Lloyd estimated in 2002 that the observable universe can have performed no more than 10^120 elementary operations on 10^90 bits. A search that tries every setting of n switches needs 2^n steps, and 2^n passes 10^120 at n = 399. A search with the square-root saving of the ħ switch passes the same budget at n = 798. At the corner where black hole thermodynamics sits, the line between quick and slow is therefore a wall at a few hundred switches for any method whose cost doubles with each switch, and the mathematical question of fixed powers against exponentials is a question about the corner with every switch off.</p>
+<p>The same corner holds a match that the project's rule says to investigate. The 10^120 of Lloyd's bound is close to the mismatch of about 10^120 in the vacuum energy problem, which an earlier bend in this project tied to the entropy of the cosmic horizon. From memory, Lloyd's count equals the square of the age of the universe measured in Planck times, and the horizon entropy is the square of the horizon's size measured in Planck lengths, so the two numbers would share one dial, the size of the horizon in Planck units. That link is a reading from memory and has not been checked at the sources.</p>
+<p>Levin's universal search adds one more reading for the direction Theo chose, also from memory. Levin described in 1973 a single explicit method that tries every program in turn and checks each proposed answer. If P = NP then that method already finds a contenting row for every solvable puzzle in a fixed power of the size, slowed by a constant factor that doubles with every bit of the shortest quick program's length. Under the budget above, a shortest quick program longer than about 399 bits would make the universal method useless in this universe even if P = NP is true.</p>
+<h2>What it springs back to</h2>
+<p>With p = 0 the mix dial springs back to the width-2 puzzle, whose edge was found drifting toward its proved place at 1. With p = 1 and a density near 4.3 the page springs back to the hardest typical cases of the textbook puzzle. The extended core equations spring back to the published 0.818 and 0.918 at p = 1 and to the pure width-2 edge at 1/2 for p = 0. The solver's walk springs back to the published 3.003 and 2/5. With memory counted in place of time the gap between guessing and checking closes at the polynomial level, by Savitch's theorem, and with the first helper of dial 6 the two classes are equal. Those last two are from memory and were not checked.</p>
+<h2>What would snap it</h2>
+<p>The main claim dies if anyone publishes a proof that P differs from NP and other mathematicians accept it. No script can kill it and no script can confirm it. Between here and the main claim stand two rungs that would each be news. The best published method for the width-3 puzzle runs in about 1.307^n steps, by Scheder in 2021, with a 2026 preprint claiming a change in the eighth decimal place. A method with a base that tends to 1 would refute the exponential time hypothesis, which is the widely held conjecture that no such method exists. A method with a fixed power would be the main claim.</p>
+<p>Any proposed quick method dies at <code style="overflow-wrap:anywhere">kill_bench.py</code> if it gives one wrong answer on a small puzzle, or if its cost outgrows every fixed power on the random puzzles at the edge, on the pigeonhole family or on the parity family. It dies as a proof if its argument would still go through with a free helper attached.</p>
+<p>The balance law dies if a careful measurement puts the XOR tipping point away from p = 1/4, or if the core equations extended to two widths turn out to be wrong for mixed puzzles. A first sharp test was run and passed, and it is described in the XOR section above. That test brackets the tipping point from one side only, between p = 0.30 and p = 0.35 at the density tried. The cheapest next test repeats it closer to the width-2 line and closer to p = 1/4, where the predicted gap is narrow and the puzzles have to be much larger.</p>
+<p>The third statement of the claim section dies if a quick family of two-valued demands is found that has no blending rule, which would contradict Schaefer's theorem, so that statement can only die through an error in how this page reads the theorem.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>Solver against brute force on 3,000 small mixed puzzles, and the eliminating solver on 3,000 more</td>
+<td>survived, no disagreement</td>
+<td><code style="overflow-wrap:anywhere">sat_tools.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Density dial at width 2, looking for an edge at 1</td>
+<td>survived, half point 1.37, 1.22, 1.13, 1.07 for 100 to 6,400 switches</td>
+<td><code style="overflow-wrap:anywhere">density_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Density dial at width 3, looking for an edge near 4.27</td>
+<td>survived, half point 4.29 at 100 switches, cost peak beside it</td>
+<td><code style="overflow-wrap:anywhere">density_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Mix dial, looking for a change of growth between p = 0.4 and 0.42</td>
+<td>survived, cost in step with size through p = 0.3, first rise at p = 0.4, exponential from p = 0.5 on at the sizes run</td>
+<td><code style="overflow-wrap:anywhere">mix_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Both dials together, looking for 3.003 and 2/5</td>
+<td>survived, first touch between 3.00 and 3.05 at p = 0.398</td>
+<td><code style="overflow-wrap:anywhere">corner.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Far side of the density dial, looking for a cost rate in inverse proportion to density</td>
+<td>survived, the product stayed between 0.32 and 0.43 from density 4.5 to 32</td>
+<td><code style="overflow-wrap:anywhere">far_side.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Working claim on the XOR family</td>
+<td>died as a claim about puzzles, survived as a claim about one-demand-at-a-time methods</td>
+<td><code style="overflow-wrap:anywhere">xor_island.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Core equations at two widths against the published one-width values</td>
+<td>survived, 0.8185 and 0.9179 recovered</td>
+<td><code style="overflow-wrap:anywhere">xor_theory.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>XOR tipping point at p = 1/4 against elimination on 4,000 switches</td>
+<td>survived, half points within 0.03 of the predicted ends from p = 0.3 to p = 1</td>
+<td><code style="overflow-wrap:anywhere">xor_island.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Solvable share at 0.4908 width-2 demands per switch, predicted to hold level for p up to 0.30 and to vanish for p from 0.35</td>
+<td>survived, 0.48 and 0.38 against 0.01 and 0.00 at 16,000 switches</td>
+<td><code style="overflow-wrap:anywhere">xor_pin.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>A rise in the branching solver's cost on XOR puzzles just past p = 1/4</td>
+<td>not seen at p = 0.3 up to 800 switches, first seen at p = 0.4, open</td>
+<td><code style="overflow-wrap:anywhere">xor_island.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>All 256 blending rules on seven families and six joins</td>
+<td>survived, matches Schaefer's list</td>
+<td><code style="overflow-wrap:anywhere">island_symmetries.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Pigeonhole and parity families</td>
+<td>survived as hard for branching, each beaten by another shortcut</td>
+<td><code style="overflow-wrap:anywhere">built_families.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>Kill bench on a forward pass, a random walk and the complete search</td>
+<td>the two quick methods died at test 1 and the complete search died at test 2</td>
+<td><code style="overflow-wrap:anywhere">kill_bench.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Sixteen corners of the method tesseract on four families</td>
+<td>no corner quick on random puzzles at the edge, every quick entry owned by a single switch, the walk changed no verdict</td>
+<td><code style="overflow-wrap:anywhere">method_tesseract.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Test 0 on three methods</td>
+<td>the complete search matched the branching corner, the two quick methods matched no corner and died at Test 1</td>
+<td><code style="overflow-wrap:anywhere">kill_bench.py</code></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>XOR demands beside OR demands</td>
+<td>the guess of an edge at 5.19 died, the edge fell from 4.27 to 3.14 as the XOR share rose to 0.8, and elimination did not lower the cost per free switch</td>
+<td><code style="overflow-wrap:anywhere">xor_or_corner.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The page proposes a node for the open question P versus NP, a node for the satisfiability edge with the value 4.267 marked as predicted, and a node for Schaefer's dichotomy. It proposes a link of kind bends from the mix dial to the satisfiability edge with <code style="overflow-wrap:anywhere">mix_dial.py</code> as receipt, a link of kind shares between the OR tipping point and the solver's limit of 3.003 with <code style="overflow-wrap:anywhere">corner.py</code> as receipt, and a link of kind rhymes, marked from memory, between Lloyd's 10^120 and the vacuum energy mismatch. The box of excluded middle already in the atlas gains a link to the question through the row of the dials table that turns the number of values a switch can take.</p>
+<h2>Prior work</h2>
+<p>Almost everything on this page is other people's work, much of it decades old, and the study of hardness through phase transitions is a field of its own. The sources read on 2026-12-21, through a tool that summarises and that sometimes cut a text short, were these. Cocco and Monasson, "Trajectories in phase diagrams, growth processes and computational complexity", Physical Review Letters 86, 1654 (2001), gave the 3.003 and the point (2/5, 5/3), and it credits Chao and Franco (1990) and Frieze and Suen (1996) for the 3.003. Monasson and Zecchina, "Tricritical points in random combinatorics, the (2+p)-SAT case" (1998), gave the range from 2/5 to 0.416. Mézard, Ricci-Tersenghi and Zecchina, "Alternative solutions to diluted p-spin models and XORSAT problems" (2003), gave 0.818469 and 0.917935. Altarelli, Monasson and Zamponi (2007) showed that the generalized unit clause rule and its relatives fail on XOR puzzles before the density at which solutions cluster. Beame, Karp, Pitassi and Saks gave the bound for the far side of the density dial. Lloyd, "Computational capacity of the universe" (2002), gave the 10^120 and the 10^90. Aaronson's survey "P =? NP" gave the polls and the mention of Valiant's methods that work through unexplained cancellations, such as a counting problem that is quick modulo 7 and hard modulo 2. A web page that tracks the record for the width-3 puzzle gave the 1.307.</p>
+<p>The following are from memory and were not read on 2026-12-21. Schaefer's theorem and its algebraic form through blending rules, which the field calls polymorphisms. Achlioptas, Kirousis, Kranakis and Krizanc on the mixed puzzle up to p = 2/5. Haken's 1985 theorem on the pigeonhole family and Urquhart's on parity families. Williams, Gomes and Selman's 2003 paper on backdoors, which is the published form of the remark that a few stray demands beside a quick family cost only a bounded search, and whose title was seen in a search. Landauer's principle, Levin's universal search, Savitch's theorem and Håstad's 7/8.</p>
+<p>The search terms for the mixed XOR puzzle were "2+p XORSAT", "mixed XORSAT tricritical" and "leaf removal 2+p". They found the one-width papers above and no treatment of two widths, and that is weak evidence only.</p>
+<p>Much of the computing and all of the drafting on this page was done with an AI assistant.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

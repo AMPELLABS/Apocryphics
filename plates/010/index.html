@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The near-flat order · Apocryphics</title>
+<meta name="description" content="The near-flat order, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/010/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 010</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 010. A conjecture on computed numbers, read by one reader.</p>
+  <h1>The near-flat order</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 010 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture a field of tall grass with a wind that changes direction. Most of the time some stalks lean one way and some lean the other, but for one brief moment as the wind turns, every stalk in the field stands almost straight at once. A person watching from a hill would see the whole field go still together, and that stillness is a fact about the wind, not about any single stalk.</p>
+<h2>The question</h2>
+<p>Conjecture 001 found several numbers near 0.48. The project treats coincidence as rare, so the question here is whether those numbers are all the same moment of stillness, seen from different stalks.</p>
+<h2>What was found</h2>
+<p>A computer calculation followed the stillness as the doughnut shapes from conjecture 001 were given a hole that opens wider and wider. The moment of stillness moved with the hole, and the numbers near 0.48 moved together with it, staying within a ten-thousandth of each other over most of the range. That is what a single shared cause would do, and it is not what unrelated coincidences would do. One resemblance, between the tipping point and the golden ratio, did not move with the others, so it is not a link, and the dial shows why.</p>
+<p>The same calculation found where the main claim of conjecture 001 stops working. When the hole grows past a size of about 3.82, the golden-ratio doughnut is no longer the fairest shape nearby, so the claim belongs to doughnuts with a pinhole and not to doughnuts with large holes.</p>
+<h2>How sure anyone can be</h2>
+<p>All of this comes from computer runs that nobody else has checked yet. The calculation was rerun with a finer cutoff and gave the same numbers. The reason why the whole field goes still is not known, and a search of published work has not been done yet.</p>
+<h2>What would prove it wrong</h2>
+<p>The stillness would turn out to be an accident of which shapes were chosen if very thin, twisted doughnuts still lean strongly at that moment. Those shapes are the cheapest place to look.</p>
+<h2>Why it might matter</h2>
+<p>A near-identity that holds for every shape at once, and moves in a regular way when the shape of the space changes, would be a new kind of law about these doughnuts, standing beside McShane's exact one.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is open, with the first numbers computed and not yet reviewed.</p>
+<h2>The claim</h2>
+<p>The sum of McShane's shares raised to a power a is conjectured to be almost the same for every torus shape at one order close to one half, and that near-flat order is conjectured to be a real feature that follows the hole of the torus as it opens, rather than a chance clustering of unrelated numbers near 0.48.</p>
+<h2>Where this came from</h2>
+<p>Five numbers from conjecture 001 sit close together. The tipping order alpha* is 0.479390. The order where the square torus and the Markov torus tie is 0.479297. A scan of the dial found a second flat spot near 0.485. The JT gravity average equals the Markov torus at 0.485436. The natural logarithm of the golden ratio, the number behind the e^alpha* ≈ phi near miss, is 0.481212. More digits rule out exact equality between any two of them and say nothing about why the numbers crowd together, so under the project's rule that coincidence is rare this page asks why.</p>
+<h2>What it bends</h2>
+<p>The page bends McShane's identity, which says that the shares p of the simple loops add up to exactly 1 on every once-punctured torus. At order a = 1 the sum of p^a is flat across all shapes, and the question is whether a second, almost flat order exists and what moves it.</p>
+<h2>The dial</h2>
+<p>The main dial is the hole. A torus with a geodesic boundary of length b keeps an identity of the same kind, with shares</p>
+<pre><code style="overflow-wrap:anywhere">p = (1/mu) ln[(1 + e^(mu - l)) / (1 + e^(-mu - l))],   mu = b/2,
+</code></pre>
+<p>which add up to 1 for every shape with that hole (checked to 15 digits at every b used here). At b = 0 the hole closes into the puncture and the shares become McShane's 2/(1 + e^l). The traces of a one-holed torus obey x² + y² + z² − xyz = 2 − 2 cosh(b/2), and the threefold symmetric torus with x = y = z exists for every b.</p>
+<h2>What it springs back to</h2>
+<p>At b = 0 the scripts reproduce alpha* = 0.479389717 and the square tie at 0.479296990, which agree with conjecture 001 to all nine digits printed.</p>
+<h2>What was found</h2>
+<p>The table comes from <code style="overflow-wrap:anywhere">hole_dial.py</code>, with traces up to 10^14, sixty-digit arithmetic and a second difference of step 10^-12. The run at b = 4 was repeated with traces up to 10^17 and gave the same nine digits.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hole b</th>
+<th>alpha*, where the symmetric torus stops being a peak</th>
+<th>Square tie order</th>
+<th>Gap</th>
+<th>Shortest loop over 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.479389717</td>
+<td>0.479296990</td>
+<td>−9.3e-5</td>
+<td>0.481212</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.479809838</td>
+<td>0.479718989</td>
+<td>−9.1e-5</td>
+<td>0.482762</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.481053629</td>
+<td>0.480968469</td>
+<td>−8.5e-5</td>
+<td>0.487386</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.485793883</td>
+<td>0.485732245</td>
+<td>−6.2e-5</td>
+<td>0.505488</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.492950715</td>
+<td>0.492930798</td>
+<td>−2.0e-5</td>
+<td>0.534390</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>0.497169784</td>
+<td>0.497178525</td>
+<td>+0.9e-5</td>
+<td>0.552426</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.501669074</td>
+<td>0.501712240</td>
+<td>+4.3e-5</td>
+<td>0.572586</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.520509055</td>
+<td>0.520755821</td>
+<td>+2.5e-4</td>
+<td>0.670740</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.537219840</td>
+<td>0.537843206</td>
+<td>+6.2e-4</td>
+<td>0.789606</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three results follow from the table.</p>
+<p>The near miss e^alpha* ≈ phi is not a link, for a reason that the dial supplies. On the Markov torus the golden ratio enters as the length of the shortest loop, which is 4 ln phi, so the near miss reads as alpha* ≈ shortest loop / 4. Along the hole dial that ratio climbs to 0.79 by b = 8 while alpha* only reaches 0.54, so the two quantities are not tied to each other.</p>
+<p>The tie between the square torus and alpha* travels. The two orders stay within 10^-4 of each other from b = 0 to b = 3.5, the gap changes sign near b = 3.35, and it is still below 10^-3 at b = 8. A gap that small along a whole dial points to a shared cause, and the candidate is the near-flatness itself, because when the sum hardly depends on the shape, any two shapes have to tie near the same order.</p>
+<p>The near-flatness survives the hole. Over a grid of about 95 shapes at each hole (<code style="overflow-wrap:anywhere">flatness.py</code>), the spread of the sum at alpha* is between 4 and 30 times smaller than at orders 0.45 and 0.55, and the order of least spread moves from 0.486 at b = 0 to 0.513 at b = 6, staying a little above alpha* each time. The order of least spread at b = 0 is the flat spot near 0.485 from that scan, and the JT gravity crossing at 0.485436 belongs to the same feature, since an average of shapes meets the Markov torus wherever the shapes are nearly level.</p>
+<h2>A snap found on the way</h2>
+<p>The hole dial also marks where conjecture 001 stops. Pinching any loop still makes the sum blow up below order 1/2 when a hole is present, because the shortest loop's share still tends to 1 and the remaining weight is still spread over about 1/θ loops. For holes up to b_c = 3.8174, found by bisection in <code style="overflow-wrap:anywhere">hole_edge.py</code>, alpha* stays below 1/2 and the symmetric torus is still a local peak over the whole range of conjecture 001. For holes larger than b_c the symmetric torus is already a dip at order 1/2, so the claim of conjecture 001 cannot carry over to one-holed tori with large holes. Conjecture 001 itself is stated for the puncture and is untouched. The edge argument at b &gt; 0 is a sketch and has not been written as a proof.</p>
+<h2>What would snap it</h2>
+<p>The near-flat order dies as a feature if a wider grid of shapes, especially thin twisted shapes near the pinch, shows a spread at alpha* that is no smaller than at nearby orders. The cheapest test is the same grid with shapes whose shortest loop is below 0.5 in length.</p>
+<h2>Next tests</h2>
+<p>The first next test is a reason for the flatness. One route is to look for a combination of the exact identities at nearby holes, since the hole family gives a whole line of identities, that matches p^a to second order around alpha*. A second route is to measure how the spread at alpha* scales as the grid moves toward the pinch. A third is to repeat the hole dial on the Klein bottle, whose fairest shape melts continuously, and see whether its near-flat order sits in the same place.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td>alpha* along the hole dial against the shortest loop over 4</td>
+<td>the e^alpha* ≈ phi near miss is not a link, the two separate by b = 4</td>
+<td><code style="overflow-wrap:anywhere">hole_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Square tie order along the hole dial</td>
+<td>stays within 10^-4 of alpha* up to b = 3.5 and within 10^-3 at b = 8</td>
+<td><code style="overflow-wrap:anywhere">hole_dial.py</code></td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Spread of the sum over about 95 shapes at four holes</td>
+<td>4 to 30 times smaller at alpha* than at 0.45 and 0.55</td>
+<td><code style="overflow-wrap:anywhere">flatness.py</code></td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>Hole size where alpha* reaches 1/2</td>
+<td>b_c = 3.8174, beyond which the symmetric torus is a dip at order 1/2</td>
+<td><code style="overflow-wrap:anywhere">hole_edge.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<p><code style="overflow-wrap:anywhere">hole_dial.py</code> takes the trace cutoff exponent and then a list of holes, for example <code style="overflow-wrap:anywhere">python3 hole_dial.py 14 0 1 4</code>, and needs mpmath. <code style="overflow-wrap:anywhere">flatness.py</code> needs numpy and runs in under a second. <code style="overflow-wrap:anywhere">hole_edge.py</code> reads the functions in <code style="overflow-wrap:anywhere">hole_dial.py</code> from the same folder and runs in a few minutes.</p>
+<h2>Links into the atlas</h2>
+<p>Tipping order alpha*, McShane's identity, Golden-ratio (Markov) torus, Snow White conjecture, JT gravity average. The page proposes a node for the near-flat order, and a dead link from the hole dial to the e^alpha* ≈ phi near miss.</p>
+<h2>Prior work</h2>
+<p>The identity for a torus with a geodesic boundary is in Mirzakhani's 2007 work and in Tan, Wong and Zhang's generalisation of McShane's identity. No search has yet been made for an almost flat order of a power sum of McShane's shares, and that search is the first thing a reader with library access could do.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

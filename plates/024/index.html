@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ringing counts turns · Apocryphics</title>
+<meta name="description" content="The ringing counts turns, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/024/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 024</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 024. A conjecture on published formulas and a computed rule, read by one reader.</p>
+  <h1>The ringing counts turns</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 024 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Strike a church bell and it rings with one main note and then a ladder of higher, fainter notes that each fade faster than the one before. A black hole rings the same way when something falls into it. Far up the ladder of the plainest black hole, the pitch settles on a value that contains the number 3.</p>
+<h2>The question</h2>
+<p>An earlier page of this project, conjecture 009, followed that 3 and watched it turn into a 5 when the black hole was given an electric charge. Theo's idea is that the 3 is not the last number, so this page asks whether the 3 and the 5 are two notes of one longer scale, and what the scale is counting.</p>
+<h2>What was found</h2>
+<p>To work out the highest notes of the bell, physicists follow a wave on a path that circles the very centre of the black hole. A computer calculation for this page carried a wave around that centre once, twice, three times and four times, and the wave came back multiplied by 3, then 5, then 7, then 9. The number in the ringing counts the turns, and the scale of odd numbers has no last note.</p>
+<p>The page then went through the published list of black holes whose highest notes have been worked out, which two physicists named Natário and Schiappa put together in 2004. The plain black hole is one turn and rings at 3. The charged black holes ring at a mix of sizes from the same family, and the 5 that conjecture 009 saw is a 2 and a 3 added together. Every entry that was checked fits the family.</p>
+<p>One entry on the list would have been a black hole of two turns, the one holding the largest electric charge it can carry. A paper of 2007 argues that the 2004 calculation for that hole missed a step, and its corrected answer is a 3 again. This page's own calculation agrees with the correction. So the scale of 3, 5, 7 and 9 is real mathematics, and so far only its first note has been heard from a black hole.</p>
+<p>When the black hole is tilted off its resting setting, the whole numbers on the scale bend into other numbers, and the same golden ratio that runs through this project appears again. A charged black hole in a world with five dimensions rings at the golden ratio and its square, and those two numbers are printed in the 2004 paper.</p>
+<p>A second calculation drew the map of roads a fading wave can take near the centre of a hole. A plain hole offers the wave one and a half turns in every number of dimensions tried. A charged hole offers two and a half, which is room for the next size up, but its inner horizon sits in the way and breaks the long turn into shorter ones.</p>
+<h2>How sure anyone can be</h2>
+<p>The rule that turns give 3, 5, 7 and 9 is computed here to six digits and follows from mathematics that has been known for more than a century. The published formulas are other people's proved results. The reading that ties them together, that the bell's highest note counts turns around the centre, is this project's and has not been reviewed by anyone outside it. Two short searches did not find the reading in print, which is evidence and not proof that it is new.</p>
+<h2>What would prove it wrong</h2>
+<p>The idea dies if a black hole that does not spin turns out to ring with a number that is not in the family. The cheapest place to look is any black hole worked out since 2004. The idea also shrinks if no black hole of any kind ever rings above the first note, because a scale with one note in use would be a curiosity of the mathematics. A spinning black hole already rings off the scale, and the page reads that as a fact about its centre, which is a ring and cannot be circled in the same way.</p>
+<h2>Why it might matter</h2>
+<p>For twenty years the 3 was treated as a clue about what a black hole's surface is made of, and the clue kept failing. If the number counts turns around the centre, then the highest notes of the bell carry news from the one place inside a black hole that no other measurement reaches. The scale also says what to listen for next, a black hole whose highest notes carry a 5, and the page names a kind of black hole that nobody has worked out yet as the place to look.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is computed and unreviewed, last tested on 2026-12-22. The turn rule in this page was derived and checked numerically with <code style="overflow-wrap:anywhere">turns.py</code>. The published formulas it is compared with were read on 2026-12-22 in Natário and Schiappa's classification (arXiv hep-th/0411267) and in a later paper that disputes one entry of it (arXiv 0708.1333).</p>
+<h2>The picture first</h2>
+<p>Strike a bell and it rings at a main note and then a ladder of higher notes that each die away faster than the one before. Far up a black hole's ladder the pitch settles on a fixed value, and for the plainest black hole that value contains the number 3. Conjecture 009 found that this 3 has the form of a count of states, and it could not say why. This page follows a wave on its way around the centre of the hole and finds that the number in the ringing counts how many times the wave has to go around.</p>
+<h2>The claim</h2>
+<p>A wave that is carried n whole turns around the singularity of a black hole comes back multiplied by (−1)^n times sin((2n + 1)πj/2) / sin(πj/2), where j is the number that Motl and Neitzke attach to the way the wave's potential grows near the singularity. That factor is the size of a spin-n object read at the angle πj, and at j = 0 it is 2n + 1, which runs through 3, 5, 7, 9 and has no last member. Every far-ringing formula in the published classification for holes that do not spin is computed here to be one of these sizes, the size of a half-spin object on the same ladder, or a sum of them. The plain hole is one turn. The only published two-turn case, the hole that carries the largest charge it can hold, is disputed in print, and the later paper replaces its 5-shaped formula with a 3-shaped one. The far ringing of a black hole is therefore conjectured to count turns, the 3 of conjecture 009 is conjectured to be the first rung of a ladder of odd numbers, and no hole has yet been confirmed on a higher rung.</p>
+<h2>What it bends</h2>
+<p>The page bends the far ringing of a black hole, e^(ω/T) = −(1 + 2 cos πj), whose node in the atlas is Far ringing of a black hole. Conjecture 009 turned the charge dial and saw the 3 become a 5. The question is whether every value the far ringing takes belongs to one ladder of sizes. This page answers that it does in every published case that was checked.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of turns n</td>
+<td>n = 1, the plain hole</td>
+<td>n = 1 to 4 numerically, any n by the formula</td>
+<td>which real geometry gives n = 3</td>
+</tr>
+<tr>
+<td>Angle πj</td>
+<td>j = 0, where each size is a whole number</td>
+<td>every j by the formula, j = 1/3, 2/5, 0.27 and 0.01 numerically</td>
+<td>complex j</td>
+</tr>
+<tr>
+<td>Dimension D for charged holes</td>
+<td>D = 4</td>
+<td>D = 4 to 1,000,000</td>
+<td>fractional D</td>
+</tr>
+<tr>
+<td>Charge, as the ratio κ of the two horizon temperatures</td>
+<td>κ = 0</td>
+<td>κ from 1/50 to 49/50</td>
+<td>the limit κ = 1 does not join the extremal formula, see below</td>
+</tr>
+<tr>
+<td>Walls around the hole (anti de Sitter space)</td>
+<td>no walls</td>
+<td>read from the published formulas</td>
+<td>the turn count behind the half-spin sizes</td>
+</tr>
+<tr>
+<td>Spin of the hole</td>
+<td>no spin</td>
+<td>not on the ladder, see the shadow below</td>
+<td>a rule for a ring-shaped singularity</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How far it goes</h2>
+<p>The ladder of sizes does not stop. The formula gives a size for every whole number of turns, and the numerical check ran through four turns and found 8.970 at j = 0.01, the 9 of the ladder read slightly off its resting angle. Which numbers of turns nature uses is a separate question. The published list holds one-turn cases and a single disputed two-turn case, and that is a fact about which black holes have been worked out and not a theorem.</p>
+<h2>What was computed</h2>
+<p>Near the singularity every wave equation on the published list reduces to Bessel's equation of order j/2. The script builds the two Bessel solutions on a path that never crosses a branch cut, picks the mix of them that has no outgoing part at the start, carries that mix m half-turns around the singularity and reads off the factor by which its ingoing part has grown. Two and three half-turns give the same factor, and so do four and five, so the factor depends on whole turns only.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>j</th>
+<th>half-turns</th>
+<th>factor computed</th>
+<th>(−1)^n × size of spin n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>3</td>
+<td>−2.999014</td>
+<td>−2.999013, the 3 of the plain hole</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>5</td>
+<td>4.995068</td>
+<td>4.995067, a 5</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>7</td>
+<td>−6.986193</td>
+<td>−6.986191, a 7</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>9</td>
+<td>8.970423</td>
+<td>8.970420, a 9</td>
+</tr>
+<tr>
+<td>1/3</td>
+<td>3</td>
+<td>−2.000001</td>
+<td>−2</td>
+</tr>
+<tr>
+<td>1/3</td>
+<td>5</td>
+<td>1.000000</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2/5</td>
+<td>3</td>
+<td>−1.618034</td>
+<td>minus the golden ratio</td>
+</tr>
+<tr>
+<td>2/5</td>
+<td>5</td>
+<td>0.000000</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The published formulas then read as follows, with every number recomputed by the script.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Black hole</th>
+<th>Published condition</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No charge, any D</td>
+<td>e^(ω/T) = −3</td>
+<td>one turn, spin 1 at angle 0</td>
+</tr>
+<tr>
+<td>Largest possible charge, as published in 2004</td>
+<td>e^(ω/T) = sin(5πj/2)/sin(πj/2)</td>
+<td>two turns, spin 2 at angle πj</td>
+</tr>
+<tr>
+<td>Largest possible charge, as corrected in 2007</td>
+<td>e^(ω/T) = −(2 + 2 cos πj)</td>
+<td>two spin halves at angle πj, which is 3 in four dimensions</td>
+</tr>
+<tr>
+<td>Charge in between</td>
+<td>e^(ω/T₊) + (1 + 2 cos πj) + (2 + 2 cos πj) e^(−ω/T₋) = 0</td>
+<td>spin 1, and two spin halves, which split as spin 1 plus spin 0</td>
+</tr>
+<tr>
+<td>In a box, no charge</td>
+<td>tan(…) = i/3, an offset of ½ ln 2</td>
+<td>spin ½ at angle 0, size 2</td>
+</tr>
+<tr>
+<td>In a box, charged</td>
+<td>offset ½ ln(2 cos(πj/2))</td>
+<td>spin ½ at angle πj</td>
+</tr>
+</tbody>
+</table></div>
+<p>One guess is that the 5 of the charged hole is a spin-2 size. The computed answer is different and sharper. The 5 of a hole with a small charge is 2 + 3, a spin 1 of size 2 and a pair of spin halves of size 3, both read at the angle π/3.</p>
+<p>The hole with the largest charge is where the two published answers part. Natário and Schiappa carried the wave through an angle of 5π and wrote down the two-turn factor, which is the spin-2 size. The later paper agrees on the angle of 5π and argues that the wave meets a line tied to the horizon on the way, where the boundary condition has to be applied again, and its answer is −(2 + 2 cos πj). That answer is the size of two spin halves, it equals 3 in four dimensions, and it brings ln 3 back at the far end of the charge dial. This page's own solution of the in-between condition sides with the later paper. As the two horizon temperatures approach each other the largest real part of the ringing, multiplied by the gap that is closing, is computed to approach ln 3 in four dimensions (54.93061 at a ratio of 49/50, and 54.93061/50 = 1.09861).</p>
+<p>For charged holes Natário and Schiappa give j = (D − 3)/(2D − 5). In the quantum groups SU(2)_k of conjecture 005 the same sizes belong to level k = 2/j − 2, which is 2 + 2/(D − 3).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>D</th>
+<th>level k</th>
+<th>spin ½</th>
+<th>spin 1</th>
+<th>spin 2</th>
+<th>small-charge ringing over T</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>1.732051</td>
+<td>2</td>
+<td>1</td>
+<td>ln 5 = 1.609438</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>1.618034</td>
+<td>1.618034</td>
+<td>0</td>
+<td>3 ln φ = 1.443635</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2.667</td>
+<td>1.563663</td>
+<td>1.445042</td>
+<td>−0.356896</td>
+<td>1.358431</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2.5</td>
+<td>1.532089</td>
+<td>1.347296</td>
+<td>−0.532089</td>
+<td>1.306870</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2.286</td>
+<td>1.486290</td>
+<td>1.209057</td>
+<td>−0.747238</td>
+<td>1.229089</td>
+</tr>
+<tr>
+<td>very large</td>
+<td>2</td>
+<td>1.414214</td>
+<td>1</td>
+<td>−1</td>
+<td>ln 3 = 1.098613</td>
+</tr>
+</tbody>
+</table></div>
+<p>Five dimensions is the golden level. The published coefficients there are (1 + √5)/2 and (3 + √5)/2, which are φ and φ². The 2004 statement that the five-dimensional hole with the largest charge has no far ringing at all is the statement that spin 2 has size 0 at level 3, and it stands or falls with the disputed formula. Conjecture 009 found the same kind of gap for light in five dimensions, where spin 1 is missing at level 1. In very many dimensions the charged hole arrives at level 2, whose sizes √2 and 1 are those of the Ising model, and its small-charge ringing returns to ln 3 by a different route, as 1 + 2.</p>
+<p>Between the rungs the charge dial was solved as a polynomial at nine settings in four dimensions each. The real part of the ringing leaves the small-charge rung smoothly and spreads into a band. The band is the stretch between rungs that the question is about, and it runs from ln 5 at small charge to ln 3 at the largest charge in four dimensions, once the ringing is measured against the right temperature at each end.</p>
+<h3>A map of the roads the wave can take</h3>
+<p>The first open question is a geometry in which the wave makes two unbroken turns. A second script, <code style="overflow-wrap:anywhere">stokes_map.py</code>, draws the map that decides this. A heavily damped wave neither grows nor fades along certain curves in the plane of complex radius, the curves on which the real part of the tortoise coordinate is zero. A fixed number of these curves leave the singularity, evenly spaced, and each one either escapes to large radius or loops round a horizon and comes back. The script traces every curve for fifteen geometries and counts the sectors between the two escaping curves nearest the real axis, on the side that holds the horizon. The reading that this count times π is the turn offered to the wave is this page's, and the published formulas quoted below are recalled from the two papers named under prior work.</p>
+<p>For the uncharged hole in dimensions 4, 5, 6 and 7 the count is three every time, with one loop between the escaping curves, round the horizon. That is the turn of 3π and the size of spin 1, and it agrees with the published result that the 3 of ln 3 does not depend on the dimension.</p>
+<p>For the charged hole the count is five, at four values of the charge in dimension 4 and at one in dimension 5. The geometry of a charged hole therefore does offer two whole turns. Two loops sit between the escaping curves, one inside the other, and the inner one runs round the inner horizon. The published condition for the charged hole is not the spin-2 size. With θ = π j it reads 1 + 2 cos θ plus a second term, 2 + 2 cos θ, that carries the phase the wave collects round the inner horizon. The first term is the size of spin 1, and the second is the square of the size of spin one half, which is the size of spin 0 plus the size of spin 1. The five sectors are there, and the inner horizon cuts the two turns into one turn and two half turns.</p>
+<p>For holes in an expanding universe, charged or not, no curve escapes at all, and every curve loops back. One candidate, the coldest charged hole with three merged horizons, has six curves in three nested loops, and near the merger the tracing fails to close four of them. That case is left open with this note of where the method stopped.</p>
+<p>The search is narrowed by this map. Two unbroken turns need five sectors between the escaping curves and nothing inside them that hands the wave a phase, which is a charged hole whose inner horizon is silent. The setting in which the phase round the inner horizon equals one makes the published condition 3 + 4 cos θ, which is 5 at θ = π/3 in four dimensions and 3 at θ = π/2 in the limit of many dimensions.</p>
+<h2>What it springs back to</h2>
+<p>At n = 1 and j = 0 the rule gives e^(ω/T) = −3, the result that Motl proved in 2002 and that conjecture 009 recomputed to 0.1%.</p>
+<h2>What would snap it</h2>
+<p>The claim dies if a black hole without spin is found whose published far ringing cannot be written with these sizes. It also dies as a new reading if the turn rule is already in print as a statement about spin sizes, in which case the page stays with the source credited. Two short searches on 2026-12-22 found the formulas and did not find the reading.</p>
+<h2>Shadows</h2>
+<p>The spinning hole does not sit on the ladder. Published numerical work finds that its far ringing follows the spin of the hole and not a fixed number. The singularity of a spinning hole is a ring, and a wave cannot be carried a whole number of turns around a single point there, so the rule has nothing to count. What the failure points at is that the count belongs to the shape of the centre.</p>
+<p>The two-turn rung has no confirmed resident. The 2004 formula for the hole with the largest charge would have been one, and the 2007 correction takes it away. What the dispute points at is the difference between how far the wave turns and how many of those turns are unbroken. Both papers turn the wave through 5π. The later one breaks the journey at a line tied to the horizon, and a broken journey of two turns rings like one turn with a spin 0 added. The mathematics of the ladder is untouched by the dispute, and the open question it leaves is whether any black hole lets a wave make two unbroken turns.</p>
+<p>At the small-charge end of the dial the order of the limits matters, as conjecture 009 found, because a hole with the smallest charge has an inner horizon that a hole with no charge lacks. At the large-charge end the limit is smooth in the corrected formula.</p>
+<p>Conjecture 041 places these conditions on one dial with the adding of two arrows and of two stretches of time. In its counting the three conditions are minus (1 + 1 + 1), minus the square of 1 + 1, and half the logarithm of 1 + 1, and the turn is π times j.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Turn rule checked by carrying Bessel solutions 2 to 9 half-turns at four values of j</td>
+<td>survived, agreement to six digits</td>
+<td><code style="overflow-wrap:anywhere">turns.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Every formula in the published classification read as a spin size</td>
+<td>survived for all ten entries checked</td>
+<td><code style="overflow-wrap:anywhere">turns.py</code> part 2, hep-th/0411267</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The two-turn reading of the hole with the largest charge</td>
+<td>disputed in print, the 2007 correction gives two spin halves and this page's own limit agrees with the correction</td>
+<td>arXiv 0708.1333, <code style="overflow-wrap:anywhere">turns.py</code> parts 4 and 5</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Map of the curves from the singularity for fifteen geometries</td>
+<td>computed, three sectors for the uncharged hole in dimensions 4 to 7, five for the charged hole, no escaping curve in an expanding universe, tracing fails near three merged horizons</td>
+<td><code style="overflow-wrap:anywhere">stokes_map.py</code>, <code style="overflow-wrap:anywhere">OUTPUT_STOKES_MAP_2026-12-22.txt</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The charged hole's five sectors ringing at the spin-2 size</td>
+<td>died, the inner horizon cuts the turn into a spin 1 and the square of a spin one half; shadow: a charged hole with a silent inner horizon</td>
+<td><code style="overflow-wrap:anywhere">stokes_map.py</code>, hep-th/0411267 recalled</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The guess that ln 5 is a spin-2 size</td>
+<td>died as stated, the 5 is 2 + 3, a spin 1 and two spin halves at the angle π/3</td>
+<td><code style="overflow-wrap:anywhere">turns.py</code> parts 2 and 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Charged holes along the dimension dial</td>
+<td>grew, levels run from 4 at D = 4 through the golden level 3 at D = 5 down to 2</td>
+<td><code style="overflow-wrap:anywhere">turns.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Charge dial between the rungs</td>
+<td>computed, a band from ln 5 at small charge to ln 3 at the largest charge in four dimensions</td>
+<td><code style="overflow-wrap:anywhere">turns.py</code> part 4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Next tests</h2>
+<p>The first test is to find a geometry in which a wave makes two unbroken turns, which would ring at the spin-2 size and at 5 when j = 0. The paths that the wave follows near the centre are fixed by how many horizons the hole has and whether any have merged, and a hole with three merged horizons, the coldest charged hole in an expanding universe, has not been worked out in either paper. A complex j would put the sizes on the complex settings that conjecture 005 found for one plus one.</p>
+<h2>Links into the atlas</h2>
+<p>Far ringing of a black hole, Size law of 005, Fibonacci anyon, Golden ratio, Dimension dial of 011.</p>
+<h2>Prior work</h2>
+<p>Motl (2002) and Motl and Neitzke (2003) found the 3 and the factor 1 + 2 cos πj. Natário and Schiappa (2004) classified the far ringing of holes without spin in every dimension, and the formulas in this page are theirs except where the page says otherwise. The paper arXiv 0708.1333 (2007) redid the hole with the largest charge and disputes their formula for it. Conjecture 009 noticed that 1 + 2 cos θ is the trace of a spin-1 rotation. The reading of the whole classification as spin sizes ordered by a turn count was searched for on 2026-12-22 with the terms "quasinormal", "monodromy", "character", "quantum dimension" and "Chebyshev" and was not found. A search that finds nothing is evidence and never proof that the reading is new.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A shade of grey is a second clock · Apocryphics</title>
+<meta name="description" content="A shade of grey is a second clock, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/037/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 037</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 037. A conjecture on a computed core, read by one reader.</p>
+  <h1>A shade of grey is a second clock</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 037 without the mathematics. The numbers behind it were computed on 2026-12-22 and no one outside the project has checked them.</p>
+<h2>A picture from ordinary life</h2>
+<p>A photographic print in a darkroom tray starts white and only ever darkens. Someone watching it needs two things to describe what they see, the time on the darkroom clock and the shade on the paper. Both only move one way.</p>
+<h2>The question</h2>
+<p>Two earlier pages of this project changed the rules of logic in two different ways. Conjecture 020 said that what counts as true depends on who has heard the news so far, and that the shape of time decides which laws of logic survive. Conjecture 031 said that a statement can be partly true, like a print that is partly dark. The question here was what happens when both are allowed at once, so that a statement is partly true and its truth can deepen as time passes.</p>
+<h2>What was found</h2>
+<p>The two changes turned out to be one change. A world with a single shared clock, in which statements come in shades, obeys the same laws of logic as a world with a speed limit on news, in which statements are plainly true or not yet true. The computer checked eight laws on ten pairs of small model worlds, and the verdicts matched on every pair. The reason is simple once seen. A shade that only deepens is a second thing that only moves forward, and logic treats it as a second clock.</p>
+<p>This gives a way to read a shade. In a world with a speed limit, news spreads outward. The shade of a statement at a given moment is how much of the world the news has reached.</p>
+<p>The page also turned the dial from conjecture 031, which sets how two partly true statements combine. Across most of the dial the laws of logic did not notice. At one far end of the dial every model world lost one more law, by half.</p>
+<p>That reading was then tested. Two pieces of news were let loose in a small closed world, and the computer measured how much of the world had heard both. The answer depends on how far apart the two pieces of news started. News from the same place overlaps as much as it can, news from opposite sides of the world overlaps as little as it can, and news from random places overlaps as two independent chances would. The dial from conjecture 031 reproduces all of this closely, with its setting standing for the distance between the two starting places.</p>
+<h2>How sure anyone can be</h2>
+<p>The match between the two kinds of world is exact on the models tested and follows from a short argument, and it is probably already known to logicians. The reading of a shade as the share of the world that has heard the news is this project's suggestion. It passed one test, and the dial matches the measured overlap closely but not exactly. The check across the dial used random trials, which can miss rare cases.</p>
+<h2>What would prove it wrong</h2>
+<p>One model world in which the two sides disagree about a single law would end the first claim, and the script can test any small world exactly.</p>
+<h2>Why it might matter</h2>
+<p>Physics has a speed limit and it has probabilities, and the two are usually taught as separate facts about the world. If a degree of truth is the share of the world that news has reached, then they are two views of one thing, and the rule for combining partly true statements would say something about the geometry of how news spreads.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a computed core. The numbers were made on 2026-12-22 by <code style="overflow-wrap:anywhere">shade.py</code>, <code style="overflow-wrap:anywhere">overlap.py</code> and <code style="overflow-wrap:anywhere">speed.py</code>, and nobody outside the project has checked them yet. The identity in the first part follows from a short argument given below and is likely to be textbook mathematics in the theory of Heyting algebras, which the project has not looked up. The reading of a degree of truth as the share of the world that news has reached is this project's own, and it has had one test, which it survived in a changed form.</p>
+<h2>The picture first</h2>
+<p>A photographic print in a darkroom tray starts white and only ever darkens. At any moment each patch of the paper has a shade, and no patch grows lighter again. Someone who watches the tray needs two things to say what they see, the time on the darkroom clock and the shade on the paper. This page finds that logic cannot tell those two apart. A shade that only deepens behaves, in every law tested, like a second clock that only runs forward.</p>
+<h2>The claim</h2>
+<p>Conjecture 020 lets each fact be learned or not learned at each event, with the rule that a fact once learned stays learned. Conjecture 031 lets each fact have a degree of truth between 0 and 1, at a single instant. This page puts the two together. A fact has a degree of truth at each event, and the degree may rise as time passes and may not fall.</p>
+<p>The first claim is an identity at the tight end of 031's dial, where the truth of "p and q" is the smaller of the two degrees. A fact with m + 1 grades on any shape of time obeys the same laws as a plain fact on that shape of time multiplied by a clock of m ticks. The script confirms it for all eight of 020's laws on ten pairs of models. The last pair is the plainest. One clock of three ticks, carrying facts with four grades, has 20 facts and the same eight verdicts as 020's own model of light cones on three by three events.</p>
+<p>The second claim is about the rest of the dial. On each of five shapes of time the five laws of 020's table keep their verdicts at every setting tested short of the loose end. At the loose end every shape that still had weak excluded middle loses it, and the horizon loses Scott's law, each by exactly half.</p>
+<p>The conjecture is the reading that follows. A world with light cones in one direction of space is, for logic, a world with one clock in which facts come in shades. The shade of a fact at a given time is the share of the world that the news has reached.</p>
+<h2>What it bends</h2>
+<p>It bends the assumption in conjecture 020 that an observer either has a fact or lacks it, and the assumption in conjecture 031 that degrees of truth live at one instant with no time for them to change.</p>
+<h2>The dials</h2>
+<p>There are four. The speed of news runs from zero to endless and is turned in the last part of the computed section. The shape of time is 020's dial. The number of grades runs from two, which is 020, upward without limit. The rule for and is 031's dial.</p>
+<h2>How far it goes</h2>
+<p>The number of grades has no last setting, and a continuous shade is the limit of a clock with ever more ticks. The identity is stated for any shape of time. Nothing here turns the rule for and to complex settings, where 031 found the dial continues.</p>
+<h2>What was computed</h2>
+<h3>The identity at the tight end</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Shape of time</th>
+<th>Grades</th>
+<th>Graded facts</th>
+<th>Plain facts on the shape times a clock</th>
+<th>Eight laws agree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one instant</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>one instant</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>clock of 2 ticks</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>clock of 2 ticks</td>
+<td>3</td>
+<td>6</td>
+<td>6</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>clock of 3 ticks</td>
+<td>3</td>
+<td>10</td>
+<td>10</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>one fork</td>
+<td>2</td>
+<td>5</td>
+<td>5</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>one fork</td>
+<td>3</td>
+<td>14</td>
+<td>14</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>horizon over 2 cells of sky</td>
+<td>3</td>
+<td>14</td>
+<td>14</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>light cones, 2 by 2 events</td>
+<td>2</td>
+<td>6</td>
+<td>6</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>clock of 3 ticks, against 020's light cones of 3 by 3 events</td>
+<td>4</td>
+<td>20</td>
+<td>20</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The argument is short. A graded fact that never falls is settled by saying, for each grade, at which events the fact has reached that grade. That is a plain fact on pairs of an event and a grade, with the grades ordered like the ticks of a clock. The match of the laws then follows, because "gives" and "not" are fixed by the ordering of the facts alone.</p>
+<p>Two consequences can be read from the table. A single instant with four grades already loses excluded middle and keeps the line law, which is 020's row for one clock. One clock with three grades loses the line law, which is 020's row for light cones. Each step up in grades from two moves the world one row down 020's table, until the row for light cones is reached, and there it stays.</p>
+<h3>The dial on five shapes of time</h3>
+<p>Each entry is the smallest truth value that the script found for the law over 120,000 random facts for each letter. An entry of 1 means the law held every time. For the settings between the ends the small entries for one clock are what the search found and are not floors.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Shape of time</th>
+<th>Setting</th>
+<th>excluded middle</th>
+<th>line law</th>
+<th>weak excluded middle</th>
+<th>Kreisel and Putnam</th>
+<th>Scott</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one instant</td>
+<td>tight end to Born</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>one instant</td>
+<td>loose end</td>
+<td>0.5</td>
+<td>1</td>
+<td>0.5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>one clock, 3 ticks</td>
+<td>tight end to Born</td>
+<td>0</td>
+<td>0.03 to 0.15</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>one clock, 3 ticks</td>
+<td>loose end</td>
+<td>0</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>light cones, 3 by 3</td>
+<td>tight end to Born</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>light cones, 3 by 3</td>
+<td>loose end</td>
+<td>0</td>
+<td>0</td>
+<td>0.5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>horizon, sky of 3</td>
+<td>tight end to Born</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>horizon, sky of 3</td>
+<td>loose end</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>branching, 2 steps</td>
+<td>every setting</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rows from the tight end to Born stand for four settings, the tight end, ln s = −2, the product and ln s = 2, and the four gave the same pattern of held and failed laws on every shape.</p>
+<p>The value 0.5 at the loose end is exact for two of the entries. At one instant "not p, or not not p" is the larger of 1 − p and p, which is never below one half. On one clock the two halves of the line law add up to at least 1, so the larger is never below one half. The other two entries of 0.5 are what the search found.</p>
+<h3>The dial for and is a distance</h3>
+<p>The reading in the claim was tested by <code style="overflow-wrap:anywhere">overlap.py</code>. News spreads from a source at one speed, so at any moment it has reached the points nearest the source. The script places two sources in a closed world, lets each piece of news reach a share of the world, and measures the share that both have reached. It then asks which setting of 031's dial gives the same number from the two shares alone.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Distance between sources, as a fraction of the greatest</th>
+<th>Best ln s on a ring</th>
+<th>Error</th>
+<th>Best ln s on a square world</th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>tight end</td>
+<td>0.004</td>
+<td>tight end</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>−7.47</td>
+<td>0.012</td>
+<td>−6.57</td>
+<td>0.010</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>−1.84</td>
+<td>0.026</td>
+<td>−1.40</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.00</td>
+<td>0.028</td>
+<td>0.27</td>
+<td>0.010</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>1.84</td>
+<td>0.026</td>
+<td>1.89</td>
+<td>0.007</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>7.47</td>
+<td>0.012</td>
+<td>5.94</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td>1</td>
+<td>loose end</td>
+<td>0.003</td>
+<td>10.7</td>
+<td>0.011</td>
+</tr>
+</tbody>
+</table></div>
+<p>The error is the root mean square gap over 361 pairs of shares, and it should be read against 0.215, which is the gap between the two ends of the dial. Frank's family fits the overlap to within about an eighth of that span at worst on the ring and a twentieth on the square world. The fit is close and it is not exact.</p>
+<p>Three things follow from the table and the script's other parts. The setting of the dial is the distance between the two sources. Sources at the same place give the tight end, sources as far apart as the world allows give the loose end on the ring and the sphere, and sources at half the greatest distance give the product. The second is that sources placed at random give the product on average, with the mean overlap within 0.01 of the product of the shares on both worlds, while single pairs scatter widely around it. The third is that the law which 031 found at every setting, that "and" and "or" add up to the two degrees, has a plain cause here. On a ring or a sphere the part of the world that news has not yet reached is itself a region around the farthest point, so trading a source for its farthest point trades a setting for its opposite. The table for the ring is exactly antisymmetric about the half distance for that reason.</p>
+<h3>An agreement between four worlds, investigated</h3>
+<p>Part 3 of the script finds the distance at which the best setting is the Born setting ln s = 2. The ring gave 0.6087 of the greatest distance, the square world along its diagonal 0.6069, the sphere 0.6079 and a cube world along its long diagonal 0.6081. Four worlds agreeing to three figures was treated as something to investigate, and two candidates for the number were looked at, 6/π² = 0.60793 and the tetrahedral angle, which is 0.60817 of a half turn.</p>
+<p>Part 4 measures the same distance in a second way, by matching a standard measure of how two orders of arrival go together. That gives 0.60725 on the ring and 0.60261 on the sphere. The two ways of measuring disagree in the third figure, so the common value is a property of the least squares fit and no constant is pinned down. The agreement died as a constant. Its shadow is the reason the worlds agree, which is that near half the greatest distance two regions are nearly independent in any world, and the first departure from independence has nearly the same slope, −3 on the ring and −π on the sphere.</p>
+<p>The investigation left two exact-looking formulas. On the ring the measure of agreement is 1 − 6f² + 4f³ at a fraction f of the greatest distance, which the computed values match to six figures at six distances. On the sphere it is the cosine of the angle between the two sources, matched to four figures at three angles. The second has a short cause, recalled from Archimedes, that the share of a sphere nearer than a given point is a straight-line function of height.</p>
+<h3>The speed of news as a dial</h3>
+<p>The census of dials noted that no page turns the speed limit as a dial with settings between off and on. The picture of news spreading makes that easy to do, and <code style="overflow-wrap:anywhere">speed.py</code> does it with conjecture 020's own exact checker. A small world has a ring of places and a few ticks of a clock, with one first event. A fact learned at one place is known at another once news travelling at a set speed, in places per tick, has had time to arrive.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>How the world ends</th>
+<th>Speed</th>
+<th>excluded middle</th>
+<th>line law</th>
+<th>weak excluded middle</th>
+<th>Kreisel and Putnam</th>
+<th>Scott</th>
+<th>Row of 020's table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>any</td>
+<td>endless</td>
+<td>fails</td>
+<td>holds</td>
+<td>holds</td>
+<td>holds</td>
+<td>holds</td>
+<td>one clock</td>
+</tr>
+<tr>
+<td>runs on to one last event that all reach</td>
+<td>1/2, 1, 2, 3</td>
+<td>fails</td>
+<td>fails</td>
+<td>holds</td>
+<td>holds</td>
+<td>holds</td>
+<td>light cones</td>
+</tr>
+<tr>
+<td>stops on a tick, a different last event at each place</td>
+<td>1, 2, 3</td>
+<td>fails</td>
+<td>fails</td>
+<td>fails</td>
+<td>fails</td>
+<td>holds</td>
+<td>horizon</td>
+</tr>
+<tr>
+<td>stops on a tick</td>
+<td>0 and 1/2</td>
+<td>fails</td>
+<td>fails</td>
+<td>fails</td>
+<td>fails</td>
+<td>fails</td>
+<td>branching</td>
+</tr>
+</tbody>
+</table></div>
+<p>The verdicts are the same in three sizes of world, with 4 places and 2 ticks, 4 places and 3 ticks, and 6 places and 3 ticks, except that the law of Kreisel and Putnam could not be tested in the largest worlds, which have too many facts.</p>
+<p>One dial and one choice of ending reach every row of conjecture 020's table below the first. Endless speed gives the world of one clock. Any finite speed gives light cones, provided the world lasts until all news has met. A world that stops on a tick has a horizon whatever the speed, because the last events at different places can never compare notes, and this matches what physics says of a universe with an end that comes everywhere at once. When the speed is low enough that world behaves like the branching world, in which nobody's future is anybody else's. In these small worlds the change from the branching row to the horizon row falls between half a place and one place per tick. What sets that speed in general has not been worked out.</p>
+<h2>What it springs back to</h2>
+<p>With two grades the page is conjecture 020. With one instant it is conjecture 031, including that page's result on the five laws.</p>
+<h2>What would snap it</h2>
+<p>The identity dies if any shape of time and any number of grades give a law on which the two sides disagree. The script tests this exactly and can be pointed at any finite shape. The second claim dies if some setting short of the loose end changes the verdict on one of the five laws on some shape of time. The script searched four such settings on five shapes by random trial, which can miss a rare failure. The reading of a shade as the share of the world reached by news dies if a world with two or more directions of space, where the regions reached by two pieces of news need not lie one inside the other, still forces the tight end of the dial.</p>
+<h2>Shadows</h2>
+<p>Conjecture 031 says that worlds with light cones need truth values that fork. This page finds that they do not need anything new. One clock and a shade already make the fork, because a shade is a second direction in which a fact can be ahead or behind. What died is the thought that degrees of truth and the shape of time are two separate dials. Its shadow is that the first is a special case of the second.</p>
+<p>The loose end of 031's dial is the only setting that the shapes of time cannot imitate. It takes weak excluded middle from a world of one instant, and no shape of time in 020's table loses that law while keeping the line law. The loose end is the rule for and that 031 tied to the strongest correlations beyond quantum theory.</p>
+<h2>Open questions</h2>
+<p>On the sphere the shares at which two pieces of news arrive go together as the cosine of the angle between their sources. Two spins in the state of conjecture 003 are correlated as the cosine of the angle between the two measuring directions. The match of the two curves has not been fully investigated yet, and one thing is computed by hand. If each outcome is taken as the degree itself, running from −1 to 1, the raw correlation is one third of the cosine, and the score of conjecture 003's test is at most 2√2/3, well inside the classical limit of 2. So shaded facts on a sphere reproduce the shape of the quantum curve and none of its strength. Bell's theorem, which is published, says that no rule that leaves the two pieces of news independent of each other's measuring direction can turn the one third into one. In this picture the missing two thirds is what the speed limit costs, and it is the same gap that conjectures 016 and 027 reach from the other side by turning the exponent dial.</p>
+<p>A fact on 020's light cones in one direction of space can be read off as a graded fact on one clock, and the grade at each tick is how far along the other light ray the news has come. On that reading the tight end of 031's dial is forced in one direction of space, because the stretches reached by two pieces of news lie one inside the other and the stretch reached by both is the smaller. In two or more directions of space the regions need not be nested. Frank's rules are also the rules that say how two regions of given sizes can overlap, from nested at the tight end through independent at the product to as far apart as possible at the loose end. That part is recalled from memory, from the theory of copulas. The lead is that the setting of 031's dial measures how the regions reached by two pieces of news sit against each other, and that the Born setting ln s = 2 would then be a statement about geometry. The test above holds the reading in one form, with the setting of the dial read as the distance between sources and the tight end forced only when the sources coincide.</p>
+<p>A horizon with graded facts keeps the horizon's row. Whether any shape of time times a clock gives a row that 020's table lacks is open, and the pattern at the loose end is already such a row.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>The identity between graded facts and plain facts on the shape times a clock, eight laws, ten pairs of models</td>
+<td>survived, all agree and the counts of facts match</td>
+<td><code style="overflow-wrap:anywhere">shade.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>One clock of three ticks with four grades against 020's light cones on three by three events</td>
+<td>survived, 20 facts each and the same eight verdicts</td>
+<td><code style="overflow-wrap:anywhere">shade.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The five laws on five shapes of time at four settings short of the loose end</td>
+<td>survived, the pattern is the same at all four on every shape</td>
+<td><code style="overflow-wrap:anywhere">shade.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The thought on 031's page that light cones need a new kind of truth value</td>
+<td>died, one clock and a shade already break the line law; shadow: degrees of truth are a special case of the shape of time</td>
+<td><code style="overflow-wrap:anywhere">shade.py</code> parts 1 and 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The reading's own test, whether two regions reached by news force the tight end</td>
+<td>survived in a changed form, the best setting runs from the tight end at distance zero through the product at half distance to the loose end at the greatest distance</td>
+<td><code style="overflow-wrap:anywhere">overlap.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Sources placed at random, 400 pairs in each of two worlds</td>
+<td>computed, the mean overlap is the product of the shares to within 0.01</td>
+<td><code style="overflow-wrap:anywhere">overlap.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Four worlds put the Born setting at 0.607 to 0.609 of the greatest distance; candidates 6/π² and the tetrahedral angle</td>
+<td>died as a constant, a second way of measuring gives 0.6073 and 0.6026; shadow: all worlds look alike near half distance, where regions are nearly independent</td>
+<td><code style="overflow-wrap:anywhere">overlap.py</code> parts 3 and 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The measure of agreement on the ring against 1 − 6f² + 4f³ and on the sphere against the cosine of the angle</td>
+<td>survived, six figures and four figures</td>
+<td><code style="overflow-wrap:anywhere">overlap.py</code> part 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The speed of news turned from zero to endless on a ring, two endings, three sizes, 020's exact checker</td>
+<td>computed, one dial and the ending reach the rows for one clock, light cones, horizon and branching</td>
+<td><code style="overflow-wrap:anywhere">speed.py</code></td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The loose end on five shapes of time</td>
+<td>computed, weak excluded middle falls to one half wherever it held, and Scott's law falls to one half under a horizon</td>
+<td><code style="overflow-wrap:anywhere">shade.py</code> part 2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The proposed nodes are a graded fact that never falls, and the product of a shape of time with a clock. The proposed edges run to conjecture 020 as a generalisation, to conjecture 031 as the same dial placed on a shape of time, and to conjecture 016 through the Born setting.</p>
+<h2>Prior work</h2>
+<p>Logics in which truth is graded and also depends on a point in an ordering are a studied subject, and the names Gödel, Kripke and Dummett attach to it. The project recalls that much from memory and has made no search. The identity above is expected to be known there.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

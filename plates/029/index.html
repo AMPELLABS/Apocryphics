@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ceiling counts corners · Apocryphics</title>
+<meta name="description" content="The ceiling counts corners, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/029/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 029</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 029. A reading of published results, checked by computation, read by one reader.</p>
+  <h1>The ceiling counts corners</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 029 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Two friends sit in separate rooms. Each turns a dial to one of a few marked positions and gets a yes or a no, and a referee keeps score of how well their answers agree. The marked positions on the two dials can be drawn as the corners of a ring, with each friend owning every other corner.</p>
+<h2>The question</h2>
+<p>Friends who share only a plan agreed beforehand cannot push the referee's score above a fixed ceiling. Friends who share a linked pair of particles can score higher, and with a ring of four corners the best possible score is a number close to 2.83. An earlier page of this project, conjecture 003, asked why the ceiling is that number. This page asked what happens to the ceiling when the ring is given more corners.</p>
+<h2>What was found</h2>
+<p>A computer search over rings of 4, 6, 8 and up to 16 corners found the best score for each one, and every result matched a formula published in 1990. The page then noticed that the formula is a ladder the project already knows. The same ladder gives the many answers to one plus one in conjecture 005, and it gives the notes of a ringing black hole in conjecture 024. The famous 2.83 is its second rung, and the rung a test lands on is set by the number of corners in the ring.</p>
+<p>An earlier page, conjecture 016, changed the rule that turns quantum waves into chances and found two special settings of that rule. This page finds that those two settings are the first and second rungs of the same ladder.</p>
+<p>The page also found how sensitive long rings are. Conjecture 016 showed that below a certain setting of the rule no test can tell linked particles from a shared plan. Just above that setting, a ring with enough corners always can, though the ring has to grow enormously as the setting gets close to the wall.</p>
+<h2>How sure anyone can be</h2>
+<p>The ceilings for the rings are other people's proved results, and the computer search here agreed with them to eight digits. The ladder reading and the link to the earlier pages are this project's and have not been reviewed outside it. Rings with an odd number of corners do not fit this test, because such a ring cannot be shared between two friends, and the technical page records why.</p>
+<h2>What would prove it wrong</h2>
+<p>The reading dies if a ring test turns up whose best score is not on the ladder. The cheapest place to look is the published list of tests with more than two friends.</p>
+<h2>Why it might matter</h2>
+<p>The number 2.83 has been treated as a deep constant of quantum physics. If it only counts the four corners of the first test anyone tried, then the deep fact is the ladder, and the ladder is the same one that turns up in the arithmetic of this project and in black holes. One ladder under three subjects is either a coincidence, which this project is bound to investigate, or a sign that the three subjects are one.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is computed and unreviewed, last tested on 2026-12-22. The ceilings of the ring tests are published results that <code style="overflow-wrap:anywhere">corners.py</code> recomputed by free search, and the reading that joins them to conjectures 005, 016 and 024 is this page's.</p>
+<h2>The picture first</h2>
+<p>Two friends in separate rooms each turn a dial to one of a few marked positions and each get a yes or a no. A referee scores how well their answers agree, pair of positions by pair of positions, around a ring. Friends who share only a plan made beforehand cannot score above a fixed ceiling. Friends who share a linked pair of particles score higher, and the best they can do with four pairs of positions is 2√2, the number that conjecture 003 asked about. This page lets the ring have any number of corners and finds that the 2√2 is the second rung of a ladder the project has already met twice.</p>
+<h2>The claim</h2>
+<p>For a ring of N correlators, with N even, the quantum ceiling is N cos(π/N), a result of Braunstein and Caves from 1990. The page reads that ceiling as N/2 times the size of a spin-½ object at level k = N − 2 of the quantum groups SU(2)_k, the same ladder that gives the answers to one plus one in conjecture 005 and the far ringing of black holes in conjecture 024. The four-corner ring is level 2, where the size is √2. On the exponent dial of conjecture 016 the ring's ceiling is computed to be N tanh((p/2) ln cot(π/2N)), and the smallest exponent at which a ring beats its classical ceiling is computed to fall toward 1 as the ring grows without ever reaching it. The number 2√2 is therefore conjectured to count the corners of the test and not to be a constant of nature in its own right.</p>
+<h2>What it bends</h2>
+<p>The page bends the quantum ceiling of the CHSH test, whose node in the atlas is Quantum ceiling 2 sqrt 2. Conjecture 003 asked why the ceiling is 2√2 and treated the four-corner test as the whole question. Conjecture 016 found two special exponents on its dial, 1.2465 and 2, and did not say what they have in common.</p>
+<h2>The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Resting value</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corners N of the ring</td>
+<td>4</td>
+<td>even N from 4 to 16 by free search, to 100,000,000 by formula</td>
+<td>rings with an odd number of corners, which need a single system and a different ceiling</td>
+</tr>
+<tr>
+<td>Exponent p of the rule of chance</td>
+<td>2</td>
+<td>1.5 and 3 by free search, all p by formula</td>
+<td>complex p</td>
+</tr>
+<tr>
+<td>Level k of the ladder</td>
+<td>2</td>
+<td>read off for every even level</td>
+<td>the odd levels, see below</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How far it goes</h2>
+<p>The ring has no largest size. As N grows the quantum ceiling N cos(π/N) climbs toward the no-signalling ceiling N and falls short of it by π²/2N, and the classical ceiling stays 2 below. The ladder of levels runs upward without end and arrives at the ordinary spin-½ of size 2 only in the limit.</p>
+<h2>What was computed</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Corners N</th>
+<th>Free search</th>
+<th>N cos(π/N)</th>
+<th>Level k</th>
+<th>Size of spin ½ at that level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>2.82842712</td>
+<td>2.82842712</td>
+<td>2</td>
+<td>√2, the Ising level</td>
+</tr>
+<tr>
+<td>6</td>
+<td>5.19615242</td>
+<td>5.19615242</td>
+<td>4</td>
+<td>√3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>7.39103626</td>
+<td>7.39103626</td>
+<td>6</td>
+<td>1.84775907</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9.51056516</td>
+<td>9.51056516</td>
+<td>8</td>
+<td>1.90211303</td>
+</tr>
+<tr>
+<td>12</td>
+<td>11.59110992</td>
+<td>11.59110992</td>
+<td>10</td>
+<td>1.93185165</td>
+</tr>
+<tr>
+<td>16</td>
+<td>15.69256449</td>
+<td>15.69256449</td>
+<td>14</td>
+<td>1.96157056</td>
+</tr>
+</tbody>
+</table></div>
+<p>The square of each size is 4 cos²(π/N), which is the list of values 1, 2, 2.618, 3 and upward to 4 that Jones found in 1983 for the index of a subfactor, recalled from memory. The four-corner quantum ceiling squared and divided by four is 2, and the classical and no-signalling ceilings give 1 and 4, the two ends of Jones's list.</p>
+<p>On the exponent dial the free search agrees with N tanh((p/2) ln cot(π/2N)) to six digits at p = 1.5 and p = 3 for N = 4, 6, 8 and 12. The exponent at which a ring first beats its classical ceiling is 2 artanh((N − 2)/N) / ln cot(π/2N).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Corners N</th>
+<th>Smallest exponent that beats the classical ceiling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>1.246477</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.222088</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1.182634</td>
+</tr>
+<tr>
+<td>50</td>
+<td>1.124767</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>1.051546</td>
+</tr>
+<tr>
+<td>100,000,000</td>
+<td>1.025131</td>
+</tr>
+</tbody>
+</table></div>
+<p>Conjecture 016 found that no test beats the classical ceiling at p = 1 or below. The table shows the other side of that wall. Every exponent above 1 is detected by a long enough ring, and the ring has to grow very fast as the exponent approaches 1.</p>
+<p>The four-corner test on the exponent dial passes the rung of level k at p = 2 ln cot(π/(2k + 4)) / ln cot(π/8). Level 1 falls at p = 1.246477, which is conjecture 016's ln 3 / ln(1 + √2), and level 2 falls at p = 2, the Born rule. The two special exponents of conjecture 016 are the first two rungs. The next rungs fall at 2.550966 for the golden level and 2.988422 for level 4.</p>
+<h2>What it springs back to</h2>
+<p>At N = 4 and p = 2 the formula gives 2√2, Tsirelson's bound of 1980.</p>
+<h2>What would snap it</h2>
+<p>The reading dies if a ring test is found whose quantum ceiling is not N/2 times a size on the ladder. The formula on the exponent dial dies if a finer search finds settings that beat it at some p above about 1.35, the exponent above which conjecture 016 found its four-corner formula to hold.</p>
+<h2>Shadows</h2>
+<p>A ring with an odd number of corners is not a test for two separated friends. Scored as if it were one, it returns a ceiling of N, an artefact of the scoring, and that reading is recorded as died. The odd rings exist as tests on a single system, and the five-corner one, published by Klyachko and co-workers in 2008, has the ceiling 4√5 − 5, which is built from the golden ratio and is not 5 cos(π/5). What the failure points at is that the odd levels of the ladder, which include the golden level 3, are reached by a different kind of test from the even ones. The ladder of conjecture 005 has the same split, because the objects of half-whole spin exist as a closed family only at even levels.</p>
+<h2>Open questions</h2>
+<p>The line above which two friends could solve any shared computing task with one bit, 4√(2/3) = 3.265986, sits between the golden rung at 3.236068 and the rung of level 4 at 3.464102, and corresponds to no whole level. Under the project's rule on coincidences its nearness to the golden rung, within 1%, has to be investigated before it can be set aside, and that investigation has not been made yet.</p>
+<p>Conjecture 024 found that a black hole's far ringing is the size of a whole-spin object and counts turns around the centre. This page finds that the quantum ceiling is the size of a half-spin object and counts corners of the ring. Both sizes are read at an angle of π divided by a whole number. Whether one mechanism stands behind both is not known.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Quantum ceiling of even rings from 4 to 16 corners by free search</td>
+<td>survived, N cos(π/N) to eight digits</td>
+<td><code style="overflow-wrap:anywhere">corners.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Rings with an odd number of corners scored the same way</td>
+<td>died, the scoring has no frustration for odd rings and returns N</td>
+<td><code style="overflow-wrap:anywhere">corners.py</code>, odd rings scored as for two friends</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Ring ceilings on the exponent dial at p = 1.5 and 3</td>
+<td>survived to six digits</td>
+<td><code style="overflow-wrap:anywhere">corners.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Smallest exponent that beats the classical ceiling, rings up to 100,000,000 corners</td>
+<td>computed, falls toward 1 from above</td>
+<td><code style="overflow-wrap:anywhere">corners.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Conjecture 016's two special exponents</td>
+<td>grew, they are the rungs of levels 1 and 2</td>
+<td><code style="overflow-wrap:anywhere">corners.py</code> part 4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>Quantum ceiling 2 sqrt 2, Classical ceiling 2, No-signaling ceiling 4, Born rule, Size law of 005, Silver ratio.</p>
+<h2>Prior work</h2>
+<p>Braunstein and Caves (1990) gave the chained test and its quantum value. Tsirelson (1980) gave 2√2. Wehner (2006) proved that N cos(π/N) is the true ceiling, recalled from memory. The reading as sizes on the SU(2)_k ladder and the curve on the exponent dial were not searched for in print on 2026-12-22, and the page makes no claim that they are new.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

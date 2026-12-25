@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ceiling is reached in three dimensions · Apocryphics</title>
+<meta name="description" content="The ceiling is reached in three dimensions, explained in plain words with the technical page beside it.">
+<link rel="canonical" href="https://apocryphics.dev/plates/038/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/plate.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="/">Apocryphics</a>
+  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 038</span></nav>
+  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
+</header>
+<section class="head">
+  <p class="plate">Plate 038. A conjecture on a computed core, read by one reader.</p>
+  <h1>The ceiling is reached in three dimensions</h1>
+  
+</section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
+  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
+</div>
+<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
+<p>This page explains conjecture 038 without the mathematics. The numbers behind it were computed on 2026-12-22 and no one outside the project has checked them.</p>
+<h2>A picture from ordinary life</h2>
+<p>Cut an orange into rounds of equal thickness. Each round carries the same amount of peel, whether it comes from the fat middle or from near the end. Archimedes proved this more than two thousand years ago, and it is true only of a ball in three dimensions.</p>
+<h2>The question</h2>
+<p>There is a famous test in physics that scores how strongly two distant measurements agree. Ordinary cause and effect can score at most 2. Quantum physics can score up to about 2.83, and no higher. Nobody has a simple reason for why the quantum limit is that number. An earlier page of this project, conjecture 037, described a statement's degree of truth as the share of the world that a piece of news has reached. The question here was what score that picture gives, and whether it depends on how many dimensions space has.</p>
+<h2>What was found</h2>
+<p>The picture gives a pattern of agreement with exactly the quantum shape, and it does so only in three dimensions. The computer tried worlds from one dimension up to a hundred. In each, it scored the shape of the agreement between two spreading pieces of news. The score reached the quantum limit, 2.8284, only on the surface of an ordinary ball. A ring gave 2.75, a ball in four dimensions gave 2.819, and worlds of very many dimensions gave 2.76.</p>
+<p>The reason is the orange. In three dimensions equal slices carry equal peel, and that makes the arithmetic of spreading news as simple as it can be. In any other number of dimensions the slices are unequal and some of the agreement leaks away.</p>
+<h2>How sure anyone can be</h2>
+<p>The numbers are solid to seven figures and a short argument explains them. What they mean is a conjecture. There is also a firm limit on the claim. The picture copies the shape of the quantum pattern at one third of its strength, and at that strength it stays well inside what ordinary cause and effect allows. It does not explain how quantum physics gets the full strength, and a published theorem says no picture of this kind can. The result also depends on scoring each answer as a share of the world, which is the natural choice in this project and not the only possible one.</p>
+<h2>What would prove it wrong</h2>
+<p>A world of some other dimension that also reaches 2.8284 would end the claim.</p>
+<h2>Why it might matter</h2>
+<p>Two facts about the world are usually taken as unrelated, that space has three dimensions and that quantum agreement stops at 2.83. Other researchers have argued from a different direction that the two belong together. This page finds one more place where they meet.</p>
+</article>
+<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<p>Status is conjecture on a computed core. The numbers were made on 2026-12-22 by <code style="overflow-wrap:anywhere">ceiling.py</code>, and nobody outside the project has checked them yet. Tsirelson's ceiling 2√2 is published. Archimedes' theorem on slices of a sphere is classical. A paper by Müller and Masanes, arXiv 1206.0630, argues from different premises that three dimensions of space and the quantum bit belong together, and the project has read its title and a summary of its abstract and nothing more. The reading at the end of the claim is this project's own.</p>
+<h2>The picture first</h2>
+<p>An orange cut into rounds of equal thickness gives rounds that each carry the same amount of peel, whether the round comes from the fat middle or from near the end. Archimedes proved it, and it is true of a ball in three dimensions and of no other. A disc cut into strips of equal width gives the most rim at the ends, and a ball in four dimensions gives the most skin in the middle. This page finds that the largest score quantum theory allows in the test of conjectures 003 and 016 is the score of the orange, and that no other ball reaches it.</p>
+<h2>The claim</h2>
+<p>Conjecture 037 read a degree of truth as the share of a world that news has reached, and found that on a sphere two such shares go together as the cosine of the angle between the two sources. No page of the project had asked what the ceiling of the chance rule is in a world of another dimension, so this page turns the dimension of the sphere.</p>
+<p>A point is drawn evenly from a sphere, and each of two sources gives it a share, the fraction of the sphere that the news from that source has covered when it arrives. The script computes how the two shares go together at each angle between the sources, and from that the score of the four-angle test, which is three times the value at one angle less the value at three times that angle.</p>
+<p>The computed result is that the score is 2√2 on the surface of a ball in three dimensions and lower on every other sphere tested. It is 2.7500 on a ring, 2.8192 on the surface of a ball in four dimensions, and it falls to 2.7606 as the dimension grows without end. Turning the dimension through fractions shows a smooth peak, with 2.828189 at 1.9, 2.828427 at 2 and 2.828233 at 2.1, where the number is the dimension of the surface.</p>
+<p>The cause is a short argument and is stated here as unreviewed. Answers that go together can be drawn as arrows of unit length, with the cosine of the angle between two arrows equal to how the answers go together. Tsirelson's argument then caps the score at 2√2 whatever the world, and the cap is reached only if the four arrows of the test lie in one plane. On the orange the share is a straight-line function of height, heights add like arrows, and the four answers lie in a plane. On every other ball the share bends with height and the answers spill into further directions. The script measures the spill.</p>
+<p>The conjecture is the reading. The quantum ceiling and the three dimensions of space are one fact seen twice. A world in which answers are shares of a sphere of directions reaches Tsirelson's number in its shape only when space has three dimensions.</p>
+<p>The limit of the claim has to be said in the same breath. The score above is built from how answers go together, after each answer has been scaled to unit spread. The raw score of the same answers, which is what conjecture 003's test uses, is 2√2/3 = 0.9428, far inside the classical ceiling of 2, as Bell's theorem requires of any world where the two pieces of news do not influence each other. Shaded news has the quantum shape at one third of the quantum strength.</p>
+<p>A second limit belongs here too. If the answer is taken to be the height of the point over the source, in place of the share, then the answers go together as the cosine on a sphere of every dimension, and the score is 2√2 everywhere. The claim is about the share, which is the degree of truth of conjecture 037 and is spread evenly between its ends in every world. Three dimensions is the one case in which the evenly spread answer and the arrow-like answer are the same answer.</p>
+<h2>What it bends</h2>
+<p>It bends the assumption in conjectures 003 and 016 that the answers in the test are plain yes or no, and it turns the dimension of space, which those pages left at three without saying so.</p>
+<h2>The dials</h2>
+<p>There are two. The dimension of the sphere runs from 1 through fractions to endless. The sharpness of the answer is a power q applied to the height, with a plain yes or no at q = 0 and the share itself at q = 1 on the orange.</p>
+<h2>How far it goes</h2>
+<p>The dimension was turned from 1 to 100 and to its limit, and then by a continued formula from 1 down to 0.05. It has not been turned to negative values, where conjecture 035 found that the dimension dial folds. The sharpness was turned from 0 to 5.</p>
+<h2>What was computed</h2>
+<h3>The dimension dial</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Sphere (dimension of the surface)</th>
+<th>How the shares go together at 45°</th>
+<th>Best score</th>
+<th>Raw score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, a ring</td>
+<td>0.68750</td>
+<td>2.750000</td>
+<td>0.916667</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.70474</td>
+<td>2.818942</td>
+<td>0.939647</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>0.70705</td>
+<td>2.828189</td>
+<td>0.942730</td>
+</tr>
+<tr>
+<td>2, the orange</td>
+<td>0.70711</td>
+<td>2.828427</td>
+<td>0.942809</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>0.70706</td>
+<td>2.828233</td>
+<td>0.942744</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>0.70626</td>
+<td>2.825032</td>
+<td>0.941677</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.70479</td>
+<td>2.819157</td>
+<td>0.939719</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.70206</td>
+<td>2.808224</td>
+<td>0.936075</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.69529</td>
+<td>2.781168</td>
+<td>0.927056</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.69068</td>
+<td>2.762706</td>
+<td>0.920902</td>
+</tr>
+<tr>
+<td>endless</td>
+<td>0.69016</td>
+<td>2.760641</td>
+<td>0.920214</td>
+</tr>
+</tbody>
+</table></div>
+<p>The best angle is 45° at every setting. The raw score is one third of the best score at every setting, because a share is spread evenly between its ends in every dimension.</p>
+<p>The value on a ring is exactly 11/4, from the formula 1 − 6f² + 4f³ that conjecture 037 found. The value at endless dimension comes from the classical formula for how the ranks of two bell-curve quantities go together, (6/π) arcsin(cos θ / 2), recalled from memory.</p>
+<h3>The spill</h3>
+<p>Four sources are placed in one plane at 0°, 45°, 90° and 135°. The four answers span at most four independent directions, and the table gives the size of each, which add up to 4.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Sphere</th>
+<th>First</th>
+<th>Second</th>
+<th>Third</th>
+<th>Fourth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.97227</td>
+<td>1.97227</td>
+<td>0.02773</td>
+<td>0.02773</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>1.99665</td>
+<td>1.99665</td>
+<td>0.00335</td>
+<td>0.00335</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.00000</td>
+<td>2.00000</td>
+<td>0.00000</td>
+<td>0.00000</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>1.99880</td>
+<td>1.99880</td>
+<td>0.00120</td>
+<td>0.00120</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.99672</td>
+<td>1.99672</td>
+<td>0.00328</td>
+<td>0.00328</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.98786</td>
+<td>1.98786</td>
+<td>0.01214</td>
+<td>0.01214</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1.97676</td>
+<td>1.97676</td>
+<td>0.02324</td>
+<td>0.02324</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two directions are enough only on the orange.</p>
+<h3>The sharpness dial on the orange</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Power q</th>
+<th>Best score</th>
+<th>Raw score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, a plain yes or no</td>
+<td>2.0002</td>
+<td>2.0002</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>2.2096</td>
+<td>1.8414</td>
+</tr>
+<tr>
+<td>0.25</td>
+<td>2.4468</td>
+<td>1.6312</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>2.6882</td>
+<td>1.3441</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>2.7991</td>
+<td>1.1197</td>
+</tr>
+<tr>
+<td>1, the share</td>
+<td>2.8284</td>
+<td>0.9428</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>2.7557</td>
+<td>0.6889</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.6066</td>
+<td>0.5213</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2.3626</td>
+<td>0.3375</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.3366</td>
+<td>0.2124</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first row should read 2 exactly, and the excess of 0.0002 is the error of the numerical sum for an answer that jumps. The raw score is the best score divided by 2q + 1.</p>
+<p>A plain yes or no gives the classical ceiling 2 in both columns. Softening the answer lifts the shape toward the quantum ceiling and pays for it in strength, and the shape peaks exactly at the share. Quantum theory gives the top of the left column together with plain yes or no answers at full strength, and nothing on this dial does both.</p>
+<h3>Below one dimension</h3>
+<p>The way two answers go together on a sphere can be written as a sum over the sphere's harmonics, and the sum still makes sense when the dimension is a fraction below 1. No sphere of such a dimension exists, so the rows below are the formula continued and nothing more. The same sum reproduces the table above at dimensions 2, 1.5 and 1 to seven figures.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dimension of the surface</th>
+<th>Best score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2.750000</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>2.715949</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>2.637522</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>2.3708</td>
+</tr>
+<tr>
+<td>0.35</td>
+<td>2.0527</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>1.9481</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>1.7501</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>1.519</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>1.235</td>
+</tr>
+</tbody>
+</table></div>
+<p>The score falls through the classical ceiling 2 and keeps falling. The sum converges slowly at the small dimensions, and the last two rows are good to about two figures.</p>
+<p>The crossing was investigated because it fell close to one third. With 120, 240 and 480 harmonics the crossing sits at 0.32924, 0.33084 and 0.33144, which extrapolates to about 0.3318. At a dimension of exactly one third the score is 2.0061 with 240 harmonics and 2.0046 with 480. One third looks excluded, by extrapolation and not by proof. Near the crossing the answers go together almost as a straight line in the angle, with 0.5015 at 45° and 0.3344 at 60° against 0.5 and 0.3333 for the straight line. The straight line is how plain yes or no answers go together on the orange, so a world of about a third of a dimension with shaded answers nearly copies a world of three dimensions with sharp ones. This stays under investigation.</p>
+<h3>The longer rings of conjecture 029</h3>
+<p>The page's own snap test was run. Conjecture 029 gives the quantum ceiling of a ring of N measurements as N cos(π/N). The script builds the same ring score from shares of arrival and prints it as a fraction of that ceiling.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>N</th>
+<th>Quantum ceiling</th>
+<th>Ring</th>
+<th>Sphere 1.5</th>
+<th>The orange</th>
+<th>Sphere 3</th>
+<th>Sphere 6</th>
+<th>Sphere 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>2.828427</td>
+<td>0.972272</td>
+<td>0.996647</td>
+<td>1.000000</td>
+<td>0.996722</td>
+<td>0.987856</td>
+<td>0.976764</td>
+</tr>
+<tr>
+<td>6</td>
+<td>5.196152</td>
+<td>0.983634</td>
+<td>0.998197</td>
+<td>1.000000</td>
+<td>0.998355</td>
+<td>0.993905</td>
+<td>0.988018</td>
+</tr>
+<tr>
+<td>12</td>
+<td>11.591110</td>
+<td>0.994536</td>
+<td>0.999478</td>
+<td>1.000000</td>
+<td>0.999558</td>
+<td>0.998362</td>
+<td>0.996713</td>
+</tr>
+<tr>
+<td>40</td>
+<td>39.876693</td>
+<td>0.999393</td>
+<td>0.999950</td>
+<td>1.000000</td>
+<td>0.999959</td>
+<td>0.999849</td>
+<td>0.999696</td>
+</tr>
+</tbody>
+</table></div>
+<p>The orange reaches the whole ladder and no other sphere reaches any rung. The other spheres close in as the ring grows, because neighbouring sources then lie close together and every sphere looks flat at close range.</p>
+<h2>What it springs back to</h2>
+<p>At q = 0 the page is the classical side of conjecture 003. On the orange at q = 1 it is the cosine of conjecture 037.</p>
+<h2>What would snap it</h2>
+<p>The computed claim dies if a sphere of any other dimension reaches 2√2, or if the spill on the orange is not zero. The argument dies if a reviewer finds a world where the share bends with height and the four answers still lie in a plane. The reading dies in a stronger way if the ceilings of conjecture 029's longer rings, which are N cos(π/N) in quantum theory, are reached in shape on some sphere other than the orange. That test has been run on six rings and seven spheres, and the page survived it.</p>
+<h2>Shadows</h2>
+<p>Conjecture 037 asked what turns the one third into one and answered that Bell's theorem forbids any local rule from doing it. The sharpness dial shows the same wall from inside. The strength and the shape trade against each other along the whole dial, and no setting has the full measure of both, which is what quantum theory has.</p>
+<p>The ring is the world that conjecture 020 called light cones in one direction of space. Its score of 11/4 is the largest that a world with one direction of space can reach on this page.</p>
+<h2>Open questions</h2>
+<p>The dimension singled out here is three. Conjecture 011 found that gravity's quantum theory wants a world that looks two-dimensional at short range, and conjecture 035 found a fold at two. Whether the shape score on a world whose dimension changes with scale is still 2√2 at long range is a computation nobody has made.</p>
+<p>The factor of one third is the spread of a share that is even between −1 and 1. Conjecture 016's exponent dial changes the ceiling of the test by changing the chance rule, and its ceiling formula equals the raw score 2√2/3 at the exponent p = 0.545101. The project has no candidate for that number yet, and it stays under investigation.</p>
+<p>The spheres of dimension 1, 2 and 4 are the sets of sharp states of the smallest quantum system built on the real numbers, the complex numbers and the quaternions, a fact recalled from memory. On this page those three give 2.7500, 2.8284 and 2.8082. Quantum theory built on any of the three number systems has the same ceiling 2√2 for sharp answers, so the share picture separates the three where the usual test does not. Whether that is a reason for the complex numbers or a defect of the picture is open.</p>
+<h2>Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>The score from shares of arrival on spheres of thirteen dimensions</td>
+<td>survived, 2√2 on the 2-sphere to seven figures and lower on all others</td>
+<td><code style="overflow-wrap:anywhere">ceiling.py</code> part 1</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The spill of four answers beyond a plane, seven dimensions</td>
+<td>survived, zero on the 2-sphere only</td>
+<td><code style="overflow-wrap:anywhere">ceiling.py</code> part 2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The sharpness dial on the 2-sphere, ten settings</td>
+<td>computed, the shape peaks at the share and the raw score falls as 1/(2q + 1)</td>
+<td><code style="overflow-wrap:anywhere">ceiling.py</code> part 3</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The snap test on conjecture 029's rings of 4 to 40 measurements, seven spheres</td>
+<td>survived, the 2-sphere reaches N cos(π/N) on every ring and no other sphere reaches any</td>
+<td><code style="overflow-wrap:anywhere">ceiling.py</code> part 4</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The dimension turned below 1 by the harmonic sum, nine settings</td>
+<td>computed, the score falls through 2 near 0.332 and reaches 1.24 at 0.05</td>
+<td><code style="overflow-wrap:anywhere">ceiling.py</code> part 6</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The crossing of the classical ceiling against one third</td>
+<td>investigated, extrapolates to about 0.3318; one third looks excluded but is not ruled out by proof</td>
+<td><code style="overflow-wrap:anywhere">ceiling.py</code> part 6 and a longer run</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>The hope that shaded answers could pass the classical limit of conjecture 003's test</td>
+<td>died, the raw score is 0.9428; shadow: shape and strength trade against each other, and only quantum theory has both</td>
+<td><code style="overflow-wrap:anywhere">ceiling.py</code> parts 1 and 3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Links into the atlas</h2>
+<p>The proposed node is the share of a sphere reached from a point. The proposed edges run to conjecture 037 as its source, to conjectures 003, 016 and 029 through the ceiling, and to conjectures 011 and 035 through the dimension.</p>
+<h2>Prior work</h2>
+<p>Müller and Masanes, arXiv 1206.0630, tie three dimensions of space to the quantum bit by an argument about carrying direction, and this page does not claim to add to theirs. That local models can copy the cosine once answers are rescaled is very likely known in the literature on Bell tests, and one search made here did not find the statement about dimension.</p>
+<p>A second search, made late on 2026-12-22 for the sphere statement in the words of Bell tests, spheres of other dimensions and Archimedes' theorem, found no paper that states it. That is one search and settles nothing about whether it is in print.</p>
+</article>
+<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
+</div>
+<script>
+const tabs=['plain','technical'];
+function show(name){if(!tabs.includes(name))name='plain';
+  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
+tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+<script src="/guide.js" defer></script>
+</body>
+</html>
