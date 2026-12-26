@@ -200,7 +200,6 @@ function drag(el,dir){let x0=null,u0=0,lx=0,lt=0,vel=0;
 drag(cv,-1);drag(num,1);
 num.addEventListener('keydown',e=>{const s=e.shiftKey?.25:.05,d={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s}[e.key];if(e.key==='Home'){setT(2);e.preventDefault()}if(!d)return;e.preventDefault();stop();started=true;let n=u;const was=t;do{n+=d;setU(n)}while(t===was&&Math.abs(n)<700);u=n});
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{started=true;go(+b.dataset.t)}));
-document.querySelectorAll('[data-plainly]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('apocryphics-plain','1')}catch{}}));
 addEventListener('resize',size);document.fonts?.ready.then(draw);
 const h=location.hash.match(/^#(-?\d+(?:\.\d+)?)$/);if(h)t=+h[1],u=Math.asinh(t-2);
 size();render();

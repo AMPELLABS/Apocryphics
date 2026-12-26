@@ -1,11 +1,13 @@
 /* Shared by every page: the plain language switch, the field filter and the list of conjectures. */
 {
 const root=document.documentElement,all=(s,f)=>document.querySelectorAll(s).forEach(f),save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const plain=on=>{root.classList.toggle('plain',on);save('apocryphics-plain',on?'1':'0');all('[data-plain]',b=>b.setAttribute('aria-pressed',on))};
-all('[data-plain]',b=>{b.setAttribute('aria-pressed',root.classList.contains('plain'));b.addEventListener('click',()=>plain(!root.classList.contains('plain')))});
-/* old links to a conjecture page end in #plain or #technical */
-const old=()=>{if(location.hash==='#plain')plain(true);if(location.hash==='#technical')plain(false)};
+/* plain language is on until a visitor turns it off */
+all('[data-plain]',b=>b.addEventListener('click',()=>save('apocryphics-plain',root.classList.toggle('plain')?'1':'0')));
+/* a link to a part of a conjecture page opens the version that part is in */
+const old=()=>{let e;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}const v=e&&e.closest('.technical,.plainly');if(!v)return;const on=v.classList.contains('plainly');if(root.classList.contains('plain')!==on){root.classList.toggle('plain',on);e.scrollIntoView({behavior:'instant'})}};
 old();addEventListener('hashchange',old);
+/* a page brought back by the back button takes up the visitor's last choice */
+addEventListener('pageshow',e=>{if(!e.persisted)return;let p;try{p=localStorage.getItem('apocryphics-plain')}catch{return}if(p)root.classList.toggle('plain',p!=='0')});
 
 /* the contents of a long page start open where there is room beside the text */
 if(innerWidth>=1000)all('.toc',d=>d.open=true);
