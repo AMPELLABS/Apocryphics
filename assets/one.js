@@ -28,7 +28,7 @@ function lead(){
   if(t===0)return 'Counting onward is given up. Two ripples that meet exactly out of step leave the water flat, and a clock with two hours comes back round to nothing.';
   if(t>0&&t<2)return 'The single answer is given up. Two ripples of height one leave the water at height '+f(t)+' when their timing differs by '+f(2*Math.acos(t/2)*180/Math.PI,1)+'°, and a different timing gives a different answer.';
   if(t>2)return 'No law of arithmetic is given up, and the price is paid in the ruler. On a slide rule whose marks sit '+f(h)+' apart, one length laid after another reads '+f(t)+', and the answer now depends on the unit.';
-  return 'The pull toward the larger number is given up. On a ruler whose spacing is '+f(h)+', which is below zero, the sum leans toward the smaller of two numbers and one plus one reads '+f(t)+'.';
+  return 'The pull toward the larger number is given up. On a ruler whose spacing is '+f(h)+', which is below zero, the sum comes out lower than both of the numbers added, and one plus one reads '+f(t)+'.';
 }
 
 /* ---------- the roads ---------- */
@@ -40,7 +40,7 @@ const ROADS=[
   say(){const h=(t-1)/LN2;
     if(t===1)return{open:1,p:'At a spacing of exactly zero, one plus one is 1.',c:'The price is subtraction, which is lost at this setting.'};
     if(t>1)return{open:1,p:'A ruler whose marks sit '+b(f(h))+' apart reads one plus one as '+b(f(t))+'.',c:'This costs no law, because every setting above zero is ordinary arithmetic on another ruler.'};
-    return{open:1,p:'A ruler whose spacing is '+b(f(h))+' reads one plus one as '+b(f(t))+'.',c:'Below zero the sum leans toward the smaller of two numbers. Grouping still holds.'}}},
+    return{open:1,p:'A ruler whose spacing is '+b(f(h))+' reads one plus one as '+b(f(t))+'.',c:'Below zero the sum comes out lower than both of the numbers added. Grouping still holds.'}}},
  {name:'A turn in space',plate:'Conjectures 041 and 005',
   glyph(){const a=(t>=0&&t<=2)?2*Math.acos(t/2):(t>2?0:Math.PI);const x2=38+26*Math.cos(a),y2=42-26*Math.sin(a);
     return '<line x1="12" y1="42" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="1" stroke-dasharray="3 3"/><polyline points="12,42 38,42 '+x2+','+y2+'" fill="none" stroke="'+RED+'" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'},
@@ -129,15 +129,15 @@ walk:{h:()=>'Yes, if you turn a corner.',
   c:'You give up having a single answer, because it now depends on the turn.',
   d:()=>{const a=2*Math.acos(t/2),L=160,mx=240-L*(1+Math.cos(a))/2+0,x0=Math.max(40,mx),y0=204,x1=x0+L,x2=x1+L*Math.cos(a),y2=y0-L*Math.sin(a);return line(x0,y0,x2,y2,C.ink,4,'stroke-dasharray="2 11"')+line(x0,y0,x1,y0,C.ac,9)+line(x1,y0,x2,y2,C.blue,9)+`<circle cx="${x0}" cy="${y0}" r="10" fill="${C.ink}"/><circle cx="${x2}" cy="${y2}" r="13" fill="${C.gold}" stroke="${C.ink}" stroke-width="4"/>`}},
 rocket:{loop:5200,h:()=>'Yes, on a fast enough rocket.',
-  p:()=>`Fly away from Earth for one year by your own clock, turn round, and fly home for one more year. At ${speed()} of the speed of light, ${f(t)} years have gone by at home. Go faster and the answer grows, and it has no largest value.`,
+  p:()=>`Fly away from Earth for one year by your own clock, turn round, and fly home for one more year. At ${speed()}, ${f(t)} years have gone by at home. Go faster and the answer grows, and it has no largest value.`,
   c:'You give up the idea that every clock agrees. This is Einstein’s relativity, and it has been measured with real clocks.',
   d:p=>{const be=Math.sqrt(1-Math.min(1,4/(t*t))),out=p<.5,q=out?p*2:2-p*2,x=112+290*q*Math.max(.15,be),y=out?70:104;return`<path d="M96 70H${112+290*Math.max(.15,be)}a17 17 0 0 1 0 34H96" fill="none" stroke="${C.mute}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="66" cy="87" r="36" fill="${C.blue}"/><path d="M40 74q15-14 30-4t22-6M36 98q18 12 30 2t26 6" stroke="${C.gold}" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(${x} ${y}) scale(${out?.85:-.85} .85)"><path d="M-24-13H8Q30-10 38 0 30 10 8 13H-24Z" fill="${C.ink}"/><path d="M-24-13L-36-24V24L-24 13Z" fill="${C.ac}"/><circle cx="8" cy="0" r="5" fill="${C.gold}"/></g>`+label(120,184,f(t),34)+label(120,214,'years at home')+label(370,184,'2',34)+label(370,214,'years on board')}},
 lean:{h:()=>'Yes, if adding leans the other way.',
-  p:()=>'Adding a pair of numbers can be bent so that the answer leans toward the smaller one. The harder it leans, the lower one plus one falls, and it has no lowest value.',
+  p:()=>'Adding can be bent so that the answer comes out lower than both of the numbers you add. The further it is bent, the lower one plus one falls, and it has no lowest value.',
   c:'You give up the pull toward the larger number, so adding something can leave you with less.',
   d:()=>{const k=Math.min(1,Math.asinh(-t)/6),y=78+112*k;return line(40,78,440,78,C.mute,3,'stroke-dasharray="2 10"')+`<path d="M40 78Q240 ${2*y-78} 440 78" fill="none" stroke="${C.ac}" stroke-width="9" stroke-linecap="round"/>`+[150,330].map(x=>{const q=(x-40)/400,by=78+4*q*(1-q)*(y-78);return`<circle cx="${x}" cy="${by-32}" r="27" fill="${C.ink}"/><text x="${x}" y="${by-23}" fill="#fff" text-anchor="middle" font-size="27">1</text>`}).join('')+label(240,Math.min(232,y+32),f(t),26)}}
 };
-function speed(){const x=4/(t*t),om=x/(1+Math.sqrt(1-x));if(om===0)return'a hair under 100%';if(om<1e-9)return'all but one part in 10'+sup(Math.floor(-Math.log10(om)));return Number(((1-om)*100).toFixed(Math.max(0,Math.min(10,Math.ceil(-Math.log10(om))-1))))+'%'}
+function speed(){const x=4/(t*t),om=x/(1+Math.sqrt(1-x));if(om===0)return'a hair under the speed of light';if(om<1e-9)return'a speed within one part in 10'+sup(Math.floor(-Math.log10(om)))+' of the speed of light';return Number(((1-om)*100).toFixed(Math.max(0,Math.min(10,Math.ceil(-Math.log10(om))-1))))+'% of the speed of light'}
 const which=()=>t===2?'pebbles':t===1?'drops':t===0?'ripples':t===4?'stamp':t<0?'lean':t<2?'walk':'rocket';
 
 /* ---------- the ruler ---------- */
