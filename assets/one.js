@@ -6,13 +6,17 @@ let u=0, t=2;
 const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
 const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
 function sci(x){const e=Math.floor(Math.log10(Math.abs(x)));let m=Math.round(x/10**e*100)/100;
-  const s=m<0?'−':'';m=Math.abs(m);return s+(m===1?'':m+' × ')+'10'+sup(e)}
+  const s=m<0?'−':'';m=Math.abs(m);if(m===10)return s+'10'+sup(e+1);return s+(m===1?'':m+' × ')+'10'+sup(e)}
 function f(x,d=3){ if(!isFinite(x))return '∞'; if(Math.abs(x)<5e-10)return '0'; if(Math.abs(x)>=1e9)return sci(x);
   if(Math.abs(x)>=1000)d=Math.min(d,1);
   return x.toLocaleString('en-US',{maximumFractionDigits:d}).replace('-','−')}
+/* n + g, with enough digits that the gap g from the whole number n is never rounded away */
+function near(n,g){const a=Math.abs(g);if(a<1e-9)return f(n)+(g<0?' − ':' + ')+sci(a);if(a>=1e9)return sci(g)+(n<0?' − ':' + ')+Math.abs(n);
+  const x=n+g,e=.005*Math.min(a,Math.abs(x));let d=3;while(d<15&&Math.abs(+x.toFixed(d)-x)>e)d++;
+  return x.toLocaleString('en-US',{maximumFractionDigits:d}).replace('-','−')}
 const b=x=>'<b>'+x+'</b>';
 function niceCeil(x){const p=10**Math.floor(Math.log10(x));for(const m of[1,2,5,10])if(m*p>=x)return m*p;return 10*p}
-function snap(v){const ppu=PX/Math.sqrt(1+(v-2)**2);
+function snap(v){const ppu=PX/Math.hypot(1,v-2);
   if(ppu>=12){const m=Math.round(v);if(Math.abs(v-m)*ppu<6)return m;
     for(const s of SPECIAL)if(Math.abs(v-s)*ppu<6)return s;return Math.round(v*1000)/1000}
   const s=niceCeil(4/ppu);return Math.round(v/s)*s}
@@ -69,8 +73,8 @@ const ROADS=[
     const k=2/t-1;
     if(t===2)return{open:1,p:'With κ = 0 the rule (x + y)/(1 + κxy) is plain addition.',c:'No price at this setting.'};
     if(t===1)return{open:1,p:'With '+b('κ = 1')+' the rule (x + y)/(1 + κxy) is Einstein\'s rule for adding speeds, with the speed of light as the unit. One plus one is 1, so merging is how light adds.',c:'The price is that sums can no longer grow past 1. Order and grouping still hold.'};
-    if(k>0)return{open:1,p:'With '+b('κ = '+f(k))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'The price is that sums can no longer grow past '+f(1/Math.sqrt(k))+'. Order and grouping still hold.'};
-    return{open:1,p:'With '+b('κ = '+f(k))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'Order and grouping still hold. At this setting two numbers whose product is '+f(-1/k)+' add to infinity.'}}},
+    if(k>0)return{open:1,p:'With '+b('κ = '+near(-1,2/t))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'The price is that sums can no longer grow past '+f(1/Math.sqrt(k))+'. Order and grouping still hold.'};
+    return{open:1,p:'With '+b('κ = '+near(-1,2/t))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'Order and grouping still hold. At this setting two numbers whose product is '+near(1,2/(t-2))+' add to infinity.'}}},
  {name:'The ladder toward 3',plate:'Conjecture 005',
   glyph(){let s='';[0,1,PHI,2,2.247,2.414,2.532,2.618,2.732,2.802,2.85,2.9,2.95].forEach(r=>{const y=50-r*15;s+='<line x1="18" y1="'+y+'" x2="58" y2="'+y+'" stroke="'+RED+'" stroke-width="2"/>'});return s+'<line x1="18" y1="5" x2="58" y2="5" stroke="'+INK+'" stroke-width="1" stroke-dasharray="2 3"/>'},
   say(){if(t<0)return{open:0,p:'This road does not reach '+f(t)+'.',c:'The ladder of fusion rules starts at 0 and climbs toward 3.'};
@@ -84,7 +88,7 @@ const ROADS=[
   glyph(){return '<circle cx="22" cy="28" r="15" fill="'+YEL+'"/><circle cx="17" cy="28" r="3" fill="'+INK+'"/><circle cx="27" cy="28" r="3" fill="'+INK+'"/><circle cx="54" cy="28" r="15" fill="'+YEL+'"/><circle cx="49" cy="28" r="3" fill="'+INK+'"/><circle cx="59" cy="28" r="3" fill="'+INK+'"/>'},
   say(){if(t<-0.125)return{open:0,p:'This road does not reach '+f(t)+'.',c:'Its answers start at −0.125.'};
     const s=(-1+Math.sqrt(1+8*t))/2,whole=Math.abs(s-Math.round(s))<1e-9;
-    return{open:1,p:'Two things with '+b(f(s))+' inner states each combine in a symmetric arrangement of size '+b(f(t))+' and an antisymmetric one of size '+b(f(t-s))+'. The two sizes add back to '+f(s)+' × '+f(s)+'.',c:'The price is that the answer becomes a list. '+(whole?'This is established for whole numbers of inner states.':'Deligne built the mathematics in which the number of inner states can be any number.')}}},
+    return{open:1,p:'Two things with '+b(f(s))+' inner states each combine in a symmetric arrangement of size '+b(f(t))+' and an antisymmetric one of size '+b(t<1e9?f(t-s):f(t)+' − '+f(s))+'. The two sizes add back to '+f(s)+' × '+f(s)+'.',c:'The price is that the answer becomes a list. '+(whole?'This is established for whole numbers of inner states.':'Deligne built the mathematics in which the number of inner states can be any number.')}}},
  {name:'Crossings',plate:'Conjectures 005, 040 and 041',
   glyph(){return '<line x1="10" y1="10" x2="66" y2="46" stroke="'+INK+'" stroke-width="2"/><line x1="10" y1="46" x2="66" y2="10" stroke="'+INK+'" stroke-width="2"/><circle cx="38" cy="28" r="5" fill="'+RED+'"/>'},
   say(){const m={
@@ -157,7 +161,7 @@ function draw(){if(!W)return;const mid=W/2,half=mid/PX,top=66,bot=H-18,X=v=>mid+
   const T=new Map(),big=Math.max(Math.abs(vmin),Math.abs(vmax),10),kmax=Math.ceil(Math.log10(big))+1;
   for(let k=-1;k<=kmax;k++)for(const m of[1,5]){const s=m*10**k,R=PX*s/6;if(R<=1)continue;const reach=Math.sqrt(R*R-1),lo=Math.max(vmin,2-reach),hi=Math.min(vmax,2+reach);if(lo>hi)continue;
     const i0=Math.ceil(lo/s),i1=Math.floor(hi/s);if(i1-i0>400)continue;
-    for(let i=i0;i<=i1;i++){const v=i*s,sp=PX*s/Math.sqrt(1+(v-2)**2),key=v.toPrecision(12),l=sp>=52?3:sp>=20?2:1,o=T.get(key);if(!o||o.l<l)T.set(key,{v,l})}}
+    for(let i=i0;i<=i1;i++){const v=i*s,sp=PX*s/Math.hypot(1,v-2),key=v.toPrecision(12),l=sp>=52?3:sp>=20?2:1,o=T.get(key);if(!o||o.l<l)T.set(key,{v,l})}}
   cx.font="600 18px 'Schibsted Grotesk',system-ui,sans-serif";cx.textAlign='center';
   for(const {v,l} of T.values()){const x=X(v),near=Math.max(0,1-Math.abs(x-mid)/(W*.55));cx.globalAlpha=.35+.65*near;cx.fillStyle='#eafff6';cx.fillRect(x-(l===3?1.25:.75),top+1,l===3?2.5:1.5,l===3?30:l===2?19:11);if(l===3&&Math.abs(x-mid)>cx.measureText(tick(v)).width/2+9)cx.fillText(tick(v),x,top+54)}
   cx.globalAlpha=1;
@@ -187,22 +191,24 @@ function paint(now=performance.now()){const S=SCENE[key];cancelAnimationFrame(ru
 let seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&key)paint()}).observe(pic);
 
 /* ---------- moving it ---------- */
-let glide=0,started=false;
-const stop=()=>{cancelAnimationFrame(glide);glide=0};
+let glide=0,started=false,aim=null;   /* aim is the answer the ruler is running to by itself */
+const stop=()=>{cancelAnimationFrame(glide);glide=0;aim=null};
 const settle=()=>{glide=0;u=Math.asinh(t-2);render()};
-function go(target,ms=750){stop();if(still){setT(target);return}const a=u,b=Math.asinh(target-2),s=performance.now(),step=n=>{const p=Math.min(1,(n-s)/ms),e=1-(1-p)**3;if(p<1){setU(a+(b-a)*e);glide=requestAnimationFrame(step)}else{glide=0;setT(target)}};glide=requestAnimationFrame(step)}
-function drag(el,dir){let x0=null,u0=0,lx=0,lt=0,vel=0;
-  el.addEventListener('pointerdown',e=>{stop();started=true;x0=lx=e.clientX;u0=u;lt=e.timeStamp;vel=0;el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(x0===null)return;const dt=Math.max(1,e.timeStamp-lt);vel=.7*vel+.3*dir*(e.clientX-lx)/PX/dt;lx=e.clientX;lt=e.timeStamp;setU(u0+dir*(e.clientX-x0)/PX)});
+function go(target,ms=750){stop();if(still){setT(target);return}aim=target;const a=u,b=Math.asinh(target-2),s=performance.now(),step=n=>{const p=Math.min(1,(n-s)/ms),e=1-(1-p)**3;if(p<1){setU(a+(b-a)*e);glide=requestAnimationFrame(step)}else{glide=0;aim=null;setT(target)}};glide=requestAnimationFrame(step)}
+/* A finger that moves up or down is scrolling the page. It leaves the answer alone until it moves sideways,
+   and when the browser takes the finger for a scroll the ruler goes back to where it was. */
+function drag(el,dir){let x0=null,y0=0,on=false,was=2,u0=0,lx=0,lt=0,vel=0;
+  el.addEventListener('pointerdown',e=>{was=aim??t;stop();started=true;x0=lx=e.clientX;y0=e.clientY;on=e.pointerType==='mouse';u0=u;lt=e.timeStamp;vel=0;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(x0===null)return;if(!on){if(Math.abs(e.clientX-x0)<=Math.abs(e.clientY-y0))return;on=true}const dt=Math.max(1,e.timeStamp-lt);vel=.7*vel+.3*dir*(e.clientX-lx)/PX/dt;lx=e.clientX;lt=e.timeStamp;setU(u0+dir*(e.clientX-x0)/PX)});
   const end=e=>{if(x0===null)return;x0=null;if(e.timeStamp-lt>80)vel=0;if(still||Math.abs(vel)<.0004){settle();return}
     let last=performance.now();const slide=n=>{const dt=Math.min(40,n-last);last=n;setU(u+vel*dt);vel*=Math.exp(-dt/260);if(Math.abs(vel)>.00015)glide=requestAnimationFrame(slide);else settle()};glide=requestAnimationFrame(slide)};
-  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>{if(x0===null)return;x0=null;t===was?settle():go(was)})}
 drag(cv,-1);drag(num,1);
 num.addEventListener('keydown',e=>{const s=e.shiftKey?.25:.05,d={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s}[e.key];if(e.key==='Home'){setT(2);e.preventDefault()}if(!d)return;e.preventDefault();stop();started=true;let n=u;const was=t;do{n+=d;setU(n)}while(t===was&&Math.abs(n)<700);u=n});
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{started=true;go(+b.dataset.t)}));
-addEventListener('resize',size);document.fonts?.ready.then(draw);
+addEventListener('resize',size);document.fonts?.addEventListener('loadingdone',draw);
 const h=location.hash.match(/^#(-?\d+(?:\.\d+)?)$/);if(h)t=+h[1],u=Math.asinh(t-2);
 size();render();
 /* one small nudge shows that the ruler moves */
-if(!still&&!h)setTimeout(()=>{if(started)return;const s=performance.now(),n=q=>{if(started)return;const p=(q-s)/1500;if(p<1){setU(.42*Math.sin(Math.PI*p)**2);glide=requestAnimationFrame(n)}else{glide=0;setT(2)}};glide=requestAnimationFrame(n)},900);
+if(!still&&!h)setTimeout(()=>{if(started)return;aim=2;const s=performance.now(),n=q=>{if(started)return;const p=(q-s)/1500;if(p<1){setU(.42*Math.sin(Math.PI*p)**2);glide=requestAnimationFrame(n)}else{glide=0;aim=null;setT(2)}};glide=requestAnimationFrame(n)},900);
 })();

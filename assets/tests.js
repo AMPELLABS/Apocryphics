@@ -33,7 +33,12 @@ const read=()=>{const t=traces(...sel,TT),h=entropy(t,ord),m=entropy(mk,ord),d=h
  $('dH').textContent=(d>0?'+':'')+fx(d);$('dH').className='big '+(bad?'bad':'ok');$('vd').textContent=Math.abs(d)<=1e-3?'This shape ties with the Markov torus within cut-off error.':bad?(ord<.5?'This shape beats the Markov torus. The claim stops at one half, so this is allowed.':'This shape beats the Markov torus, which would refute the claim.'):'This shape scores below the Markov torus.';
  $('nums').innerHTML=[['Shortest traces',s.slice(0,3).map(x=>x.toFixed(3)).join(', ')],['Loops summed',t.length],['Sum of shares',t.reduce((q,u)=>{const v=4/(u*u);return q+v/(1+Math.sqrt(1-v))},0).toFixed(7)],['Entropy here',h.toFixed(5)],['Entropy at Markov',m.toFixed(5)]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');$('al').textContent='Order a = '+ord.toFixed(2)};
 const pick=e=>{const r=cv.getBoundingClientRect(),u=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),v=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));sel=[rowL(v),u];drawR()};
-cv.addEventListener('pointerdown',pick);cv.addEventListener('pointermove',e=>{if(e.buttons)pick(e)});
+/* a mouse picks at once. A finger picks when it taps or moves sideways, and one that scrolls the page changes nothing. */
+let at=null;
+cv.addEventListener('pointerdown',e=>{at=e.pointerType==='mouse'?null:{x:e.clientX,y:e.clientY,sel,on:false};if(!at)pick(e)});
+cv.addEventListener('pointermove',e=>{if(!e.buttons)return;if(at&&!at.on){if(Math.abs(e.clientX-at.x)<=Math.abs(e.clientY-at.y))return;at.on=true}pick(e)});
+cv.addEventListener('pointerup',e=>{if(at&&!at.on&&Math.hypot(e.clientX-at.x,e.clientY-at.y)<10)pick(e);at=null});
+cv.addEventListener('pointercancel',()=>{if(at&&at.on){sel=at.sel;drawR()}at=null});
 $('ord').oninput=e=>{ord=+e.target.value;$('hunt').textContent='';drawR()};
 const hunt=()=>{const m=entropy(mk,ord);let best=-9,at;for(let i=0;i<2000;i++){const s=[rowL(Math.random()),Math.random()],d=entropy(traces(...s,TT),ord)-m;if(d>best){best=d;at=s}}sel=at;drawR();$('hunt').textContent=best>1e-3?`The best shape found beats the Markov torus by ${best.toFixed(4)}.`:`None of 2,000 shapes beat the Markov torus. The closest differs from it by ${Math.abs(best).toFixed(5)}, which is inside the cut-off error.`};
 
