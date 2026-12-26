@@ -31,13 +31,21 @@ a.cof{background:var(--gold);color:#06251a!important;border-radius:7px;padding:0
 @media(max-width:352px){.top .in{gap:0 6px}.top .mark{font-size:16px}.top .plt{font-size:14px;gap:5px}.top .plt span{max-width:6.7em}.top .plt i{width:32px}.plain .top .plt i::after{left:13px}}
 
 /* how to use this site */
-.guide{background:var(--soft);border-bottom:1px solid var(--line)}
-.guide summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:700}.guide summary::-webkit-details-marker{display:none}
-.guide summary b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:16px}
-.guide summary::after{content:"Open";margin-left:auto;font-weight:600;color:var(--ac)}.guide[open] summary::after{content:"Close"}
+.guide{background:#0b2a1f;color:#f0fff8;border-bottom:1px solid transparent}
+.guide summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:48px;font-weight:700}.guide summary::-webkit-details-marker{display:none}
+.guide summary b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#06251a;box-shadow:0 0 6px var(--gold),0 0 20px #ffd23f99;display:grid;place-items:center;font-size:16px}
+.guide summary::after{content:"+";margin-left:2px;font-size:20px;line-height:1;font-weight:600}.guide[open] summary::after{content:"\2212"}
 .guide .cols{display:grid;gap:18px 48px;padding-bottom:22px}.guide h2{font-size:18px;margin-bottom:6px}.guide :is(ol,ul){padding-left:22px;display:grid;gap:6px}
 @media(min-width:820px){.guide .cols{grid-template-columns:3fr 2fr}}
-.guide.dk{background:#0b2a1f;color:#f0fff8;border-color:#1d4a39}.guide.dk a,.guide.dk summary::after{color:#a9e8cc}.guide.dk summary b{background:var(--gold);color:#06251a}
+.guide a,.guide summary::after{color:#a9e8cc}.guide.dk:not([open]){background:none}
+/* the guide has no strip of its own: it sits on the green, or on the page where there is none */
+@supports selector(:has(a)){
+.guide+main>:is(.hero,.oh,.hd):first-child{padding-top:49px}.guide[open]+main>:is(.hero,.oh,.hd):first-child{padding-top:0}
+.guide:has(+main>:is(.hero,.oh,.hd):first-child){position:relative;z-index:3;margin-bottom:-49px;background:none}
+.guide[open]:has(+main>:is(.hero,.oh,.hd):first-child){margin-bottom:0;background:#07402f}
+.guide:not([open],.dk):not(:has(+main>:is(.hero,.oh,.hd):first-child)){background:none;color:var(--ink)}
+.guide:not([open],.dk):not(:has(+main>:is(.hero,.oh,.hd):first-child)) summary::after{color:var(--ac)}
+}
 
 /* standing marks */
 .st{display:inline-block;font-weight:700;font-size:16px;white-space:nowrap}.st::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:2px solid currentColor;border-radius:50%;vertical-align:-1px}
