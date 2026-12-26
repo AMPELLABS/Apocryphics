@@ -1,62 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="../../">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snow White conjecture (working title) · Apocryphics</title>
-<meta name="description" content="Snow White conjecture (working title), explained in plain words with the technical page beside it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Which doughnut shape shares one fixed whole most evenly among all the simple loops that can be drawn on it?">
+<meta property="og:title" content="Snow White conjecture (working title) · Apocryphics"><meta property="og:description" content="Which doughnut shape shares one fixed whole most evenly among all the simple loops that can be drawn on it?"><meta property="og:type" content="website"><meta property="og:url" content="https://apocryphics.dev/plates/001/"><meta property="og:image" content="https://apocryphics.dev/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://apocryphics.dev/plates/001/">
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/plate.css">
+<link rel="icon" type="image/svg+xml" href="../../icon.svg"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400..900&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../../assets/katex.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{if(localStorage.getItem('apocryphics-plain')==='1')document.documentElement.classList.add('plain')}catch(e){}</script>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <a class="mark" href="/">Apocryphics</a>
-  <nav class="meta"><a href="/atlas/">The atlas</a> <span>Plate 001</span></nav>
-  <p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>
-</header>
-<section class="head">
-  <p class="plate">Plate 001. A conjecture with strong numerical support, checked by a second reader inside the project.</p>
-  <h1>Snow White conjecture (working title)</h1>
-  
-</section>
-<div class="tabs" role="tablist">
-  <button role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">In plain words</button>
-  <button role="tab" id="tab-technical" aria-controls="technical" aria-selected="false">The technical page</button>
-</div>
-<article id="plain" role="tabpanel" aria-labelledby="tab-plain">
-<p>This page explains conjecture 001, the Snow White conjecture (working title), for readers without a technical background.</p>
-<h2>A picture from ordinary life</h2>
-<p>Picture a pie that has to be shared among guests, where the size of the pie never changes however many guests arrive or how they are seated. Some ways of seating the guests give a few people huge slices and leave crumbs for everyone else, and other ways spread the pie more evenly. The question this conjecture asks is which seating shares the pie most fairly.</p>
-<h2>The pie in the mathematics</h2>
-<p>The seating in this story is the shape of a surface. The surface is shaped like the skin of a doughnut, with one point stretched out infinitely far away, and it can be stretched, twisted and squashed into infinitely many different shapes. The guests are the loops that can be drawn on the surface without crossing themselves, such as a loop around the hole or a loop through it, and there are infinitely many of those too.</p>
-<p>In 1991 the mathematician Greg McShane proved something remarkable about these surfaces. Every simple loop gets a share, worked out from its length, and the shares of all the loops always add up to exactly one, whatever shape the doughnut has. The whole pie stays the same size while the shape decides how it is cut. Short loops get big slices and long loops get thin ones.</p>
-<h2>The question</h2>
-<p>Since every shape cuts the same pie, it makes sense to ask which shape cuts it most fairly. Fairness can be measured in more than one way, and the project uses a whole family of fairness measures with a dial on it. At one end of the dial, the measure only cares about the biggest slice, and the fairest shape is the one whose biggest slice is as small as possible. In other words, the shortest loop on that shape is as long as it can be, which is why Theo calls the idea the longest shortest path. At the other settings, the measure also counts how the thin slices are spread.</p>
-<h2>What was found</h2>
-<p>The project's conjecture is that one particular shape wins at every setting of the dial from one half upward. That shape is the most symmetric doughnut there is, where the three shortest loops all have the same length, and the golden ratio is built into its measurements. At the far end of the dial, where only the biggest slice counts, this shape is already known to win, because mathematicians proved long ago that it has the longest shortest loop.</p>
-<p>A computer check of 4,774 different shapes at six settings of the dial found no shape that beats the golden-ratio doughnut. A second reader inside the project ran every program again on 2026-12-11 and got the same numbers. A search of the published research found nobody who had stated this conjecture before, which is a good sign and does not prove the idea is new.</p>
-<h2>The edge of the dial</h2>
-<p>The setting one half is the sharp edge of the dial. Below one half, a doughnut squashed almost flat makes the fairness measure grow without limit, so the golden-ratio doughnut stops winning there. At exactly one half, the squashed doughnut approaches a limit of about 3.2214, while the golden-ratio doughnut scores about 3.2941, so the golden one still wins by a small margin. The project wrote a proof of that limit and a second reader found the proof correct, although no specialist in the field has read it yet. The limit itself turned out to follow from a 2004 theorem of Greg McShane, so the project credits him with it and claims only a few extra details that the proof adds.</p>
-<p>Just below one half sits a number the project calls the tipping order, about 0.4794, where the golden-ratio doughnut stops being even a local winner. The project computed that number to 125 digits and looked hard for a simple formula behind it, and none was found. At the tipping order something strange happens, because every shape of doughnut scores almost exactly the same, as if the pie were cut equally fairly by every seating. Nobody yet knows why.</p>
-<h2>How sure anyone can be</h2>
-<p>The main claim is a conjecture with strong computer support, and nothing proves it yet. The limit at the edge of the dial is established, through McShane's 2004 theorem. The tipping order is computed. Every number on this page comes from a program of the project.</p>
-<h2>What would prove it wrong</h2>
-<p>One shape that beats the golden-ratio doughnut at any setting of one half or more would kill the conjecture. The most likely place to find such a shape is among doughnuts squashed almost flat, at settings just above one half, where the margin is thinnest, and a finer search there is the cheapest test still to run.</p>
-<h2>Why it might matter</h2>
-<p>The fairest way to share a fixed whole is a question that physics asks everywhere, in heat, in information and in the behaviour of black holes. If the conjecture holds, a single shape picked out by the golden ratio answers that question for a whole family of surfaces at once, and the strange near tie at the tipping order hints at a hidden rule that nobody has found yet.</p>
-</article>
-<article id="technical" class="wide" role="tabpanel" aria-labelledby="tab-technical" hidden>
+<header class="top"><div class="in"><a class="mark" href="../../">Apocryphics</a><nav aria-label="Site"><a href="../../">Problems</a><a href="../../atlas/">Atlas</a><a href="../../all/">All 43</a><a href="../../tests/">Live tests</a><a href="../../submit/">Submit</a></nav><button class="plt" type="button" data-plain>Plain language <i></i></button><a class="cof" href="https://buymeacoffee.com/theoharper" aria-label="Buy me a coffee"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.500a4 4 0 0 1-4-4zM14 9.300h1.300a2 2 0 0 1 0 4H14M6.800 5.300c0-1.200 1-1.200 1-2.400M10.300 5.300c0-1.200 1-1.200 1-2.400"/></svg><span>Buy me a coffee</span></a></div></header>
+<details class="guide"><summary class="in"><b>?</b>How to use this site</summary><div class="in cols"><div><h2>On this page</h2><ol><li>Read the claim and what would refute it at the top of the page.</li><li>Read the full page under it for the formulas, the tests and the sources.</li><li>Turn on Plain language at the top of the page to swap the full page for one written for everybody.</li><li>Click the picture to see what this idea connects to in the atlas.</li><li>If you can settle the claim either way, use the button that sends a proof or a refutation.</li></ol></div><div><h2>The whole site</h2><ul><li><a href="../../">Problems</a> lists the 14 questions that are ready to be worked on.</li><li><a href="../../atlas/">Atlas</a> draws how the ideas connect.</li><li><a href="../../all/">All 43</a> lists every conjecture and what would refute it.</li><li><a href="../../tests/">Live tests</a> lets you try to break two of the claims.</li><li><a href="../../submit/">Submit</a> takes a proof, a refutation or a correction.</li><li><a href="../../one-plus-one/">One plus one</a> is the playful way in.</li></ul></div></div></details>
+<main>
+<div class="hd"><div class="in"><div><p class="kick">Problem 1, from conjecture 001</p><h1>Does the Markov torus maximise the entropy of McShane’s distribution?</h1><p class="meta"><span class="st O">Open conjecture</span><span>Geometry</span></p><p class="say">The conjecture is called Snow White conjecture (working title). A conjecture with strong numerical support, checked by a second reader inside the project.</p></div>
+<a class="sky" href="../../atlas/#snow-white-conjecture" aria-label="See this idea in the atlas"><canvas data-node="75"></canvas><span>See it in the atlas</span></a></div></div>
+<div class="in pg"><div class="main"><div class="stm"><div class="tx"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false">(</mo><msub><mi>X</mi><mrow><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">)</mo><mspace width="1em"/><mtext>for all </mtext><mi>a</mi><mo>≥</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1052em;vertical-align:-0.3552em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight">3</span><span class="mpunct mtight">,</span><span class="mord mtight">3</span><span class="mpunct mtight">,</span><span class="mord mtight">3</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">for all </span></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span></span></span></span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>γ</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>4</mn><mi mathvariant="normal">/</mi><msubsup><mi>t</mi><mi>γ</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0556em;">γ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.84em;vertical-align:-0.6716em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1684em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4/</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0556em;">γ</span></span></span><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.1284em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.6716em;"><span></span></span></span></span></span></span></span></span></div></div><p class="pl">Which doughnut shape shares one fixed whole most evenly among all the simple loops that can be drawn on it?</p>
+<section class="xp"><h2>What is known</h2><p>McShane’s identity makes the shares sum to one on every once-punctured hyperbolic torus. His Theorem 4 of 2004 gives the pinched limit, 1 + π/√2 = 3.2214 for the sum of square roots, against 3.2941 at the Markov torus.</p></section><section class="xp"><h2>What the project has</h2><p>No shape on a grid of 4,774 beats the Markov torus at six orders from 0.5 to 4. The Markov torus is a local maximum down to order 0.479389.</p></section><section><h2>What would settle it</h2><p>One torus with larger entropy at any order from one half upward refutes it.</p></section><section class="xp"><h2>Where to start</h2><p>Split the Shannon entropy level by level along the flips of the triangulation. If the Markov torus wins at every level, that opens a route to a proof at order 1.</p></section></div>
+<aside class="sd"><a class="btn g" href="../../tests/#mcshane">Try to break it here</a><a class="btn o" href="../../submit/#c001">Send a proof or a refutation</a><p>Whoever settles it is named here if they wish, with the date and a link to their work.</p></aside></div>
+<div class="in doc technical"><details class="toc"><summary>On this page</summary><a href="#s-the-picture-first">The picture first</a><a href="#s-the-claim">The claim</a><a href="#s-what-it-bends">What it bends</a><a href="#s-the-dial">The dial</a><a href="#s-what-it-springs-back-to">What it springs back to</a><a href="#s-what-would-snap-it">What would snap it</a><a href="#s-what-is-proved-and-what-is-computed">What is proved and what is computed</a><a href="#s-the-tipping-order">The tipping order</a><a href="#s-ledger">Ledger</a><a href="#s-next-tests">Next tests</a><a href="#s-files">Files</a><a href="#s-prior-work">Prior work</a><a href="#s-links-into-the-atlas">Links into the atlas</a></details><article class="tech" id="technical"><h2 class="ttl">The full page</h2>
 <p>Status is conjecture, with strong numerical support. Last tested on 2026-12-11, when a second reader inside the project reran every script and read the proof cold.</p>
-<h2>The picture first</h2>
+<h2 id="s-the-picture-first">The picture first</h2>
 <p>A once-punctured torus is a doughnut surface with one point pinched out to infinity, given a curved shape. Simple closed loops run around it in infinitely many ways. McShane proved in 1991 that a dart thrown from the puncture always lands in a gap that belongs to exactly one simple loop, so the loops split one whole between them, whatever the torus looks like. The share that a loop with trace t gets is</p>
 <pre><code>p(t) = 1 - sqrt(1 - 4/t^2),   and the shares of all simple loops add up to 1.
 </code></pre>
 <p>Every shape of torus has its own way of splitting that whole. The question this page asks is which shape splits it most evenly.</p>
-<h2>The claim</h2>
+<h2 id="s-the-claim">The claim</h2>
 <p>The golden-ratio (Markov) torus, the shape with traces (3, 3, 3), is conjectured to have the highest Rényi entropy of McShane's shares among all once-punctured hyperbolic tori, at every order from 1/2 upward.</p>
 <pre><code>H_a = ln( sum over loops of p^a ) / (1 - a)
 </code></pre>
@@ -64,29 +47,29 @@
 <pre><code>1 + pi/sqrt(2)  &lt;  sum over loops gamma of the Markov torus of sqrt(p_gamma)
      3.221441   &lt;   3.294130
 </code></pre>
-<h2>What it bends</h2>
+<h2 id="s-what-it-bends">What it bends</h2>
 <p>The claim bends McShane's identity. At order 1 the sum of p^a is exactly 1 for every torus, so every shape ties and the identity holds the ruler flat. Moving the order away from 1 breaks the tie, and a winner appears.</p>
-<h2>The dial</h2>
+<h2 id="s-the-dial">The dial</h2>
 <p>The dial is the Rényi order a. The conjecture covers every a from 1/2 upward.</p>
-<h2>What it springs back to</h2>
+<h2 id="s-what-it-springs-back-to">What it springs back to</h2>
 <p>At a = 1 the sum of p^a is McShane's identity, which holds for every shape. At a going to infinity the entropy is set by the single largest share, and the claim reduces to a known fact, that the golden-ratio (Markov) torus has the longest shortest loop of any once-punctured torus.</p>
-<h2>What would snap it</h2>
+<h2 id="s-what-would-snap-it">What would snap it</h2>
 <p>The claim dies if any torus shape has higher Rényi entropy than the Markov torus at any order of 1/2 or more. Below 1/2 the claim is already known to fail, because the sum for a pinched torus at those orders grows without bound, so 1/2 is the sharp edge of the dial. A finer scan near the pinched edge at orders just above 1/2 is the cheapest place to look for a killer.</p>
-<h2>What is proved and what is computed</h2>
-<p>The left side of the inequality is the value the order 1/2 sum approaches as the torus is pinched. That limit is a special case of Theorem 4 in Greg McShane's 2004 paper <em>Length series on Teichmüller space</em> (arXiv math/0403041), where a sum of f(sech(l/2)) over the loops tends to f(1) + π f'(0), and here f(1) = 1 and f'(0) = 1/√2. The limit is therefore known and is not a new result of the project. The proof written for it during this work reaches the same limit by the same route through the loops that cross the shortest loop once, and adds an explicit rate of order θ, a bound of 4 tanh θ on the tail and a statement that holds uniformly in the twist. A second reader checked every step on 2026-12-11 and found it correct, and a specialist has not read it.</p>
+<h2 id="s-what-is-proved-and-what-is-computed">What is proved and what is computed</h2>
+<p>The left side of the inequality is the value the order 1/2 sum approaches as the torus is pinched. That limit is a special case of Theorem 4 in Greg McShane's 2004 paper <em>Length series on Teichmüller space</em> (arXiv <a href="https://arxiv.org/abs/math/0403041">math/0403041</a>), where a sum of f(sech(l/2)) over the loops tends to f(1) + π f'(0), and here f(1) = 1 and f'(0) = 1/√2. The limit is therefore known and is not a new result of the project. The proof written for it during this work reaches the same limit by the same route through the loops that cross the shortest loop once, and adds an explicit rate of order θ, a bound of 4 tanh θ on the tail and a statement that holds uniformly in the twist. A second reader checked every step on 2026-12-11 and found it correct, and a specialist has not read it.</p>
 <p>The right side is computed. The wider claim at every order is supported by computation and is not proved.</p>
 <p>Without any torus in it, the order 1/2 inequality reads as a statement about Markov numbers,</p>
 <pre><code>1 + pi/sqrt(2)  &lt;  3 sqrt(p_1) + 3 sqrt(p_2) + 6 * sum over Markov numbers m &gt;= 5 of sqrt(p_m),
 p_m = 1 - sqrt(1 - 4/(9 m^2)).
 </code></pre>
 <p>The count of six loops per Markov number assumes the Markov uniqueness conjecture, and the form summed over loops does not need it.</p>
-<h2>The tipping order</h2>
+<h2 id="s-the-tipping-order">The tipping order</h2>
 <p>Below a certain order the Markov torus stops being even a local peak. That order is</p>
 <pre><code>alpha* = 0.479389717220521432758266314289187244834487595909144049629698034194856222107965267761566970069473056409262565427
 </code></pre>
 <p>Two runs at different precisions and different cutoffs agree to 125 digits, of which the first 111 are shown here (<code>astar111.py</code>). Alpha* is the zero of a series over the whole Markov tree, and the tail matters all the way down, which is why no closed form is expected and none has been found. No integer relation with up to three of seventeen standard constants exists with coefficients up to 100,000, and alpha* is not a root of an integer polynomial of degree 12 or less with coefficients up to 10,000 (<code>pattern.py</code>). The three-fold symmetry of the Markov torus forces the cubic term at alpha* to take the shape of a monkey saddle, so that feature follows from symmetry.</p>
 <p>At alpha* the sum of p^a is almost the same for every torus shape. A grid of 1,926 shapes spreads by between -2.3e-6 and +6.7e-3 at alpha*, against up to 0.196 at order 0.4 and down to -0.097 at order 0.6. McShane's identity is the exact flat spot at order 1, and alpha* marks a second, approximate one.</p>
-<h2>Ledger</h2>
+<h2 id="s-ledger">Ledger</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -167,7 +150,7 @@ p_m = 1 - sqrt(1 - 4/(9 m^2)).
 <td>2026-12-11</td>
 <td>Literature check on the pinched limit</td>
 <td>died as a new result, because McShane's 2004 Theorem 4 already contains it</td>
-<td>arXiv math/0403041</td>
+<td>arXiv <a href="https://arxiv.org/abs/math/0403041">math/0403041</a></td>
 </tr>
 <tr>
 <td>2026-12-11</td>
@@ -177,10 +160,10 @@ p_m = 1 - sqrt(1 - 4/(9 m^2)).
 </tr>
 </tbody>
 </table></div>
-<h2>Next tests</h2>
+<h2 id="s-next-tests">Next tests</h2>
 <p>The chain-rule test comes first. The entropy of a nested carving equals the entropy of the first cut plus the weighted entropies of the later cuts, and the flips of the triangulation supply exactly that nesting. Splitting the Shannon entropy level by level along the flips, for the Markov torus and for many other shapes, shows whether the Markov torus wins at every level or only in total. A win at every level would open a route to a proof at order 1, and McShane's Theorem 4 machinery of functions of sech(l/2) summed over the tree is the natural tool for it.</p>
 <p>The other open checks are a search of the digits of alpha* at oeis.org by hand, a saved script for the flatness scan, the tipping orders at the square torus, and the same fairness question for McShane-type identities on other surfaces.</p>
-<h2>Files</h2>
+<h2 id="s-files">Files</h2>
 <p>Five scripts reproduce the numbers on this page, except those of the flatness scan at alpha*, whose script was not saved. <code>golden_torus.py</code> runs in about a minute and needs numpy, with mpmath for the 40-digit alpha*.</p>
 <div class="tablewrap"><table>
 <thead>
@@ -212,21 +195,38 @@ p_m = 1 - sqrt(1 - 4/(9 m^2)).
 </tr>
 </tbody>
 </table></div>
-<h2>Prior work</h2>
-<p>McShane's identity is from McShane, <em>Simple geodesics and a series constant over Teichmüller space</em> (Inventiones 1998, announced 1991). The pinched limit is in McShane, arXiv math/0403041, Theorem 4. The probabilistic reading of the identity is in Labourie and Tan, arXiv 1707.07441, and Hines, arXiv 2001.05557, calls the (3, 3, 3) torus maximally symmetric without an extremal claim. The sum of (3 - L_m) over Markov numbers is in Gaster and Loustau, arXiv 2008.07659. Searches on 2026-12-11 found no paper that states the Markov torus maximizes any entropy of McShane's distribution.</p>
-<h2>Links into the atlas</h2>
+<h2 id="s-prior-work">Prior work</h2>
+<p>McShane's identity is from McShane, <em>Simple geodesics and a series constant over Teichmüller space</em> (Inventiones 1998, announced 1991). The pinched limit is in McShane, arXiv <a href="https://arxiv.org/abs/math/0403041">math/0403041</a>, Theorem 4. The probabilistic reading of the identity is in Labourie and Tan, arXiv <a href="https://arxiv.org/abs/1707.07441">1707.07441</a>, and Hines, arXiv <a href="https://arxiv.org/abs/2001.05557">2001.05557</a>, calls the (3, 3, 3) torus maximally symmetric without an extremal claim. The sum of (3 - L_m) over Markov numbers is in Gaster and Loustau, arXiv <a href="https://arxiv.org/abs/2008.07659">2008.07659</a>. Searches on 2026-12-11 found no paper that states the Markov torus maximizes any entropy of McShane's distribution.</p>
+<h2 id="s-links-into-the-atlas">Links into the atlas</h2>
 <p>Snow White conjecture, Pinch inequality, McShane's pinching theorem, Tipping order alpha*, Golden-ratio (Markov) torus, McShane's identity, Renyi entropy.</p>
-</article>
-<footer><p class="coffee"><a href="https://buymeacoffee.com/theoharper"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4zM14 9.3h1.3a2 2 0 0 1 0 4H14M6.8 5.3c0-1.200 1-1.200 1-2.400M10.3 5.3c0-1.200 1-1.200 1-2.400"/></svg>Buy me a coffee</a></p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this plate. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</footer>
-</div>
-<script>
-const tabs=['plain','technical'];
-function show(name){if(!tabs.includes(name))name='plain';
-  tabs.forEach(t=>{document.getElementById(t).hidden=t!==name;document.getElementById('tab-'+t).setAttribute('aria-selected',t===name)})}
-tabs.forEach(t=>document.getElementById('tab-'+t).addEventListener('click',()=>{history.replaceState(null,'','#'+t);show(t)}));
-addEventListener('hashchange',()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
-</script>
-<script src="/guide.js" defer></script>
+</article></div>
+<div class="in doc plainly-wrap"><article class="plainly" id="plain"><h2 class="ttl">In plain words</h2>
+<p>This page explains conjecture 001, the Snow White conjecture (working title), for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>Picture a pie that has to be shared among guests, where the size of the pie never changes however many guests arrive or how they are seated. Some ways of seating the guests give a few people huge slices and leave crumbs for everyone else, and other ways spread the pie more evenly. The question this conjecture asks is which seating shares the pie most fairly.</p>
+<h2>The pie in the mathematics</h2>
+<p>The seating in this story is the shape of a surface. The surface is shaped like the skin of a doughnut, with one point stretched out infinitely far away, and it can be stretched, twisted and squashed into infinitely many different shapes. The guests are the loops that can be drawn on the surface without crossing themselves, such as a loop around the hole or a loop through it, and there are infinitely many of those too.</p>
+<p>In 1991 the mathematician Greg McShane proved something remarkable about these surfaces. Every simple loop gets a share, worked out from its length, and the shares of all the loops always add up to exactly one, whatever shape the doughnut has. The whole pie stays the same size while the shape decides how it is cut. Short loops get big slices and long loops get thin ones.</p>
+<h2>The question</h2>
+<p>Since every shape cuts the same pie, it makes sense to ask which shape cuts it most fairly. Fairness can be measured in more than one way, and the project uses a whole family of fairness measures with a dial on it. At one end of the dial, the measure only cares about the biggest slice, and the fairest shape is the one whose biggest slice is as small as possible. In other words, the shortest loop on that shape is as long as it can be, which is why we call the idea the longest shortest path. At the other settings, the measure also counts how the thin slices are spread.</p>
+<h2>What was found</h2>
+<p>The project's conjecture is that one particular shape wins at every setting of the dial from one half upward. That shape is the most symmetric doughnut there is, where the three shortest loops all have the same length, and the golden ratio is built into its measurements. At the far end of the dial, where only the biggest slice counts, this shape is already known to win, because mathematicians proved long ago that it has the longest shortest loop.</p>
+<p>A computer check of 4,774 different shapes at six settings of the dial found no shape that beats the golden-ratio doughnut. A second reader inside the project ran every program again on 2026-12-11 and got the same numbers. A search of the published research found nobody who had stated this conjecture before, which is a good sign and does not prove the idea is new.</p>
+<h2>The edge of the dial</h2>
+<p>The setting one half is the sharp edge of the dial. Below one half, a doughnut squashed almost flat makes the fairness measure grow without limit, so the golden-ratio doughnut stops winning there. At exactly one half, the squashed doughnut approaches a limit of about 3.2214, while the golden-ratio doughnut scores about 3.2941, so the golden one still wins by a small margin. The project wrote a proof of that limit and a second reader found the proof correct, although no specialist in the field has read it yet. The limit itself turned out to follow from a 2004 theorem of Greg McShane, so the project credits him with it and claims only a few extra details that the proof adds.</p>
+<p>Just below one half sits a number the project calls the tipping order, about 0.4794, where the golden-ratio doughnut stops being even a local winner. The project computed that number to 125 digits and looked hard for a simple formula behind it, and none was found. At the tipping order something strange happens, because every shape of doughnut scores almost exactly the same, as if the pie were cut equally fairly by every seating. Nobody yet knows why.</p>
+<h2>How sure anyone can be</h2>
+<p>The main claim is a conjecture with strong computer support, and nothing proves it yet. The limit at the edge of the dial is established, through McShane's 2004 theorem. The tipping order is computed. Every number on this page comes from a program of the project.</p>
+<h2>What would prove it wrong</h2>
+<p>One shape that beats the golden-ratio doughnut at any setting of one half or more would kill the conjecture. The most likely place to find such a shape is among doughnuts squashed almost flat, at settings just above one half, where the margin is thinnest, and a finer search there is the cheapest test still to run.</p>
+<h2>Why it might matter</h2>
+<p>The fairest way to share a fixed whole is a question that physics asks everywhere, in heat, in information and in the behaviour of black holes. If the conjecture holds, a single shape picked out by the golden ratio answers that question for a whole family of surfaces at once, and the strange near tie at the tipping order hints at a hidden rule that nobody has found yet.</p>
+</article></div>
+<div class="in nx"><a href="../../plates/043/">Conjecture 043, Two roads off the mirror line</a><a href="../../plates/002/">Conjecture 002, Noisy golden ratio</a></div>
+</main>
+<footer class="foot"><div class="in"><a class="cof" href="https://buymeacoffee.com/theoharper" aria-label="Buy me a coffee"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.500a4 4 0 0 1-4-4zM14 9.300h1.300a2 2 0 0 1 0 4H14M6.800 5.300c0-1.200 1-1.200 1-2.400M10.300 5.300c0-1.200 1-1.200 1-2.400"/></svg><span>Buy me a coffee</span></a><nav aria-label="Pages"><a href="../../">Problems</a><a href="../../atlas/">Atlas</a><a href="../../all/">All 43</a><a href="../../tests/">Live tests</a><a href="../../submit/">Submit</a><a href="../../one-plus-one/">One plus one</a></nav><p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this page. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/atlas-data.js" defer></script>
+<script src="../../assets/atlas.js" defer></script>
 </body>
 </html>
