@@ -16,7 +16,7 @@ if(innerWidth>=1000)all('.toc',d=>d.open=true);
 /* front page: show one field */
 all('[data-field]',b=>b.addEventListener('click',()=>{const f=b.dataset.field;all('[data-field]',x=>x.setAttribute('aria-pressed',x===b));all('.pr',p=>p.hidden=!!f&&p.dataset.f!==f)}));
 
-/* the list of all 45 */
+/* the list of all 51 */
 const rows=document.getElementById('rows');
 if(rows){let st='';const q=document.getElementById('fq'),fs=document.getElementById('fs'),n=document.getElementById('ct'),R=[...rows.children];
   const draw=()=>{const w=q.value.toLowerCase().trim();let c=0;R.forEach(r=>{const ok=(!st||r.dataset.s===st)&&(!fs.value||r.dataset.f===fs.value)&&r.textContent.toLowerCase().includes(w);r.hidden=!ok;c+=ok});n.textContent=c===R.length?`All ${c} conjectures`:`${c} of ${R.length} conjectures`};
