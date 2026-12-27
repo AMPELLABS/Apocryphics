@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<title>Walls without places · Apocryphics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Some pond creatures keep their genes in scrambled order and sort them by swapping pieces. This page counts how many scrambles can be sorted, for every number of pieces.">
+<meta property="og:title" content="Walls without places · Apocryphics"><meta property="og:description" content="Some pond creatures keep their genes in scrambled order and sort them by swapping pieces. This page counts how many scrambles can be sorted, for every number of pieces."><meta property="og:type" content="website"><meta property="og:url" content="https://apocryphics.dev/plates/048/"><meta property="og:image" content="https://apocryphics.dev/assets/share.jpg?v=c10decece8"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://apocryphics.dev/plates/048/">
+<link rel="icon" type="image/svg+xml" href="../../icon.svg"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400..900&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400..900&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=e88aea2779">
+<script>{let p;try{p=localStorage.getItem('apocryphics-plain')}catch(e){}if(p!=='0')document.documentElement.classList.add('plain')}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="mark" href="../../">Apocryphics</a><nav aria-label="Site"><a href="../../">Problems</a><a href="../../atlas/">Atlas</a><a href="../../all/">All 51</a><a href="../../tests/">Live tests</a><a href="../../submit/">Submit</a></nav><button class="plt" type="button" data-plain><span class="pon">Plain&nbsp;language on</span><span class="poff">Plain&nbsp;language off</span> <i></i></button><a class="cof" href="https://buymeacoffee.com/theoharper" aria-label="Buy me a coffee"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.500a4 4 0 0 1-4-4zM14 9.300h1.300a2 2 0 0 1 0 4H14M6.800 5.300c0-1.200 1-1.200 1-2.400M10.300 5.300c0-1.200 1-1.200 1-2.400"/></svg><span>Buy me a coffee</span></a></div></header>
+<details class="guide"><summary class="in"><b>?</b>How to use this site</summary><div class="in cols"><div><h2>On this page</h2><ol><li>Read the claim and what would refute it at the top of the page.</li><li>Read the page under it, which starts in plain language and is written for everybody.</li><li>Turn off plain language at the top for the full page, with the formulas, the tests and the sources.</li><li>Click the picture to see what this idea connects to in the atlas.</li><li>If you can settle the claim either way, use the button that sends a proof or a refutation.</li></ol></div><div><h2>The whole site</h2><ul><li><a href="../../">Problems</a> lists the 14 questions that are ready to be worked on.</li><li><a href="../../atlas/">Atlas</a> draws how the ideas connect.</li><li><a href="../../all/">All 51</a> lists every conjecture and what would refute it.</li><li><a href="../../tests/">Live tests</a> lets you try to break two of the claims.</li><li><a href="../../submit/">Submit</a> takes a proof, a refutation or a correction.</li><li><a href="../../one-plus-one/">One plus one</a> is the playful way in.</li></ul></div></div></details>
+<main>
+<div class="hd"><div class="in"><div><p class="kick">Conjecture 048</p><h1>Walls without places</h1><p class="meta"><span class="st D">Derived here</span><span>Combinatorics</span></p><p class="say">A written proof that nobody outside the project has reviewed. The count is possibly new.</p></div>
+<a class="sky" href="../../atlas/#walls-without-places" aria-label="See this idea in the atlas"><canvas data-node="234"></canvas><span>See it in the atlas</span></a></div></div>
+<div class="in pg"><div class="main"><div class="stm">Context directed swaps can sort n!(n + 1)/(2n) shuffles for odd n and n!(n² + 3n − 2)/(2n(n + 2)) for even n.</div><p class="pl">Some pond creatures keep their genes in scrambled order and sort them by swapping pieces. This page counts how many scrambles can be sorted, for every number of pieces.</p><section><h2>What would refute it</h2><p>One true count of sortable shuffles that differs from the formula, or an error in the proof.</p></section></div>
+<aside class="sd"><a class="btn o" href="../../submit/#c048">Send a proof or a refutation</a><p>If you settle it either way, you are named here if you wish, with the date and a link to your work.</p></aside></div>
+<div class="in doc technical"><details class="toc"><summary>On this page</summary><a href="#s-the-claim">The claim</a><a href="#s-the-same-count-in-genetics">The same count in genetics</a><a href="#s-what-it-bends">What it bends</a><a href="#s-why-the-rule-holds">Why the rule holds</a><a href="#s-why-the-chance-has-a-closed-form">Why the chance has a closed form</a><a href="#s-the-proof-statements">The proof, statements</a><a href="#s-the-proof-what-is-taken-from-others">The proof, what is taken from others</a><a href="#s-proof-of-theorem-1">Proof of Theorem 1</a><a href="#s-proof-of-theorem-2">Proof of Theorem 2</a><a href="#s-the-signed-count-for-each-n">The signed count for each n</a><a href="#s-every-order-at-once">Every order at once</a><a href="#s-a-near-match-that-was-followed-up">A near match that was followed up</a><a href="#s-the-dials">The dials</a><a href="#s-what-it-springs-back-to">What it springs back to</a><a href="#s-what-would-snap-it">What would snap it</a><a href="#s-ledger">Ledger</a><a href="#s-prior-work">Prior work</a><a href="#s-links-into-the-atlas">Links into the atlas</a></details><article class="tech" id="technical"><h2 class="ttl">The full page</h2>
+<p>The page grows out of the walls of <a href="../../plates/047/">047</a>. The rule for walls is published. The count that follows from it seems to answer a question that the mathematics of gene sorting had left open, as far as four rounds of searching can tell, so it is possibly new. The proof is written out below, its steps are checked by computer for small cases, and nobody outside the project has reviewed it.</p>
+<h2 id="s-the-claim">The claim</h2>
+<p>Take n walls, each of which erases a thing with d states completely. Let the thing visit them in two orders held side by side. Join two walls by a line when the two orders disagree about which of them comes first.</p>
+<p>A message gets through exactly when there is a set S of walls such that every wall is joined to an odd number of members of S. The part that gets through is then d to the power −r, where r is the rank of the table of lines in the arithmetic where 1 + 1 = 0.</p>
+<p>If the two orders are drawn at random, the chance that the walls open is</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>Chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>odd</td>
+<td>(1 − 1/n) / 2</td>
+</tr>
+<tr>
+<td>even</td>
+<td>(1 + 1/n) / 2 − 1/(n + 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>which is 1/2, 1/3, 11/24, 2/5, 11/24, 3/7, 37/80 and 4/9 for n from 2 to 9, and tends to one half.</p>
+<h2 id="s-the-same-count-in-genetics">The same count in genetics</h2>
+<p>Some single-celled creatures, the ciliates, keep one copy of their genes in scrambled order and cut and swap pieces to put them right. The mathematics of this uses a move called a context directed swap, and asks which shuffles the move can sort. A shuffle can be sorted exactly when the outside and its neighbour on one of two rings lie in different cycles of the step f defined below, which is the condition for the walls to block. So the shuffles that the move can sort are the pairs of orders that nothing gets through. That link was published by Wilson and Chiribella, as Corollary 3 of <a href="https://arxiv.org/abs/2003.08224">2003.08224</a>.</p>
+<p>The number of sortable shuffles of n things is therefore</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>odd</td>
+<td>n! (n + 1) / (2n)</td>
+</tr>
+<tr>
+<td>even</td>
+<td>n! (n² + 3n − 2) / (2n(n + 2))</td>
+</tr>
+</tbody>
+</table></div>
+<p>These equal all 14 terms listed in the OEIS as <a href="https://oeis.org/A249165">A249165</a>, up to 45924278400. The odd line is a conjecture of Holmes and Plummer, printed in 2014 as Conjecture 8.1 of <a href="https://arxiv.org/abs/1410.2353">1410.2353</a>, which says it knows of no conjecture for even n. Matt Wilson suggested the same odd formula in a <a href="https://www.cs.ox.ac.uk/people/bob.coecke/MattWilson.pdf">2019 dissertation</a> at University College London, with a fit up to n = 11. A 2019 paper (<a href="https://arxiv.org/abs/1904.03287">1904.03287</a>) says that no closed formula is known.</p>
+<p>When the things can also be turned over, the OEIS entry <a href="https://oeis.org/A260506">A260506</a> expects that a third of all arrangements can be sorted. The proof below covers the third. The page also gives an exact sum for every n and continues the list past its seven known terms with 3628960, 64992960 and 1294396800.</p>
+<h2 id="s-what-it-bends">What it bends</h2>
+<p>It bends the sentence that a perfect barrier blocks. A definite place is enough to make a barrier block. Some pairs of orders block even when no barrier has a definite place, and the rule says which.</p>
+<h2 id="s-why-the-rule-holds">Why the rule holds</h2>
+<p>A complete wall is an even mix of the d² moves of a two-letter alphabet, X and Z, in which moves commute up to a phase. Write the two orders as two products of the same moves. The products differ only by the phases of the pairs of walls on which the orders disagree. Averaging over the Z letters of all walls leaves only those choices of X letters that every wall sees an even number of times through its lines. If the total of some such choice acts on the message, the average cancels and nothing passes. If none does, every choice counts the same, and there are d to the power −r of them left as a share.</p>
+<p>The cancelling fails to happen exactly when the row of ones lies in the span of the table, which is the statement about S. For d above 2 the same holds with signs on the lines. A second argument, by following index lines, gives the same answer without reference to d. <code style="overflow-wrap:anywhere">walls_rule.py</code> compared both with a direct sum over every hidden move for 148 random pairs of orders with d = 2 and 3, and found no disagreement.</p>
+<p>The puzzle is a relative of the electronic game Lights Out, in which pressing a lamp changes its neighbours and the player wants to change every lamp once.</p>
+<p>One case settles <a href="../../plates/047/">047</a>. A wall with a definite place is joined to nothing, so no set S can serve it, and nothing passes.</p>
+<h2 id="s-why-the-chance-has-a-closed-form">Why the chance has a closed form</h2>
+<p>Put the outside at both ends of each order and close each order into a ring of N = n + 1 beads, the outside and the n walls. Let A step round the first ring and B round the second. Following the index line shows that the message gets through exactly when the outside and the first wall after it lie in the same cycle of f, where f steps back round the first ring and forward round the second.</p>
+<p>Let t swap those two beads. Multiplying by t cuts a cycle in two when the beads share it and joins two cycles when they do not. So the chance of passing is one half plus half the difference between the average number of cycles of f with t and of f without it.</p>
+<p>Both averages are over a random ring B. The first multiplies B by a ring that leaves one bead out, and the second multiplies B by a full ring. The hook characters of the symmetric group give</p>
+<ul>
+<li>with t, H − (−1)^N / (N(N − 1)), where H is 1 + 1/2 + ... + 1/N</li>
+<li>without t, H + the sum over k from 1 to N − 1 of (−1)^(k−1) / (k C(N, k))</li>
+</ul>
+<p>The last sum equals (1 + (−1)^n)/(n + 2) − (−1)^n/(n + 1), by the known sum of alternating reciprocals of binomials. Putting these together gives the two lines of the table. The closed form agreed with complete counts for n from 2 to 9, with the character sum in exact fractions for n from 2 to 300, and with random samples at n = 15, 40 and 101.</p>
+<h2 id="s-the-proof-statements">The proof, statements</h2>
+<p><strong>Theorem 1.</strong> The number of permutations of 1, ..., n that context directed swaps (cds) can sort is</p>
+<ul>
+<li>n! (n + 1) / (2n) for odd n</li>
+<li>n! (n² + 3n − 2) / (2n(n + 2)) for even n</li>
+</ul>
+<p>For n = 2k + 1 the first line is (k + 1)(2k)!, which is Conjecture 8.1 of Adamyk, Holmes, Mayfield, Moritz, Scheepers, Tenner and Wauck (<a href="https://arxiv.org/abs/1410.2353">1410.2353</a>), credited there to Holmes and Plummer. That paper says it knows of no conjecture for even n.</p>
+<p><strong>Theorem 2.</strong> The share of signed permutations of length n that cds and context directed reversals (cdr) can sort to the identity tends to 1/3. It differs from 1/3 by at most (1/2 + H + H²/4)/n, where H = 1 + 1/2 + ... + 1/n. The entry <a href="https://oeis.org/A260506">A260506</a> in the OEIS gives the third as an expectation without proof.</p>
+<h2 id="s-the-proof-what-is-taken-from-others">The proof, what is taken from others</h2>
+<ul>
+<li>Theorem 2.18 of 1410.2353. Put X = (0 1 ... n) and Y = (aₙ ... a₂ a₁ 0) for the permutation a₁ a₂ ... aₙ, and let C = YX, with the right factor acting first. The permutation is cds-sortable exactly when 0 and n lie in different cycles of C.</li>
+<li>The signed form of that statement, as given in A260506. A signed permutation is sortable exactly when 0 and n lie in different cycles of its reality and desire graph. The entry states this in a comment, and the paper, as we read it, proves the rule for unsigned permutations only. A separate program that makes the moves themselves agrees with it for n from 1 to 6. Theorem 2 rests on it.</li>
+<li>Frobenius's formula for products of conjugacy classes, and the hook formulas for characters and for s_λ(1ˣ).</li>
+</ul>
+<h2 id="s-proof-of-theorem-1">Proof of Theorem 1</h2>
+<p>Let N = n + 1. As the permutation runs over all n! choices, Y runs once over every N-cycle.</p>
+<p><strong>Splitting.</strong> Let t swap 0 and n. Multiplying C by t cuts a cycle in two when 0 and n share it, and joins two cycles when they do not. With c for the number of cycles, c(Ct) − c(C) is +1 when they share and −1 when they do not. So</p>
+<p>P(0 and n share a cycle) = 1/2 + (E c(YXt) − E c(YX)) / 2.</p>
+<p>X is an N-cycle. Xt sends 0 to 0 and is an (N − 1)-cycle on the rest.</p>
+<p><strong>The averages.</strong> For a fixed σ and a uniform N-cycle Y,</p>
+<p>E xᶜ⁽ʸσ⁾ = Σ_λ s_λ(1ˣ) χ^λ(N-cycle) χ^λ(σ) / χ^λ(1).</p>
+<p>The character at an N-cycle is zero unless λ is a hook (N − j, 1ʲ), where it is (−1)ʲ, and χ^λ(1) = C(N − 1, j). Differentiating s_λ(1ˣ) at x = 1 by the content formula gives H_N for j = 0 and (−1)^(j−1) (N − j)/(N j) for j from 1 to N − 1.</p>
+<ul>
+<li>For σ an N-cycle, χ^λ(σ) = (−1)ʲ. Since N C(N − 1, j) = (N − j) C(N, j), the average is H_N + S, with S = Σ_{j=1}^{N−1} (−1)^(j−1) / (j C(N, j)).</li>
+<li>For σ of type (N − 1, 1), the branching rule gives 1 for j = 0, then (−1)ʲ + (−1)^(j−1) = 0 for 1 ≤ j ≤ N − 2, then (−1)ᴺ for j = N − 1. The average is H_N − (−1)ᴺ/(N(N − 1)).</li>
+</ul>
+<p><strong>The sum.</strong> j C(N, j) = N C(n, j − 1), so S = (1/N) Σ_{i=0}^{n−1} (−1)ⁱ / C(n, i). From 1/C(n, i) = (n + 1) ∫₀¹ uⁱ(1 − u)^(n−i) du and a geometric sum, Σ_{i=0}^{n} (−1)ⁱ/C(n, i) = (1 + (−1)ⁿ)(n + 1)/(n + 2). Taking away the term i = n,</p>
+<p>S = (1 + (−1)ⁿ)/(n + 2) − (−1)ⁿ/(n + 1).</p>
+<p><strong>Together.</strong> P(share) = 1/2 + ½[(−1)ⁿ/(n(n + 1)) − S] = 1/2 + (−1)ⁿ/(2n) − (1 + (−1)ⁿ)/(2(n + 2)).</p>
+<p>The share of sortable permutations is one minus this, which is 1/2 + 1/(2n) for odd n and 1/2 − 1/(2n) + 1/(n + 2) for even n. Multiplying by n! gives the theorem. For n = 1 the only permutation is sorted and the formula gives 1. ∎</p>
+<p>The full-ring average is Theorem 4 of Bóna and Flynn (<a href="https://arxiv.org/abs/0811.0740">0811.0740</a>), and the other is a special case of known results on products of cycles. The step that seems not to have been noticed is that their difference answers the sorting question.</p>
+<h2 id="s-proof-of-theorem-2">Proof of Theorem 2</h2>
+<p>Give each number i the two ends 2i − 1 and 2i, and give the outside the ends 2n + 1 and 0. A signed permutation joins the N = n + 1 pieces into one ring by N joins, and a uniform signed permutation gives a uniform ring. The desire lines pair 2i with 2i + 1. Start at 0, cross its join, then cross a desire line, and repeat. The three ends 1, 2n and 2n + 1 are the marked ends. If the walk meets 1 first, it returns to 0 without passing n, and the permutation is sortable. If it meets 2n or 2n + 1 first, 0 and n share a cycle.</p>
+<p>Expose the joins only as the walk needs them. With N − k + 1 pieces left before step k, the walk stands at an end e whose piece has the other end m(e). The partner of e is uniform over the free ends other than e and m(e), because every such choice leaves the same number of ways to finish. There are M_k = 2(N − k) of them. Each marked end is met at step k with chance 1/M_k, unless it is m(e), when the chance is 0. So any two of the three marked ends differ in their total chance by at most</p>
+<p>Σ_k P(the walk reaches step k and m(e) is marked) / M_k.</p>
+<p><strong>Surviving.</strong> At least two marked ends are open at every step, so the walk survives step j with chance at most 1 − 1/(N − j), and reaches step k with chance at most (N − k)/(N − 1). At step N − 1 it must stop.</p>
+<p><strong>The first step.</strong> Here m(0) = 2n + 1 is marked, which costs 1/(2(N − 1)).</p>
+<p><strong>Later steps.</strong> Suppose at step k − 1 the walk stood at e with m = m(e) and met y, whose piece had other end m(y). Now m and m(y) belong to one piece, and the walk stands at y', the desire partner of y. For m(y') to be a marked end T, one of these must hold.</p>
+<ol>
+<li>y' lies in another piece whose other end is T. Each T allows one y, so at most three.</li>
+<li>y' = m, which allows one y.</li>
+<li>y' = m(y), so that the two ends of the piece of y are desire partners. Call such a piece bad. Each allows two y.</li>
+</ol>
+<p>Cases 1 and 2 have chance at most 4/M_{k−1}. No piece is bad at the start, and a step makes a bad piece only when m and m(y) are desire partners, which is one y out of M_j. The chance that the walk makes a bad piece at step j and then reaches step k − 1 is at most (N − j)/(N − 1) · 1/(2(N − j)) · (N − k + 1)/(N − j − 1). Summed over j, the expected number of bad pieces on walks that reach step k − 1 is at most (N − k + 1) H/(2(N − 1)). Hence</p>
+<p>P(reach step k and m(e) marked) ≤ (2 + H/2)/(N − 1).</p>
+<p>Dividing by M_k = 2(N − k) and summing over k from 2 to N − 1 adds at most (H + H²/4)/(N − 1). With the first step, any two of the three chances differ by at most (1/2 + H + H²/4)/n. They add to one, so each is within that distance of 1/3. ∎</p>
+<h2 id="s-the-signed-count-for-each-n">The signed count for each n</h2>
+<p>The count is also an exact finite sum. The two rings (joins and desire lines, joins and pieces) are pairings, and zonal polynomials play the part that characters play above. Let D be the average number of rings when Y meets a full ring, minus the average when it meets a full ring with one piece left out. Of the three ways to rejoin the four ends 0, 1, 2n and 2n + 1, two give a full ring and one leaves a piece out, so the share of sortable signed permutations is (1 + D)/3. <code style="overflow-wrap:anywhere">signed.py</code> computes it and gives</p>
+<p>1, 3, 18, 140, 1384, 16428, 228248, 3628960, 64992960, 1294396800, 28376405760, 678983477760, ...</p>
+<p>The first seven are the terms in A260506. The rest continue it.</p>
+<p>With S(n) = D(n) + D(n + 1), the numbers satisfy</p>
+<p>n(n + 1)(n + 3) S(n) + (6n² + 47n + 63)/2 = 4(n + 2)(n + 3)(n + 5) S(n + 2).</p>
+<p>This recurrence was found by fitting the values up to n = 71 and holds exactly for every n up to 147. It is not proved.</p>
+<h2 id="s-every-order-at-once">Every order at once</h2>
+<p>With all n! orders side by side and d = 2, two opposite messages can be told apart to 0.2500, 0.3333, 0.3816, 0.4099 and 0.4278 for n from 2 to 6. A circle of orders gives (1 − 1/n)/2, which is 0.4167 at n = 6. No closed form for every order was found, and whether it tends to one half is open.</p>
+<h2 id="s-a-near-match-that-was-followed-up">A near match that was followed up</h2>
+<p>For odd n the chance for two random orders equals the number for the circle in <a href="../../plates/047/">047</a>. By the project's rule that was investigated. For each order, the script counted how many of its n rotations open the walls. The count is not the same from order to order. At n = 5 it is 0, 2, 3 or 4, and only its average is (n − 1)/2. So no rotation argument links the two numbers one by one. The match is still being investigated and no common cause is known.</p>
+<h2 id="s-the-dials">The dials</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Turned how far</th>
+<th>What is still unturned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of walls</td>
+<td>9 by counting, all n by proof</td>
+<td></td>
+</tr>
+<tr>
+<td>States of the thing</td>
+<td>2 and 3 by computer, all d by the line argument</td>
+<td>things without a whole number of states, as in <a href="../../plates/005/">005</a></td>
+</tr>
+<tr>
+<td>How much a wall erases</td>
+<td>completely</td>
+<td>partly</td>
+</tr>
+<tr>
+<td>How many orders side by side</td>
+<td>2, a circle, all</td>
+<td>the best choice of a given number of orders</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s-what-it-springs-back-to">What it springs back to</h2>
+<p>If the two orders agree, there are no lines and nothing passes, which is ordinary life.</p>
+<h2 id="s-what-would-snap-it">What would snap it</h2>
+<p>A pair of orders whose directly computed share differs from the rule would kill it. A shuffle count beyond the published 14 that differs from the formula would do the same for the count. So would an error in the use of the characters.</p>
+<h2 id="s-ledger">Ledger</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Test</th>
+<th>Result</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-26</td>
+<td>Rule against direct sum, 148 pairs, d = 2 and 3</td>
+<td>survived, no disagreement</td>
+<td><code style="overflow-wrap:anywhere">walls_rule.py</code></td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>Closed form against complete counts, n = 2 to 9</td>
+<td>survived, exact</td>
+<td><code style="overflow-wrap:anywhere">closed_form.py</code></td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>Closed form against the 14 published counts of sortable shuffles</td>
+<td>survived, all equal</td>
+<td><code style="overflow-wrap:anywhere">cds_check.py</code>, A249165</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>Sortable shuffles and blocked orders, compared one by one, n = 2 to 6</td>
+<td>survived, the same sets</td>
+<td><code style="overflow-wrap:anywhere">sets_check.py</code></td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>Signed sum against the 7 published counts</td>
+<td>survived, all equal, after two mistakes in the script were found by this comparison</td>
+<td><code style="overflow-wrap:anywhere">signed.py</code>, A260506</td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>Every step of the proof by itself, n = 2 to 8</td>
+<td>survived</td>
+<td><code style="overflow-wrap:anywhere">proof_check.py</code></td>
+</tr>
+<tr>
+<td>2026-12-27</td>
+<td>Both counts made again by a separate program, unsigned to n = 9 and signed by making the moves to n = 6</td>
+<td>survived, all equal</td>
+<td><code style="overflow-wrap:anywhere">count_check.py</code></td>
+</tr>
+<tr>
+<td>2026-12-26</td>
+<td>The rule for walls as new</td>
+<td>died, it is Wilson and Chiribella's</td>
+<td>Prior work</td>
+</tr>
+<tr>
+<td>2026-12-27</td>
+<td>The link between walls and sorting as new</td>
+<td>died, it is Wilson and Chiribella's</td>
+<td>Prior work</td>
+</tr>
+</tbody>
+</table></div>
+<p>The closed form was guessed from the counts for n up to 8, then proved, then checked at n = 9. No prediction was written before the counts.</p>
+<h2 id="s-prior-work">Prior work</h2>
+<p>Four rounds of searching on 2026-12-26 and 2026-12-27.</p>
+<ul>
+<li>Sazim, Sedlak, Singh and Pati treat n complete walls in many orders (<a href="https://arxiv.org/abs/2004.14339">2004.14339</a>). They work out the cross terms by type, and a reading of the paper through a web tool found no general rule and no chance for random orders. Their finding that the terms within a circle are always 1/d² agrees with the rule here.</li>
+<li>Chiribella, Wilson and Chau treat the circle (<a href="https://arxiv.org/abs/2005.00618">2005.00618</a>).</li>
+<li>
+<p>The chance that two marked elements share a cycle of a product of two random n-cycles is a known problem of Stanley's, taken further by Bernardi, Du, Morales and Stanley (<a href="https://arxiv.org/abs/1202.6471">1202.6471</a>). The chance here is for an element and its neighbour in one of the rings, which is a different pair, and it may already be in that literature.</p>
+</li>
+<li>
+<p>Wilson and Chiribella prove for general orders that the message passes or not according to whether two marks share a cycle, and that the share is set by the number of cycles (<a href="https://arxiv.org/abs/2003.08224">2003.08224</a>). The rule above is theirs in other words, and their Corollary 3 already states it through sorting by context directed swaps. The form with S and r is a rewording, and Brown and others use the same arithmetic for sorting graphs (<a href="https://arxiv.org/abs/1904.03287">1904.03287</a>).</p>
+</li>
+<li>Gaetz and others count shuffles by the size of what blocks the sorting (<a href="https://arxiv.org/abs/1811.11937">1811.11937</a>). They give no count for the sortable ones.</li>
+<li>Bóna and Pittel (<a href="https://arxiv.org/abs/1601.00319">1601.00319</a>) and a paper of December 2026 (<a href="https://arxiv.org/abs/2612.04448">2612.04448</a>) treat marked elements in products of random cycles, and neither treats an element and its neighbour in one ring. The average number of cycles for two full rings is Theorem 4 of Bóna and Flynn (<a href="https://arxiv.org/abs/0811.0740">0811.0740</a>).</li>
+<li>Holden Mui finds the chance that the elements 1 to k share a cycle (<a href="https://arxiv.org/abs/2409.01415">2409.01415</a>), which is not an element and its neighbour in one ring, and does not mention this kind of sorting.</li>
+<li>Matt Wilson's <a href="https://www.cs.ox.ac.uk/people/bob.coecke/MattWilson.pdf">2019 dissertation</a> suggests N!/2 + (N − 1)!/2 for odd N, which is the odd formula above, and gives nothing for even N.</li>
+</ul>
+<p>What may be new is the proof of the odd formula, the formula and the proof for even n, the proof of the third for the signed case, and the later signed terms. The proof is short and uses standard tools, so a specialist may already know it. These papers were read through a web tool that can miss passages. A combinatorialist should be asked before anyone calls the count new.</p>
+<h2 id="s-links-into-the-atlas">Links into the atlas</h2>
+<p>Ways applied to ways of <a href="../../plates/047/">047</a>, Exponents of a sum.</p>
+</article></div>
+<div class="in doc plainly-wrap"><article class="plainly" id="plain"><h2 class="ttl">In plain words</h2>
+<p>This page explains conjecture 048 for readers without a technical background.</p>
+<h2>A picture from ordinary life</h2>
+<p>A letter has to visit a row of offices, and every office shreds what it receives and sends on a blank sheet. In quantum physics the letter can visit the offices in two different orders at the same time. Sometimes part of the letter survives, and sometimes nothing does.</p>
+<h2>The question</h2>
+<p>This page asks exactly which pairs of orders let the letter through.</p>
+<h2>What was found</h2>
+<p>Draw a dot for every office. Join two dots when the two orders disagree about which of the two offices comes first. The letter gets through when a group of dots can be picked so that every dot on the page is joined to an odd number of dots in the group. If no such group exists, nothing gets through. The rule is close to an old electronic game in which a player presses lamps and tries to change every lamp once.</p>
+<p>An office that both orders visit at the same point relative to all the others has no lines at all. No group can serve it, and so one such office is enough to stop the letter.</p>
+<p>The page also asks what happens when the two orders are shuffled at random. For three offices the letter gets through one time in three, for five offices two times in five, and for seven offices three times in seven. As the offices grow in number the chance settles at one half. A short formula covers every number, and the page gives a proof.</p>
+<p>The same count turns out to matter for something alive. Certain pond creatures store their genes in scrambled order and must sort them by swapping pieces. Mathematicians have asked how many of all possible scrambles that kind of swap can sort. The scrambles that can be sorted are exactly the pairs of orders that the letter cannot get through, as Matt Wilson and Giulio Chiribella had published in 2020. In 2014 two people guessed a formula for odd numbers of pieces, and nobody seems to have proved it or to have had a formula for even numbers. The formula on the technical page covers both, and it matches all fourteen counts that others had worked out by computer.</p>
+<p>If pieces can also be put in upside down, the share that can be sorted settles at one third. That had been expected, and the technical page gives a proof.</p>
+<h2>How sure anyone can be</h2>
+<p>The rule and the formula are proved on the technical page and agree with a direct computer count. Nobody outside the project has checked the proof. The rule for offices was in the same paper of 2020. The count of scrambles was still listed as unknown in the papers that were found, but the search may have missed one, and a mathematician who studies shuffles should be asked.</p>
+<h2>What would prove it wrong</h2>
+<p>One pair of orders for which the direct calculation disagrees with the dots would be enough.</p>
+<h2>Why it might matter</h2>
+<p>One office with a definite place is enough to stop the letter. Some pairs of orders stop it even when no office has a definite place, and the rule says which. A question about blocked messages and a question about scrambled genes turn out to be one question, so an answer to either answers both.</p>
+</article></div>
+<div class="in nx"><a href="../../plates/047/">Conjecture 047, Ways applied to ways</a><a href="../../plates/049/">Conjecture 049, Two speed limits side by side</a></div>
+</main>
+<footer class="foot"><div class="in"><a class="cof" href="https://buymeacoffee.com/theoharper" aria-label="Buy me a coffee"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h10.5v4.5a4 4 0 0 1-4 4H7.500a4 4 0 0 1-4-4zM14 9.300h1.300a2 2 0 0 1 0 4H14M6.800 5.300c0-1.200 1-1.200 1-2.400M10.300 5.300c0-1.200 1-1.200 1-2.400"/></svg><span>Buy me a coffee</span></a><nav aria-label="Pages"><a href="../../">Problems</a><a href="../../atlas/">Atlas</a><a href="../../all/">All 51</a><a href="../../tests/">Live tests</a><a href="../../submit/">Submit</a><a href="../../one-plus-one/">One plus one</a></nav><p>Apocryphics is by Theo Harper. Nobody outside the project has reviewed this page. © 2026 Theo Harper. All rights reserved. Free to read, share and use with credit for anything non-commercial. Selling it, or using it in anything that makes money, needs express written consent from Theo Harper.</p></div></footer>
+<script src="../../assets/site.js?v=7bba794568" defer></script>
+<script src="../../assets/atlas-data.js?v=72db279f95" defer></script>
+<script src="../../assets/atlas.js?v=7af4913abb" defer></script>
+</body>
+</html>
