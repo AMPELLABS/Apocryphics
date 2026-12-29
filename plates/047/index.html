@@ -58,11 +58,17 @@
 <td>noise</td>
 <td>forgetting again, so here one and one is one</td>
 </tr>
+<tr>
+<td>2026-12-27</td>
+<td>Orders of up to five walls in which no wall has a place</td>
+<td>some block, 1 of 3 for three walls, 3 of 14 for four and 29 of 77 for five</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/unplaced_walls.py"><code style="overflow-wrap:anywhere">unplaced_walls.py</code></a></td>
+</tr>
 </tbody>
 </table></div>
 <p>Four of the nine cells are kinds of buttons that the machines of <a href="../../plates/046/">046</a>, <a href="../../plates/050/">050</a> and <a href="../../plates/051/">051</a> did not have. They are braids, both orders side by side, a wall beside no wall, and the question of whether forgetting comes first. The last two were named and not computed. Two cells give nothing new, which are forgetting the order and forgetting twice.</p>
 <h2 id="s-both-orders-side-by-side">Both orders side by side</h2>
-<p><code style="overflow-wrap:anywhere">ways.py</code> part 1 compares two questions about a pair of dials. The question of <a href="../../plates/050/">050</a> reads the thing after one order and after the other. The new question runs both orders side by side in one run and reads whether the two agree.</p>
+<p><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/ways.py"><code style="overflow-wrap:anywhere">ways.py</code></a> part 1 compares two questions about a pair of dials. The question of <a href="../../plates/050/">050</a> reads the thing after one order and after the other. The new question runs both orders side by side in one run and reads whether the two agree.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -152,7 +158,7 @@
 </tbody>
 </table></div>
 <p>The numbers say how well two opposite messages can be told apart, from 0 to 1. The zero for eight walls in the first two rows follows from the argument below.</p>
-<p>The rule behind the zeros is short. If one wall has a definite place, everything that went before it is erased from the thing there. What is left could only travel in the record of the orders. The other walls treat every direction alike, so turning the message changes nothing in that record, and the record carries nothing. A single wall with a definite place is therefore enough to block, and some arrangements of walls without places are not, however many walls there are. Others still block. Three walls in the order 1, 2, 3 beside the order 3, 2, 1 have no placed wall, and nothing gets through them. Conjecture <a href="../../plates/048/">048</a> says which arrangements block.</p>
+<p>The rule behind the zeros is short. If one wall has a definite place, everything that went before it is erased from the thing there. What is left could only travel in the record of the orders. The other walls treat every direction alike, so turning the message changes nothing in that record, and the record carries nothing. A single wall with a definite place is therefore enough to block, and some arrangements of walls without places are not, however many walls there are. Others still block. Three walls in the order 1, 2, 3 beside the order 3, 2, 1 have no placed wall, and nothing gets through them (<a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/unplaced_walls.py"><code style="overflow-wrap:anywhere">unplaced_walls.py</code></a>). Conjecture <a href="../../plates/048/">048</a> says which arrangements block.</p>
 <p>On the circle the number is exactly (1 − 1/n)/2 for n walls. Two different starting points on the circle always disagree by a quarter, and the eigenvalues of that table give the formula. More walls let more through. Chiribella, Wilson and Chau studied the circle in 2021.</p>
 <h2 id="s-swaps-that-remember">Swaps that remember</h2>
 <p>In <a href="../../plates/051/">051</a> things with no inner states made no dials at any number. That was for swaps that forget which way round they went. On a flat sheet a swap can remember, and then the featureless things do make dials. Part 3 counts the continuous moves that the swaps come as near to as anybody likes.</p>
@@ -255,6 +261,7 @@
 <h2 id="s-what-died-and-what-casts-the-shadow">What died, and what casts the shadow</h2>
 <p>The guess that depth is needed for more walls died, and its shadow is cast by width. Two cells of the table are nothing new. Forgetting the order returns the old average, and forgetting twice is forgetting once. They point at something true, which is that forgetting is the way that closes, while order and beside are the ways that open.</p>
 <h2 id="s-ledger">Ledger</h2>
+<p>The scripts named here and their printouts are <a href="https://github.com/AMPELLABS/Apocryphics/tree/main/scripts/047">on GitHub</a>, so anyone can run them again.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -269,25 +276,25 @@
 <td>2026-12-26</td>
 <td>Both orders at once on pairs whose orders agree</td>
 <td>survived, 240 of 240 against 0, false calls 1 in 2000</td>
-<td><code style="overflow-wrap:anywhere">ways.py</code> part 1</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/ways.py"><code style="overflow-wrap:anywhere">ways.py</code></a> part 1</td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Messages behind walls with and without places</td>
 <td>survived, 0 with any fixed place in the cases run</td>
-<td><code style="overflow-wrap:anywhere">ways.py</code> part 2, <code style="overflow-wrap:anywhere">walls.py</code></td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/ways.py"><code style="overflow-wrap:anywhere">ways.py</code></a> part 2, <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/walls.py"><code style="overflow-wrap:anywhere">walls.py</code></a></td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Dials from things with no inner states</td>
 <td>survived at levels 3, 5 and 8, none at 1, 2 and 4</td>
-<td><code style="overflow-wrap:anywhere">ways.py</code> part 3</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/ways.py"><code style="overflow-wrap:anywhere">ways.py</code></a> part 3</td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Forget applied to forget and to order</td>
 <td>nothing new</td>
-<td><code style="overflow-wrap:anywhere">ways.py</code> part 4</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/047/ways.py"><code style="overflow-wrap:anywhere">ways.py</code></a> part 4</td>
 </tr>
 <tr>
 <td>2026-12-26</td>

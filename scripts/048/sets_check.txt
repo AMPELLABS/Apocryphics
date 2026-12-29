@@ -1,0 +1,5 @@
+2 1 1 same set True inverse True
+3 4 4 same set True inverse True
+4 13 13 same set True inverse True
+5 72 72 same set True inverse True
+6 390 390 same set True inverse True

@@ -1,0 +1,28 @@
+PART 1  beside applied to order. 4000 readings per setting, 120 worlds each (1000 for fakes)
+  two turns                            order test sees a gap in  118, both orders at once in  114, of 120
+  two noises, axes at right angles     order test sees a gap in    0, both orders at once in  120, of 120
+  a turn and an even noise             order test sees a gap in    0, both orders at once in  120, of 120
+  fake: same axis, noise and noise     order test sees a gap in    2, both orders at once in    1, of 1000
+  fake: same axis, turn and noise      order test sees a gap in    3, both orders at once in    0, of 1000
+
+PART 2  walls. Each wall erases a two-state thing completely. n walls, one use of each. What still depends on what was sent in
+  one after another                   1 walls: 1 (0.0000)  2 walls: 1 (0.0000)  3 walls: 1 (0.0000)  4 walls: 1 (0.0000)  
+  two orders of two, the rest fixed   1 walls: 1 (0.0000)  2 walls: 4 (0.2500)  3 walls: 1 (0.0000)  4 walls: 1 (0.0000)  
+  nested, each wall first or last     1 walls: 1 (0.0000)  2 walls: 4 (0.2500)  3 walls: 4 (0.2500)  4 walls: 4 (0.2500)  
+  every order                         1 walls: 1 (0.0000)  2 walls: 4 (0.2500)  3 walls: 4 (0.3333)  4 walls: 4 (0.3816)  
+  first number: independent answers, 1 means nothing came through. in brackets: how well two opposite messages can be told apart, 0 to 1
+
+PART 3  order applied to beside. Things with NO inner states, on a flat sheet where a swap remembers its direction
+   level  size of the thing     2 things    3 things    4 things    5 things    6 things
+       1             1.0000            0           0           0           0           0
+       2             1.4142            0           0           0           0           0
+       3             1.6180            0           3          11          32          87
+       4             1.7321            0           0           0           0           0
+       5             1.8019            0           3          11          39         128
+       8             1.9021            0           0           8          39         128
+   ordinary swaps of things with no inner states make 0 at every number (051)
+
+PART 4  forget
+  sharpness of a thing before 1.0000, after a partial swap with a neighbour that is then forgotten 0.8156
+  forgetting twice against forgetting once, difference 0.0e+00
+  forgetting which order was used (a coin picks it), then reading: gap between coin and no coin for two walls 0.0e+00

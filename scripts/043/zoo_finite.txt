@@ -1,0 +1,79 @@
+A1. A mirror and nothing else: random real polynomials with a_j = a_(N-j), Gaussian coefficients
+   degree  20: LINE  58.5%  ARM  10.6%  OPEN  30.9%     (1/sqrt 3 = 57.7%)
+   degree  40: LINE  59.3%  ARM   6.2%  OPEN  34.5%     (1/sqrt 3 = 57.7%)
+   degree  80: LINE  58.0%  ARM   3.9%  OPEN  38.1%     (1/sqrt 3 = 57.7%)
+
+A2. Lossless: characteristic polynomial of a random unitary matrix, and the same matrix with a leak
+   leak of 0.00 through one channel: LINE 100.0%  ARM   0.0%  OPEN   0.0%   farthest from the circle 0.000   (the leak also removes the mirror)
+   leak of 0.01 through one channel: LINE   0.3%  ARM   0.0%  OPEN  99.7%   farthest from the circle 0.002   (the leak also removes the mirror)
+   leak of 0.10 through one channel: LINE   0.0%  ARM   0.0%  OPEN 100.0%   farthest from the circle 0.025   (the leak also removes the mirror)
+
+A3. A mirror kept exactly, the sign dialled: eigenvalues of J H, H symmetric 20 x 20, mirror mu -> -mu, line Re mu = 0
+    H = (1 - th) I + th S, S a random symmetric matrix of unit norm.  H has a definite sign until th passes 1/2.
+   th = 0.00: H definite in 100.0% of draws   LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   th = 0.30: H definite in 100.0% of draws   LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   th = 0.45: H definite in 100.0% of draws   LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   th = 0.50: H definite in  75.0% of draws   LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   th = 0.55: H definite in  11.5% of draws   LINE  86.0%  ARM  10.4%  OPEN   3.5%
+   th = 0.60: H definite in   0.0% of draws   LINE  72.8%  ARM  13.6%  OPEN  13.6%
+   th = 0.70: H definite in   0.0% of draws   LINE  51.6%  ARM  16.9%  OPEN  31.5%
+   th = 0.85: H definite in   0.0% of draws   LINE  25.1%  ARM  18.4%  OPEN  56.5%
+   th = 1.00: H definite in   0.0% of draws   LINE  10.2%  ARM  19.2%  OPEN  70.5%
+
+A4. Ihara zeta of 4-regular graphs on 120 points (q = 3): mirror u -> 1/(3u), circle |u| = 1/sqrt 3
+    Two random halves of 60 points joined by 2b cross edges.  Zeros come from q u^2 - lam u + 1 = 0 for each eigenvalue lam.
+   2b =  2 cross edges          second eigenvalue 3.965  relaxation time 1/(1-lam2/4) =   115.3   off-line pairs: mean 1.07, none in   0% of graphs   LINE  99.1%  ARM   0.9%  OPEN   0.0%
+   2b =  4 cross edges          second eigenvalue 3.931  relaxation time 1/(1-lam2/4) =    57.7   off-line pairs: mean 1.12, none in   0% of graphs   LINE  99.1%  ARM   0.9%  OPEN   0.0%
+   2b =  8 cross edges          second eigenvalue 3.865  relaxation time 1/(1-lam2/4) =    29.7   off-line pairs: mean 1.07, none in   0% of graphs   LINE  99.1%  ARM   0.9%  OPEN   0.0%
+   2b = 16 cross edges          second eigenvalue 3.732  relaxation time 1/(1-lam2/4) =    14.9   off-line pairs: mean 1.15, none in   0% of graphs   LINE  99.0%  ARM   1.0%  OPEN   0.0%
+   2b = 32 cross edges          second eigenvalue 3.532  relaxation time 1/(1-lam2/4) =     8.5   off-line pairs: mean 1.05, none in   8% of graphs   LINE  99.1%  ARM   0.9%  OPEN   0.0%
+   2b = 60 cross edges          second eigenvalue 3.382  relaxation time 1/(1-lam2/4) =     6.5   off-line pairs: mean 0.15, none in  85% of graphs   LINE  99.9%  ARM   0.1%  OPEN   0.0%
+   no halves, fully random      second eigenvalue 3.372  relaxation time 1/(1-lam2/4) =     6.4   off-line pairs: mean 0.10, none in  90% of graphs   LINE  99.9%  ARM   0.1%  OPEN   0.0%
+   ring with second neighbours  second eigenvalue 3.986  relaxation time 1/(1-lam2/4) =   292.0   off-line pairs: mean 12.00, none in   0% of graphs   LINE  89.9%  ARM  10.1%  OPEN   0.0%
+   10 x 12 grid on a torus      second eigenvalue 3.732  relaxation time 1/(1-lam2/4) =    14.9   off-line pairs: mean 8.00, none in   0% of graphs   LINE  93.2%  ARM   6.8%  OPEN   0.0%
+
+A5. Lee and Yang: ten Ising spins, every pair coupled with strength +-1/sqrt 10, a fraction p of couplings negative
+    Polynomial in z = exp(-2h); mirror z -> 1/z; circle |z| = 1.
+   p = 0.00: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   p = 0.05: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   p = 0.10: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   p = 0.20: LINE  91.7%  ARM   4.3%  OPEN   4.0%
+   p = 0.30: LINE  67.0%  ARM  11.0%  OPEN  22.0%
+   p = 0.50: LINE  28.0%  ARM  27.3%  OPEN  44.7%
+   p = 0.70: LINE  13.0%  ARM  56.3%  OPEN  30.7%
+   p = 1.00: LINE   0.0%  ARM 100.0%  OPEN   0.0%
+   open chain, neighbours attract (J = +0.5): LINE 100.0%  ARM   0.0%  OPEN   0.0%   zeros on the negative real axis: 0
+   open chain, neighbours repel (J = -0.5): LINE   0.0%  ARM 100.0%  OPEN   0.0%   zeros on the negative real axis: 10
+
+A6. Weil: curves over finite fields, mirror u -> 1/(p u), circle |u| = 1/sqrt p
+   genus 1, p = 101: 10100 curves, zeros off the circle in 0; largest |a_p| / 2 sqrt p = 0.9950
+   genus 2, y^2 = quintic, p =  7: 150 random curves, LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   genus 2, y^2 = quintic, p = 11: 150 random curves, LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   genus 2, y^2 = quintic, p = 13: 150 random curves, LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   control, the same mirror with random whole numbers in place of point counts (p = 7): LINE  50.4%  ARM  39.7%  OPEN   9.9%
+
+A7. Ehrhart polynomials: mirror t -> -1 - t, line Re t = -1/2 (the mirror of 033).  L(t) = sum_j h_j C(t + d - j, d)
+   h = (1 + x)^12, the cross polytope             h itself: LINE 100.0%  ARM   0.0%  OPEN   0.0%   L: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   h = 1 + x + ... + x^12, a simplex              h itself: LINE 100.0%  ARM   0.0%  OPEN   0.0%   L: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   h with all roots on the circle, random         h itself: LINE 100.0%  ARM   0.0%  OPEN   0.0%   L: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   the same with one pair moved to the real arm   h itself: LINE  83.3%  ARM  16.7%  OPEN   0.0%   L: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   the same with one four moved into the open     h itself: LINE  66.7%  ARM   0.0%  OPEN  33.3%   L: LINE 100.0%  ARM   0.0%  OPEN   0.0%
+   random rising and falling mirror h, 100 draws  h itself: LINE  61.0%  ARM  21.3%  OPEN  17.7%   L: LINE  83.2%  ARM  13.2%  OPEN   3.7%
+
+A8. The stopwatch: decay rates of a walker who steps between neighbours, rates random, forward rates times (1 + e), backward times (1 - e)
+   push e = 0.0: rates that are not real numbers, on a line   0.0%, on a ring  22.4%, on a ring whose every step back costs (1 - e)/(1 + e) of the step forward   0.0%
+   push e = 0.2: rates that are not real numbers, on a line   0.0%, on a ring  72.9%, on a ring whose every step back costs (1 - e)/(1 + e) of the step forward  66.0%
+   push e = 0.5: rates that are not real numbers, on a line   0.0%, on a ring  86.5%, on a ring whose every step back costs (1 - e)/(1 + e) of the step forward  84.8%
+   push e = 0.9: rates that are not real numbers, on a line   0.0%, on a ring  87.5%, on a ring whose every step back costs (1 - e)/(1 + e) of the step forward  87.5%
+
+A9. How far the Ehrhart transform pulls: h = (1 + a x + x^2)(1 + x)^(d-2), the pair of h sits on the circle for |a| <= 2 and on the real arm beyond
+   d =  6: every zero of L stays on the line up to a =   22.0, and the first to leave goes to the real arm
+   d = 12: every zero of L stays on the line up to a =   46.0, and the first to leave goes to the real arm
+   d = 20: every zero of L stays on the line up to a =   78.0, and the first to leave goes to the real arm
+
+A10. A prediction of the reading: a graph of c random parts joined in a ring by 4 cross edges per joint should put c - 1 pairs on the real arm
+   2 parts of 40 points: pairs on the real arm, mean 1.03, smallest 1, largest 2;  predicted 1
+   3 parts of 40 points: pairs on the real arm, mean 2.20, smallest 2, largest 3;  predicted 2
+   4 parts of 40 points: pairs on the real arm, mean 3.20, smallest 3, largest 4;  predicted 3
+   6 parts of 40 points: pairs on the real arm, mean 5.30, smallest 5, largest 6;  predicted 5
+   8 parts of 40 points: pairs on the real arm, mean 7.43, smallest 7, largest 9;  predicted 7

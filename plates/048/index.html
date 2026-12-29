@@ -73,7 +73,7 @@
 <p>It bends the sentence that a perfect barrier blocks. A definite place is enough to make a barrier block. Some pairs of orders block even when no barrier has a definite place, and the rule says which.</p>
 <h2 id="s-why-the-rule-holds">Why the rule holds</h2>
 <p>A complete wall is an even mix of the d² moves of a two-letter alphabet, X and Z, in which moves commute up to a phase. Write the two orders as two products of the same moves. The products differ only by the phases of the pairs of walls on which the orders disagree. Averaging over the Z letters of all walls leaves only those choices of X letters that every wall sees an even number of times through its lines. If the total of some such choice acts on the message, the average cancels and nothing passes. If none does, every choice counts the same, and there are d to the power −r of them left as a share.</p>
-<p>The cancelling fails to happen exactly when the row of ones lies in the span of the table, which is the statement about S. For d above 2 the same holds with signs on the lines. A second argument, by following index lines, gives the same answer without reference to d. <code style="overflow-wrap:anywhere">walls_rule.py</code> compared both with a direct sum over every hidden move for 148 random pairs of orders with d = 2 and 3, and found no disagreement.</p>
+<p>The cancelling fails to happen exactly when the row of ones lies in the span of the table, which is the statement about S. For d above 2 the same holds with signs on the lines. A second argument, by following index lines, gives the same answer without reference to d. <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/walls_rule.py"><code style="overflow-wrap:anywhere">walls_rule.py</code></a> compared both with a direct sum over every hidden move for 148 random pairs of orders with d = 2 and 3, and found no disagreement.</p>
 <p>The puzzle is a relative of the electronic game Lights Out, in which pressing a lamp changes its neighbours and the player wants to change every lamp once.</p>
 <p>One case settles <a href="../../plates/047/">047</a>. A wall with a definite place is joined to nothing, so no set S can serve it, and nothing passes.</p>
 <h2 id="s-why-the-chance-has-a-closed-form">Why the chance has a closed form</h2>
@@ -132,7 +132,7 @@
 <p>P(reach step k and m(e) marked) ≤ (2 + H/2)/(N − 1).</p>
 <p>Dividing by M_k = 2(N − k) and summing over k from 2 to N − 1 adds at most (H + H²/4)/(N − 1). With the first step, any two of the three chances differ by at most (1/2 + H + H²/4)/n. They add to one, so each is within that distance of 1/3. ∎</p>
 <h2 id="s-the-signed-count-for-each-n">The signed count for each n</h2>
-<p>The count is also an exact finite sum. The two rings (joins and desire lines, joins and pieces) are pairings, and zonal polynomials play the part that characters play above. Let D be the average number of rings when Y meets a full ring, minus the average when it meets a full ring with one piece left out. Of the three ways to rejoin the four ends 0, 1, 2n and 2n + 1, two give a full ring and one leaves a piece out, so the share of sortable signed permutations is (1 + D)/3. <code style="overflow-wrap:anywhere">signed.py</code> computes it and gives</p>
+<p>The count is also an exact finite sum. The two rings (joins and desire lines, joins and pieces) are pairings, and zonal polynomials play the part that characters play above. Let D be the average number of rings when Y meets a full ring, minus the average when it meets a full ring with one piece left out. Of the three ways to rejoin the four ends 0, 1, 2n and 2n + 1, two give a full ring and one leaves a piece out, so the share of sortable signed permutations is (1 + D)/3. <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/signed.py"><code style="overflow-wrap:anywhere">signed.py</code></a> computes it and gives</p>
 <p>1, 3, 18, 140, 1384, 16428, 228248, 3628960, 64992960, 1294396800, 28376405760, 678983477760, ...</p>
 <p>The first seven are the terms in A260506. The rest continue it.</p>
 <p>With S(n) = D(n) + D(n + 1), the numbers satisfy</p>
@@ -179,6 +179,7 @@
 <h2 id="s-what-would-snap-it">What would snap it</h2>
 <p>A pair of orders whose directly computed share differs from the rule would kill it. A shuffle count beyond the published 14 that differs from the formula would do the same for the count. So would an error in the use of the characters.</p>
 <h2 id="s-ledger">Ledger</h2>
+<p>The scripts named here and their printouts are <a href="https://github.com/AMPELLABS/Apocryphics/tree/main/scripts/048">on GitHub</a>, so anyone can run them again.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -193,43 +194,43 @@
 <td>2026-12-26</td>
 <td>Rule against direct sum, 148 pairs, d = 2 and 3</td>
 <td>survived, no disagreement</td>
-<td><code style="overflow-wrap:anywhere">walls_rule.py</code></td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/walls_rule.py"><code style="overflow-wrap:anywhere">walls_rule.py</code></a></td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Closed form against complete counts, n = 2 to 9</td>
 <td>survived, exact</td>
-<td><code style="overflow-wrap:anywhere">closed_form.py</code></td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/closed_form.py"><code style="overflow-wrap:anywhere">closed_form.py</code></a></td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Closed form against the 14 published counts of sortable shuffles</td>
 <td>survived, all equal</td>
-<td><code style="overflow-wrap:anywhere">cds_check.py</code>, A249165</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/cds_check.py"><code style="overflow-wrap:anywhere">cds_check.py</code></a>, A249165</td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Sortable shuffles and blocked orders, compared one by one, n = 2 to 6</td>
 <td>survived, the same sets</td>
-<td><code style="overflow-wrap:anywhere">sets_check.py</code></td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/sets_check.py"><code style="overflow-wrap:anywhere">sets_check.py</code></a></td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Signed sum against the 7 published counts</td>
 <td>survived, all equal, after two mistakes in the script were found by this comparison</td>
-<td><code style="overflow-wrap:anywhere">signed.py</code>, A260506</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/signed.py"><code style="overflow-wrap:anywhere">signed.py</code></a>, A260506</td>
 </tr>
 <tr>
 <td>2026-12-26</td>
 <td>Every step of the proof by itself, n = 2 to 8</td>
 <td>survived</td>
-<td><code style="overflow-wrap:anywhere">proof_check.py</code></td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/proof_check.py"><code style="overflow-wrap:anywhere">proof_check.py</code></a></td>
 </tr>
 <tr>
 <td>2026-12-27</td>
 <td>Both counts made again by a separate program, unsigned to n = 9 and signed by making the moves to n = 6</td>
 <td>survived, all equal</td>
-<td><code style="overflow-wrap:anywhere">count_check.py</code></td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/048/count_check.py"><code style="overflow-wrap:anywhere">count_check.py</code></a></td>
 </tr>
 <tr>
 <td>2026-12-26</td>

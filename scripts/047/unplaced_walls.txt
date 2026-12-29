@@ -1,0 +1,5 @@
+2 orders with every wall unplaced 1 of which block 0 example None direct signal None
+3 orders with every wall unplaced 3 of which block 1 example (2, 1, 0) direct signal 0.0
+4 orders with every wall unplaced 14 of which block 3 example (2, 3, 1, 0) direct signal 0.0
+5 orders with every wall unplaced 77 of which block 29 example (1, 0, 4, 3, 2) direct signal None
+open example check n=2 0.125

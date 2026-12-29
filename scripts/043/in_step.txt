@@ -1,0 +1,48 @@
+B1. The black hole's ladder (033): zeros of the k x m polynomial, as heights t on the line n = -1/2 + it
+    base 5 x 9, heights above the axis: 1.9850 3.8918 6.1319 9.0727
+    partner    in step    weights of the same sign (a sum of sectors)             weights of opposite sign
+     6 x 10*   yes        25 of 25, at worst 0 on the arm and  0 in the open        13 of 25, at worst 2 on the arm and  0 in the open
+     4 x  8*   yes        25 of 25, at worst 0 on the arm and  0 in the open        13 of 25, at worst 2 on the arm and  0 in the open
+     7 x 11*   no         12 of 25, at worst 0 on the arm and  4 in the open        13 of 25, at worst 2 on the arm and  0 in the open
+     9 x 13*   no         12 of 25, at worst 0 on the arm and  8 in the open        12 of 25, at worst 2 on the arm and  4 in the open
+     6 x  9    yes        25 of 25, at worst 0 on the arm and  0 in the open        13 of 25, at worst 2 on the arm and  0 in the open
+     5 x 10    yes        25 of 25, at worst 0 on the arm and  0 in the open        24 of 25, at worst 2 on the arm and  0 in the open
+     6 x  8    yes        25 of 25, at worst 0 on the arm and  0 in the open        13 of 25, at worst 2 on the arm and  0 in the open
+     5 x  8    yes        25 of 25, at worst 0 on the arm and  0 in the open        24 of 25, at worst 2 on the arm and  0 in the open
+    10 x 18    no          8 of 25, at worst 0 on the arm and  8 in the open         6 of 25, at worst 2 on the arm and  8 in the open
+    20 x 36    no          1 of 25, at worst 0 on the arm and 24 in the open         0 of 25, at worst 2 on the arm and 24 in the open
+     5 x 40    no         12 of 25, at worst 0 on the arm and  4 in the open        13 of 25, at worst 2 on the arm and  4 in the open
+    20 x 21    no         12 of 25, at worst 0 on the arm and 16 in the open        13 of 25, at worst 2 on the arm and 16 in the open
+    * the same difference m - k as the base.  'In step' means that the zeros of the two interlace.
+
+B2. Is the ladder with m - k fixed a family of orthogonal polynomials?  Test: a three-term rule p_(k+1) = (x - b_k) p_k - a_k p_(k-1) in x = t^2, with a_k > 0
+    m - k = 0: the rule holds exactly: True;  a_k = 4, 36, 144, 400, 900;  equal to k(k+1)(k+a)(k+a+1): True
+    m - k = 1: the rule holds exactly: True;  a_k = 12, 72, 240, 600, 1260;  equal to k(k+1)(k+a)(k+a+1): True
+    m - k = 4: the rule holds exactly: True;  a_k = 60, 252, 672, 1440, 2700;  equal to k(k+1)(k+a)(k+a+1): True
+
+B3. The oscillator's ladder: Mellin transforms of the even Hermite functions (Bump and Ng 1986), R_j of degree j in t
+    partner    in step    weights of one sign                                     weights of the other sign
+    j =  7     yes        25 of 25, at worst 0 on the arm and  0 in the open        25 of 25, at worst 0 on the arm and  0 in the open
+    j =  5     yes        25 of 25, at worst 0 on the arm and  0 in the open        25 of 25, at worst 0 on the arm and  0 in the open
+    j =  8     yes        13 of 25, at worst 2 on the arm and  0 in the open        25 of 25, at worst 0 on the arm and  0 in the open
+    j =  4     yes        13 of 25, at worst 2 on the arm and  0 in the open        25 of 25, at worst 0 on the arm and  0 in the open
+    j = 10     no         13 of 25, at worst 0 on the arm and  4 in the open        13 of 25, at worst 2 on the arm and  0 in the open
+    j = 12     no         13 of 25, at worst 2 on the arm and  4 in the open        13 of 25, at worst 0 on the arm and  4 in the open
+    j =  9     no         11 of 25, at worst 0 on the arm and  2 in the open        11 of 25, at worst 0 on the arm and  2 in the open
+    j = 13     no         11 of 25, at worst 0 on the arm and  6 in the open        11 of 25, at worst 0 on the arm and  6 in the open
+    For partners of the other parity the zeros are compared in t, and for the same parity in t^2.
+
+B4. Many sectors at once: sum over q of w_q p(k0 + q, m0 + q) around 8 x 12, each p scaled to size 1 at t = 1/3, weights w_q positive
+    ladder with m - k fixed
+       3 sectors: bell-shaped weights give 16 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 11 keep every zero on the line (worst: 0 arm, 4 open)
+       5 sectors: bell-shaped weights give 18 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 8 keep every zero on the line (worst: 0 arm, 8 open)
+       7 sectors: bell-shaped weights give 20 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 7 keep every zero on the line (worst: 0 arm, 8 open)
+       9 sectors: bell-shaped weights give 22 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 3 keep every zero on the line (worst: 0 arm, 8 open)
+    ladder with m + k fixed (polynomials only, the Gamma factors differ)
+       3 sectors: bell-shaped weights give 16 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 20 keep every zero on the line (worst: 0 arm, 0 open)
+       5 sectors: bell-shaped weights give 14 on the line, 0 on the arm, 4 in the open;  of 20 random positive weightings 2 keep every zero on the line (worst: 0 arm, 4 open)
+    ladder in k alone, m fixed
+       3 sectors: bell-shaped weights give 16 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 19 keep every zero on the line (worst: 0 arm, 4 open)
+       5 sectors: bell-shaped weights give 18 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 20 keep every zero on the line (worst: 0 arm, 0 open)
+       7 sectors: bell-shaped weights give 20 on the line, 0 on the arm, 0 in the open;  of 20 random positive weightings 13 keep every zero on the line (worst: 0 arm, 4 open)
+       9 sectors: bell-shaped weights give 18 on the line, 0 on the arm, 4 in the open;  of 20 random positive weightings 1 keep every zero on the line (worst: 0 arm, 4 open)

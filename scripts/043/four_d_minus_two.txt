@@ -1,0 +1,42 @@
+1. h = (1 + a x + x^2)(1 + x)^(d-2): exact setting at which a zero arrives at the foot of the line
+   d =  2: a = 6   4d - 2 = 6   zeros off the line just below: 0, just above: 2
+   d =  3: a = 22   4d - 2 = 10   zeros off the line just below: 0, just above: 2
+   d =  4: a = 14   4d - 2 = 14   zeros off the line just below: 0, just above: 2
+   d =  5: a = 378/11   4d - 2 = 18   zeros off the line just below: 0, just above: 2
+   d =  6: a = 22   4d - 2 = 22   zeros off the line just below: 0, just above: 2
+   d =  7: a = 4778/103   4d - 2 = 26   zeros off the line just below: 0, just above: 2
+   d =  8: a = 30   4d - 2 = 30   zeros off the line just below: 0, just above: 2
+   d =  9: a = 106082/1823   4d - 2 = 34   zeros off the line just below: 0, just above: 2
+   d = 10: a = 38   4d - 2 = 38   zeros off the line just below: 0, just above: 2
+   d = 11: a = 2190846/31373   4d - 2 = 42   zeros off the line just below: 0, just above: 2
+   d = 12: a = 46   4d - 2 = 46   zeros off the line just below: 0, just above: 2
+   d = 13: a = 21601166/265537   4d - 2 = 50   zeros off the line just below: 0, just above: 2
+   d = 14: a = 54   4d - 2 = 54   zeros off the line just below: 0, just above: 2
+   d = 15: a = 41250826/444679   4d - 2 = 58
+   d = 20: a = 78   4d - 2 = 78
+   d = 30: a = 118   4d - 2 = 118
+   d = 40: a = 158   4d - 2 = 158
+
+2. The other side: how far below -2 can a go?  (scan in steps of 1/4 down to -400)
+   d =  4: every zero on the line down to a = -2.0
+   d =  6: every zero on the line down to a = -2.0
+   d =  9: every zero on the line down to a = -2.0
+   d = 12: every zero on the line down to a = -2.0
+
+3. Two pairs pushed out together, h = (1 + a x + x^2)^2 (1 + x)^(d-4), and three, h = (1 + a x + x^2)^3 (1 + x)^(d-6): last a (steps of 1/4) with all zeros on the line
+   pairs = 2, d =  8: a up to 16.0
+   pairs = 2, d = 12: a up to 26.25
+   pairs = 2, d = 16: a up to 31.0
+   pairs = 2, d = 20: a up to 38.25
+   pairs = 3, d =  8: a up to 7.5
+   pairs = 3, d = 12: a up to 11.0
+   pairs = 3, d = 16: a up to 16.25
+   pairs = 3, d = 20: a up to 22.0
+
+4. The pair pushed out from a different base, h = (1 + a x + x^2)(1 + x + ... + x^(d-2)): exact foot setting
+   d =  4: a = 66/7 = 9.4286   zeros off the line just below: 0, just above: 2
+   d =  6: a = 146/11 = 13.2727   zeros off the line just below: 0, just above: 2
+   d =  8: a = 86/5 = 17.2000   zeros off the line just below: 0, just above: 2
+   d = 10: a = 402/19 = 21.1579   zeros off the line just below: 0, just above: 2
+   d = 12: a = 578/23 = 25.1304   zeros off the line just below: 0, just above: 2
+   d = 16: a = 1026/31 = 33.0968   zeros off the line just below: 0, just above: 2

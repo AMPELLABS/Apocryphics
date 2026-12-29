@@ -1,0 +1,43 @@
+C1. The first two terms of the lattice sum alone (Lagarias and Suzuki 2006 proved the line for y >= 1, with two real zeros past 4 pi exp(-gamma) = 7.0555)
+    zeros with height between 0.2 and 30;  the real arm is searched between 1/2 and 1, and each zero found there has a mirror twin
+    side y     all zeros in the box   on the line   in the open   on the real arm above 1/2   largest step of the winding count
+     1.0000         13                  13             0              0                       0.13
+     1.5000         17                  17             0              0                       0.13
+     2.0000         20                  20             0              0                       0.13
+     2.2361         21                  21             0              0                       0.13
+     3.0000         24                  24             0              0                       0.44
+     4.0000         26                  26             0              0                       0.18
+     5.0000         28                  28             0              0                       0.53
+     6.0000         30                  30             0              0                       0.35
+     7.0000         31                  31             0              0                       0.23
+     7.2000         31                  31             0              1                       0.17
+     8.0000         32                  32             0              1                       0.11
+    10.0000         34                  34             0              1                       0.11
+
+C2. The whole lattice sum of a 1 by y rectangle (the Epstein zeta function, completed)
+    zeros with height between 0.2 and 30;  the real arm is searched between 1/2 and 1, and each zero found there has a mirror twin
+    side y     all zeros in the box   on the line   in the open   on the real arm above 1/2   largest step of the winding count
+     1.0000         13                  13             0              0                       0.13
+     1.5000         17                  11             6              0                       0.13
+     2.0000         20                  20             0              0                       0.13
+     2.2361         22                  18             4              0                       1.27
+     3.0000         23                  21             2              0                       0.19
+     4.0000         27                  25             2              0                       0.58
+     5.0000         29                  29             0              0                       0.16
+     6.0000         30                  30             0              0                       0.35
+     7.0000         31                  31             0              0                       0.23
+     7.2000         31                  31             0              1                       0.17
+     8.0000         32                  32             0              1                       0.11
+    10.0000         34                  34             0              1                       0.11
+
+C3. Riemann's sum cut off after N terms and given its mirror back; zeros with height between 0.2 and 60, real part between -8.5 and 9.5
+    The full function has 13 zeros below height 60.
+    N      all zeros in the box   on the line   in the open   largest step of the winding count
+     1          16                  14            2            0.20
+     2          18                  14            4            0.20
+     3          18                  10            8            0.20
+     4          19                  11            8            0.89
+     5          21                  13            8            1.83
+     8          27                  15           12            0.36
+    12          36                  18           18            0.19
+    20          46                  18           28            0.21

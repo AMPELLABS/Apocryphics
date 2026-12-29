@@ -1,0 +1,8 @@
+both averages and the splitting step, all orders for n = 2 to 8: True
+  n = 2 chance of meeting 1, 2n, 2n+1 first: 3/8 3/8 1/4
+  n = 3 chance of meeting 1, 2n, 2n+1 first: 3/8 3/8 1/4
+  n = 4 chance of meeting 1, 2n, 2n+1 first: 35/96 35/96 13/48
+  n = 5 chance of meeting 1, 2n, 2n+1 first: 173/480 173/480 67/240
+  n = 6 chance of meeting 1, 2n, 2n+1 first: 1369/3840 1369/3840 551/1920
+the walk's chance of meeting 1 first equals the exact sum: True
+distance from one third against the proved bound: [(5, 0.02708, 0.817), (10, 0.01501, 0.557), (20, 0.00792, 0.367), (40, 0.00406, 0.234)]

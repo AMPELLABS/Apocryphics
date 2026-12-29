@@ -1,0 +1,15 @@
+1 1 1 True
+2 1 1 True
+3 4 4 True
+4 13 13 True
+5 72 72 True
+6 390 390 True
+7 2880 2880 True
+8 21672 21672 True
+9 201600 201600 True
+signed 1 1 mixed 0
+signed 2 3 mixed 0
+signed 3 18 mixed 0
+signed 4 140 mixed 0
+signed 5 1384 mixed 0
+signed 6 16428 mixed 0

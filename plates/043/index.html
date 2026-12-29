@@ -97,7 +97,7 @@
 <h2 id="s-how-far-it-goes">How far it goes</h2>
 <p>The count has no ceiling in either direction. A network of c parts was computed to put at least c − 1 pairs of zeros on the real axis for every c tried up to 8, and exactly c − 1 in most graphs, and a blend of two strangers on the black hole's ladder put 24 of 38 zeros into the open. Nothing on this page caps either number.</p>
 <h2 id="s-what-was-computed">What was computed</h2>
-<p>Every count below sorts the zeros of one system into three bins, on the line, on the real axis and in the open. Three scripts did the counting, <code style="overflow-wrap:anywhere">zoo_finite.py</code> for systems whose zeros are the roots of a polynomial, <code style="overflow-wrap:anywhere">in_step.py</code> for sums of two or more systems, and <code style="overflow-wrap:anywhere">zoo_endless.py</code> for functions with no last zero.</p>
+<p>Every count below sorts the zeros of one system into three bins, on the line, on the real axis and in the open. Three scripts did the counting, <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> for systems whose zeros are the roots of a polynomial, <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/in_step.py"><code style="overflow-wrap:anywhere">in_step.py</code></a> for sums of two or more systems, and <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_endless.py"><code style="overflow-wrap:anywhere">zoo_endless.py</code></a> for functions with no last zero.</p>
 <h3>A mirror with nothing else</h3>
 <p>A polynomial was given a mirror and no other structure, with coefficients drawn at random. Of its zeros 58% sat on the mirror circle, at degrees 20, 40 and 80. The published value for this share is one over the square root of three, which is 57.7%, recalled from memory as the result of Bogomolny, Bohigas and Leboeuf. A mirror alone therefore holds a little more than half the zeros, and anything above that share has a further cause.</p>
 <h3>The census</h3>
@@ -393,11 +393,11 @@
 <p>The counting polynomial of a polytope is built from a shorter list of numbers that has its own mirror and its own circle. Rodriguez-Villegas proved in 2002 that when the short list has all its zeros on the circle, the counting polynomial has all of its zeros on the line. The script found that the building step does more than carry zeros across. A short list with a pair on the real axis, and a short list with four in the open, both gave counting polynomials with every zero on the line. For random lists the share on the line rose from 61% to 83%.</p>
 <p>The script then pushed one pair of the short list out along the real axis until the counting polynomial lost its first zero. For dimensions 6, 12 and 20 the last setting that held was 22, 46 and 78, at steps of one half, and those are 4d − 2 in each case. The building step therefore pulls zeros toward the line, as the heat dial of conjecture <a href="../../plates/015/">015</a> does when it is turned forward, and it gives out at a setting that looks exact. The next section proves it.</p>
 <h3>The rule 4d − 2, proved</h3>
-<p>The rule 4d − 2 has a proof, and the proof is a small copy of this page's whole reading. Nobody outside the project has reviewed it. The script <code style="overflow-wrap:anywhere">cross_polytope_basis.py</code> checks every step of the argument below and then turns the dial further than one pair.</p>
+<p>The rule 4d − 2 has a proof, and the proof is a small copy of this page's whole reading. Nobody outside the project has reviewed it. The script <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/cross_polytope_basis.py"><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code></a> checks every step of the argument below and then turns the dial further than one pair.</p>
 <p>The first step is a change of building blocks. Every short list with a mirror in dimension d can be written as a sum of the pieces (1 + x)^(d−2j) (1 − x)^(2j), one piece for each j from 0 to d/2, and the piece with index j counts lattice points exactly as the cross polytope of dimension d − 2j does, because the factor (1 − x)^(2j) cancels against the denominator of the counting series. The counting polynomial of any short list with a mirror is therefore a blend of the cross polytope's counting polynomials in dimensions d, d − 2, d − 4 and so on, and the dial of the previous section becomes a question about blends. The pushed pair 1 + a x + x^2 equals ((a + 2)(1 + x)^2 − (a − 2)(1 − x)^2) / 4, so the counting polynomial at push a is ((a + 2) C_d − (a − 2) C_(d−2)) / 4, where C_d is the cross polytope's polynomial in dimension d. The pushed pair is a blend of two neighbours on the cross polytope's ladder and nothing else.</p>
 <p>The second step is the ladder itself. On the mirror line the polynomials C_d are, after a change of variable, the Meixner–Pollaczek polynomials with parameters one half and a right angle, which are orthogonal for the positive weight π / cosh(πy) along the line. This identification is classical and is the route of Bump, Choi, Kurlberg and Vaaler and of Rodriguez-Villegas to the cross polytope's zeros, recalled and not reread here. Because the weight is symmetric, C_d and C_(d−2) become two consecutive orthogonal polynomials in the variable y^2, and the zeros of two consecutive orthogonal polynomials take turns. The script confirmed the taking of turns for every d from 3 to 30. By the theorem of Hermite, Kakeya and Obreschkoff, every blend of two polynomials whose zeros take turns has only real zeros in y^2, so no blend of two neighbours can ever send a zero into the open. A zero can leave the line only by passing y^2 = 0, which is the foot of the line, or by passing through infinity, which happens at a = −2 where the degree drops.</p>
 <p>The third step is the foot. The series of the values C_d(−1/2) is (1 − w^2)^(−1/2), so in even dimension d = 2n the value at the foot is binom(2n, n) / 4^n, and the linear equation (a + 2) C_d(−1/2) = (a − 2) C_(d−2)(−1/2) has the single solution a = 4d − 2. Every zero is therefore on the line for every push between −2 and 4d − 2, exactly one pair sits on the real axis for every push beyond 4d − 2 however large, and exactly one pair sits on the real axis for every push below −2. No zero of the pushed family ever reaches the open, at any push. Each part of the proof is classical, and the way they are put together here is unreviewed.</p>
-<p>In odd dimension the mirror pins one zero at the foot, and the same argument applies after that zero is divided out. The series that governs the foot is then 2 artanh(w) / (1 − w^2)^(1/2), and the setting is 2(c_d + c_(d−2)) / (c_(d−2) − c_d) with c_d the coefficient of w^d. That formula reproduces 22, 378/11, 4778/103 and the other odd values of <code style="overflow-wrap:anywhere">four_d_minus_two.py</code> exactly. The odd settings are not round because the logarithm in that series is not, and the ratio of setting to dimension falls from 6.18 at d = 15 to 5.49 at d = 101 and 4.89 at d = 4001. The fall looks like a slow approach to the even rate of 4 at the pace of one over the logarithm of d, which is a reading of three numbers and is not proved.</p>
+<p>In odd dimension the mirror pins one zero at the foot, and the same argument applies after that zero is divided out. The series that governs the foot is then 2 artanh(w) / (1 − w^2)^(1/2), and the setting is 2(c_d + c_(d−2)) / (c_(d−2) − c_d) with c_d the coefficient of w^d. That formula reproduces 22, 378/11, 4778/103 and the other odd values of <a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/four_d_minus_two.py"><code style="overflow-wrap:anywhere">four_d_minus_two.py</code></a> exactly. The odd settings are not round because the logarithm in that series is not, and the ratio of setting to dimension falls from 6.18 at d = 15 to 5.49 at d = 101 and 4.89 at d = 4001. The fall looks like a slow approach to the even rate of 4 at the pace of one over the logarithm of d, which is a reading of three numbers and is not proved.</p>
 <p>The building blocks also say what happens beyond one pair. A blend of C_d with a stranger C_(d−2k), k of 2 or more, is not protected by the taking of turns. The script found that for d = 8, 12 and 16 such a blend with a negative weight loses the line to the real axis, through the foot, and with a positive weight loses it into the open, at weights between 0.63 and 1.03. The neighbour blend with a positive weight never lost the line, and with a negative weight lost it to the real axis at −0.88, −0.92 and −0.94, which are the predicted −(d − 1)/d. Pushing two pairs out together writes the counting polynomial as a blend of C_d, C_(d−2) and C_(d−4), and pushing three pairs adds C_(d−6), so these pushes call on strangers. The reading then predicts that they leave the line into the open, and they do. Two pairs lost the line at a = 16.25, 26.5 and 31.25 for d = 8, 12 and 16, and three pairs at 7.75, 11.25 and 16.5, at steps of one quarter, and in all six cases the first zeros to leave were four in the open with none on the real axis. One pushed pair can only reach the real axis, and two pushed pairs reach the open.</p>
 <p>This is the reading of the whole page in one family. Neighbours on a ladder whose zeros take turns can only send zeros down the road to the real axis, and only strangers on the ladder, or pushes that call on strangers, open the road into the open. Here the reading is a theorem for neighbours and a computation for strangers.</p>
 <h2 id="s-what-it-springs-back-to">What it springs back to</h2>
@@ -414,6 +414,7 @@
 <p>The coefficient k(k + 1)(k + a)(k + a + 1) of the black hole's ladder is expected to be in the paper of Cunden, Mezzadri, O'Connell and Simm, whose introduction says that such moments belong to a classical family of polynomials. The body of the paper was not read, so the rule is marked as recomputed and not as ours. What may be ours is the reading of the ladder as a walk through the sizes of the radiation, in which adding one state to the radiation adds one zero that slips in between the old ones.</p>
 <p>The census has no row yet for the hyperbolic surfaces of conjecture <a href="../../plates/001/">001</a>. Selberg's function for a closed surface is the model that the networks stand in for, and a surface with a hole is the natural place to watch zeros leave, but nothing was computed there and the page did not go looking for it.</p>
 <h2 id="s-ledger">Ledger</h2>
+<p>The scripts named here and their printouts are <a href="https://github.com/AMPELLABS/Apocryphics/tree/main/scripts/043">on GitHub</a>, so anyone can run them again.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -428,121 +429,121 @@
 <td>2026-12-22</td>
 <td>Share of zeros on the mirror circle for a random polynomial with a mirror</td>
 <td>survived, 58% against the published 57.7%</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A1</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A1</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Sign of the energy dialled in a system with an exact mirror</td>
 <td>survived, no zero leaves while the energy has one sign, in 600 draws</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A3</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A3</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Two halves of a network joined by 2 to 60 threads</td>
 <td>survived, one pair on the real axis per bottleneck, none in the open</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A4</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A4</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Prediction that c parts put c − 1 pairs on the real axis</td>
 <td>survived for c = 2, 3, 4, 6, 8 as the smallest count in 30 graphs each</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A10</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A10</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Magnets with a share of pairs pushing apart</td>
 <td>computed, all on the circle up to one pair in ten, all on the real axis when every pair pushes, in the open in between</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A5</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A5</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Curves over finite fields against the same mirror with random numbers</td>
 <td>survived, 100% against 50%</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A6</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A6</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Counting polynomials of polytopes</td>
 <td>grew, the building step pulls zeros to the line and gives out at 4d − 2</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A7, A9</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A7, A9</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>The polytope threshold solved exactly, dimensions 2 to 15 and 20, 30, 40</td>
 <td>survived in even dimensions, exactly 4d − 2, and died as a rule for odd dimensions, where the setting is larger and no round number</td>
-<td><code style="overflow-wrap:anywhere">four_d_minus_two.py</code></td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/four_d_minus_two.py"><code style="overflow-wrap:anywhere">four_d_minus_two.py</code></a></td>
 </tr>
 <tr>
 <td>2026-12-27</td>
 <td>Proof of 4d − 2 through blends of two neighbouring cross polytopes, each step checked by machine</td>
 <td>survived, proved here and unreviewed, with one real pair beyond the setting and none ever in the open</td>
-<td><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code> 1 to 3</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/cross_polytope_basis.py"><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code></a> 1 to 3</td>
 </tr>
 <tr>
 <td>2026-12-27</td>
 <td>Odd dimensions through the series 2 artanh(w) / (1 − w^2)^(1/2)</td>
 <td>survived, every odd value reproduced exactly, ratio to d falling toward 4 slowly</td>
-<td><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code> 3</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/cross_polytope_basis.py"><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code></a> 3</td>
 </tr>
 <tr>
 <td>2026-12-27</td>
 <td>Blends of the cross polytope with a neighbour against blends with a stranger</td>
 <td>survived, neighbours reach only the real axis, strangers with a positive weight reach the open</td>
-<td><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code> 4</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/cross_polytope_basis.py"><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code></a> 4</td>
 </tr>
 <tr>
 <td>2026-12-27</td>
 <td>Prediction that two or three pushed pairs, which call on strangers, leave into the open</td>
 <td>survived, four zeros in the open and none on the real axis in all six cases</td>
-<td><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code> 5</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/cross_polytope_basis.py"><code style="overflow-wrap:anywhere">cross_polytope_basis.py</code></a> 5</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Walker on a line against walker on a ring</td>
 <td>survived, rates are real on a line at every push and not on a ring</td>
-<td><code style="overflow-wrap:anywhere">zoo_finite.py</code> A8</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_finite.py"><code style="overflow-wrap:anywhere">zoo_finite.py</code></a> A8</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Three-term rule for the black hole's polynomials at fixed m − k</td>
 <td>survived exactly for a = 0, 1, 4 up to k = 7</td>
-<td><code style="overflow-wrap:anywhere">in_step.py</code> B2</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/in_step.py"><code style="overflow-wrap:anywhere">in_step.py</code></a> B2</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Blends of two sectors of the black hole, twelve partners, fifty weights each</td>
 <td>survived, partners in step never reach the open, strangers do</td>
-<td><code style="overflow-wrap:anywhere">in_step.py</code> B1</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/in_step.py"><code style="overflow-wrap:anywhere">in_step.py</code></a> B1</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>The same for the oscillator's ladder</td>
 <td>survived</td>
-<td><code style="overflow-wrap:anywhere">in_step.py</code> B3</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/in_step.py"><code style="overflow-wrap:anywhere">in_step.py</code></a> B3</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Sums of three to nine neighbouring sectors, bell-shaped and ragged weights of one sign</td>
 <td>grew, a bell keeps the line for nine sectors on one ladder and fewer on two others, ragged weights lose zeros to the open and never to the real axis</td>
-<td><code style="overflow-wrap:anywhere">in_step.py</code> B4</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/in_step.py"><code style="overflow-wrap:anywhere">in_step.py</code></a> B4</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>First two terms of the lattice sum, sides 1 to 10</td>
 <td>survived, the published theorem recomputed, a real pair between 7 and 7.2</td>
-<td><code style="overflow-wrap:anywhere">zoo_endless.py</code> C1</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_endless.py"><code style="overflow-wrap:anywhere">zoo_endless.py</code></a> C1</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Whole lattice sum, sides 1 to 10, heights to 30</td>
 <td>computed, in the open at 1.5, √5, 3, 4 and on the real axis past 7</td>
-<td><code style="overflow-wrap:anywhere">zoo_endless.py</code> C2</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_endless.py"><code style="overflow-wrap:anywhere">zoo_endless.py</code></a> C2</td>
 </tr>
 <tr>
 <td>2026-12-22</td>
 <td>Riemann's sum cut after N terms with the mirror restored</td>
 <td>computed, the share in the open grows with N</td>
-<td><code style="overflow-wrap:anywhere">zoo_endless.py</code> C3</td>
+<td><a href="https://github.com/AMPELLABS/Apocryphics/blob/main/scripts/043/zoo_endless.py"><code style="overflow-wrap:anywhere">zoo_endless.py</code></a> C3</td>
 </tr>
 <tr>
 <td>2026-12-22</td>

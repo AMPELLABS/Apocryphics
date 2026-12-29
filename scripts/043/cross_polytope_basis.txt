@@ -1,0 +1,49 @@
+1. The pushed pair is a mix of two neighbouring cross polytopes: L_a = ((a+2) C_d - (a-2) C_{d-2}) / 4
+   holds for d = 2..16: True
+   basis piece (1+x)^(d-2j)(1-x)^(2j) counts like the cross polytope of dimension d-2j, d = 2..12, all j: True
+
+2. Zeros of C_d and C_{d-2} in s = y^2: all real and positive, and interlacing
+   d = 3..30, failures: []
+
+3. The foot equation, even d: sum_d C_d(-1/2) w^d = (1 - w^2)^(-1/2), so C_{2n}(-1/2) = binom(2n,n)/4^n and a = 4d - 2
+   d =  2: C_d(-1/2) = 1/2 (binom/4^n = 1/2),  foot setting a = 6
+   d =  4: C_d(-1/2) = 3/8 (binom/4^n = 3/8),  foot setting a = 14
+   d =  6: C_d(-1/2) = 5/16 (binom/4^n = 5/16),  foot setting a = 22
+   d =  8: C_d(-1/2) = 35/128 (binom/4^n = 35/128),  foot setting a = 30
+   d = 10: C_d(-1/2) = 63/256 (binom/4^n = 63/256),  foot setting a = 38
+   d = 12: C_d(-1/2) = 231/1024 (binom/4^n = 231/1024),  foot setting a = 46
+   d = 14: C_d(-1/2) = 429/2048 (binom/4^n = 429/2048),  foot setting a = 54
+   d = 16: C_d(-1/2) = 6435/32768 (binom/4^n = 6435/32768),  foot setting a = 62
+   d = 18: C_d(-1/2) = 12155/65536 (binom/4^n = 12155/65536),  foot setting a = 70
+   d = 20: C_d(-1/2) = 46189/262144 (binom/4^n = 46189/262144),  foot setting a = 78
+   odd d: the forced zero sits at the foot, the next arrives when (a+2) c_d = (a-2) c_{d-2}, c_d = [w^d] 2 artanh(w) / sqrt(1 - w^2)
+   d =  3: a = 22
+   d =  5: a = 378/11
+   d =  7: a = 4778/103
+   d =  9: a = 106082/1823
+   d = 11: a = 2190846/31373
+   d = 13: a = 21601166/265537
+   d = 15: a = 41250826/444679
+   d = 101: a = 554.6483226, a / d = 5.49157
+   d = 1001: a = 5060.042267, a / d = 5.05499
+   d = 4001: a = 19577.53352, a / d = 4.89316
+
+4. Neighbours against strangers: C_d + lam C_{d-2k}, lam walked out from 0 in steps of 1/100 to +-2; first lam that loses the line and the road taken
+   d =  8, k = 1: negative weight -0.88 to the real axis       positive weight never (to 2)
+   d =  8, k = 2: negative weight -0.73 to the real axis       positive weight +0.79 to the open
+   d =  8, k = 3: negative weight -0.55 to the real axis       positive weight +0.64 to the open
+   d = 12, k = 1: negative weight -0.92 to the real axis       positive weight never (to 2)
+   d = 12, k = 2: negative weight -0.83 to the real axis       positive weight +0.73 to the open
+   d = 12, k = 3: negative weight -0.73 to the real axis       positive weight +0.65 to the open
+   d = 16, k = 1: negative weight -0.94 to the real axis       positive weight never (to 2)
+   d = 16, k = 2: negative weight -0.88 to the real axis       positive weight +0.76 to the open
+   d = 16, k = 3: negative weight -0.80 to the real axis       positive weight +1.03 to the open
+   neighbour prediction for the negative side: lam = -(d-1)/d = ['-7/8', '-11/12', '-15/16']
+
+5. Two and three pairs pushed together, h = (1 + a x + x^2)^m (1 + x)^(d-2m): the road at the first a (steps of 1/4) that loses the line
+   pairs = 2, d =  8: lost at a = 16.25: 0 pair(s) on the real axis, 4 zeros in the open
+   pairs = 2, d = 12: lost at a = 26.5: 0 pair(s) on the real axis, 4 zeros in the open
+   pairs = 2, d = 16: lost at a = 31.25: 0 pair(s) on the real axis, 4 zeros in the open
+   pairs = 3, d =  8: lost at a = 7.75: 0 pair(s) on the real axis, 4 zeros in the open
+   pairs = 3, d = 12: lost at a = 11.25: 0 pair(s) on the real axis, 4 zeros in the open
+   pairs = 3, d = 16: lost at a = 16.5: 0 pair(s) on the real axis, 4 zeros in the open

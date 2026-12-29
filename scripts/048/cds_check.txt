@@ -1,0 +1,8 @@
+  n=1: sorted by cds 1 of 1; n! minus the wall count 1; sorted by some routes and not others 0
+  n=2: sorted by cds 1 of 2; n! minus the wall count 1; sorted by some routes and not others 0
+  n=3: sorted by cds 4 of 6; n! minus the wall count 4; sorted by some routes and not others 0
+  n=4: sorted by cds 13 of 24; n! minus the wall count 13; sorted by some routes and not others 0
+  n=5: sorted by cds 72 of 120; n! minus the wall count 72; sorted by some routes and not others 0
+  n=6: sorted by cds 390 of 720; n! minus the wall count 390; sorted by some routes and not others 0
+  n=7: sorted by cds 2880 of 5040; n! minus the wall count 2880; sorted by some routes and not others 0
+  n=8: sorted by cds 21672 of 40320; n! minus the wall count 21672; sorted by some routes and not others 0
