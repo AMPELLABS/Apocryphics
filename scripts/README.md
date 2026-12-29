@@ -15,3 +15,7 @@ Most scripts finish in a few minutes. The slow ones are `zoo_endless.py`, `in_st
 | [047](https://apocryphics.dev/plates/047/) | `ways.py`, `walls.py`, and `unplaced_walls.py`, which finds the orders that block although no wall has a fixed place |
 | [048](https://apocryphics.dev/plates/048/) | `proof_check.py` checks the steps of the proof, `count_check.py` counts again with separate code, and `cds_check.py`, `closed_form.py`, `sets_check.py`, `signed.py` and `walls_rule.py` make the numbers on the page |
 | [049](https://apocryphics.dev/plates/049/) | `speeds.py` |
+
+## License
+
+The scripts and printouts in this folder are under the [MIT license](LICENSE). It covers this folder only. The pages of the site keep the terms at the foot of each page.
