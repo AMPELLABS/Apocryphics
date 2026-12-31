@@ -124,10 +124,11 @@ ripples:{once:2400,h:()=>'Yes, with two ripples.',
   p:()=>'Send two equal ripples across a pond so that the top of one meets the bottom of the other. The water goes flat.',
   c:'You give up counting by size alone, because it now matters when the ripples meet.',
   d:p=>{const w=(y,g,c,s=5)=>{let d='';for(let x=30;x<=450;x+=6)d+=(d?'L':'M')+x+' '+(y-g(x)).toFixed(1);return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"/>`},a=x=>26*Math.sin((x-30)/33.4),b=x=>26*Math.sin((x-30)/33.4+Math.PI*p);return w(48,a,C.blue)+w(114,b,C.ac)+w(190,x=>a(x)+b(x),C.ink,7)}},
-stamp:{once:2800,h:()=>'Yes, with two squares.',
-  p:()=>'Take a square stamp that covers one square inch. Press it down with its middle on every point of a square inch of paper. The ink spreads over four square inches.',
-  c:'You give up the idea that the ones have no shape. Two lines added this way still make 2, and two cubes make 8.',
-  d:p=>{const s=88,x0=196,y0=76,n=p*4,seg=Math.min(3,Math.floor(n)),q=n-seg,K=[[0,0],[s,0],[s,s],[0,s],[0,0]],px=mix(K[seg][0],K[seg+1][0],q),py=mix(K[seg][1],K[seg+1][1],q);let ink='';for(let i=0;i<=seg;i++){const e=i<seg?K[i+1]:[px,py],a=K[i],x=Math.min(a[0],e[0]),y=Math.min(a[1],e[1]);ink+=`<rect x="${x0+x-s/2}" y="${y0+y-s/2}" width="${Math.abs(a[0]-e[0])+s}" height="${Math.abs(a[1]-e[1])+s}" fill="${C.gold}"/>`}return ink+`<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="none" stroke="${C.ink}" stroke-width="4"/><rect x="${x0+px-s/2}" y="${y0+py-s/2}" width="${s}" height="${s}" fill="none" stroke="${C.ac}" stroke-width="6"/>`}},
+square:{once:2600,h:()=>'Yes, if a square grows both ways.',
+  p:()=>'Take a square one inch wide and one inch tall. Add one more inch to its width and one more inch to its height. The new square is as big as four of the one you started with.',
+  c:'You give up the idea that the ones have no shape. A line grown this way still makes 2, and a cube makes 8.',
+  d:p=>{const s=92,x0=148,y0=212,w=s*(1+Math.min(1,p*2)),h=s*(1+Math.max(0,p*2-1)),R=(x,y,a,b,c)=>a<1||b<1?'':`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${c}" stroke="${C.ink}" stroke-width="4"/>`;
+    return R(x0,y0-s,s,s,'#ff9a82')+R(x0+s,y0-s,w-s,s,C.gold)+R(x0,y0-h,s,h-s,C.gold)+R(x0+s,y0-h,w-s,h-s,C.gold)}},
 walk:{h:()=>'Yes, if you turn a corner.',
   p:()=>`Walk one mile, turn ${f(2*Math.acos(t/2)*180/Math.PI,0)}° and walk one more mile. You are now ${f(t)} miles from where you started. Every answer between 0 and 2 is a walk with its own turn.`,
   c:'You give up having a single answer, because it now depends on the turn.',
@@ -142,7 +143,7 @@ lean:{h:()=>'Yes, if adding leans the other way.',
   d:()=>{const k=Math.min(1,Math.asinh(-t)/6),y=78+112*k;return line(40,78,440,78,C.mute,3,'stroke-dasharray="2 10"')+`<path d="M40 78Q240 ${2*y-78} 440 78" fill="none" stroke="${C.ac}" stroke-width="9" stroke-linecap="round"/>`+[150,330].map(x=>{const q=(x-40)/400,by=78+4*q*(1-q)*(y-78);return`<circle cx="${x}" cy="${by-32}" r="27" fill="${C.ink}"/><text x="${x}" y="${by-23}" fill="#fff" text-anchor="middle" font-size="27">1</text>`}).join('')+label(240,Math.min(232,y+32),f(t),26)}}
 };
 function speed(){const x=4/(t*t),om=x/(1+Math.sqrt(1-x));if(om===0)return'a hair under the speed of light';if(om<1e-9)return'a speed within one part in 10'+sup(Math.floor(-Math.log10(om)))+' of the speed of light';return Number(((1-om)*100).toFixed(Math.max(0,Math.min(10,Math.ceil(-Math.log10(om))-1))))+'% of the speed of light'}
-const which=()=>t===2?'pebbles':t===1?'drops':t===0?'ripples':t===4?'stamp':t<0?'lean':t<2?'walk':'rocket';
+const which=()=>t===2?'pebbles':t===1?'drops':t===0?'ripples':t===4?'square':t<0?'lean':t<2?'walk':'rocket';
 
 /* ---------- the ruler ---------- */
 const cv=$('ruler'),cx=cv.getContext('2d');let W=0,H=0;
@@ -171,7 +172,7 @@ function draw(){if(!W)return;const mid=W/2,half=mid/PX,top=66,bot=H-18,X=v=>mid+
     if(k==='p'){glow('#eafff6',12);cx.beginPath();cx.ellipse(-10,2,9.5,7,0,0,7);cx.ellipse(10,2,9.5,7,0,0,7);cx.fill()}
     if(k==='d'){glow('#7fb4ff',14);cx.beginPath();cx.moveTo(0,-15);cx.bezierCurveTo(4,-6,10,-2,10,5);cx.arc(0,5,10,0,Math.PI);cx.bezierCurveTo(-10,-2,-4,-6,0,-15);cx.fill()}
     if(k==='w'){glow('#7fe0b8',14);cx.lineWidth=3.5;cx.lineCap='round';cx.beginPath();for(let i=-18;i<=18;i++)cx[i>-18?'lineTo':'moveTo'](i,6*Math.sin(i/5.7));cx.stroke()}
-    if(k==='s'){glow('#ffd23f',14);cx.fillRect(-13,-13,26,26);cx.shadowBlur=0;cx.strokeStyle='#07402f';cx.lineWidth=2;cx.strokeRect(-6.5,-6.5,13,13)}
+    if(k==='s'){glow('#ffd23f',14);cx.fillRect(-14,-14,28,28);cx.shadowBlur=0;for(const [x,y] of[[-14,-14],[1,-14],[1,1],[-14,1]]){cx.fillStyle=x<0&&y>0?'#ff9a82':'#eafff6';cx.fillRect(x,y,13,13)}}
     cx.restore()}
   /* the needle */
   glow('#ffd23f',26);cx.fillRect(mid-2,34,4,bot-66);cx.beginPath();cx.arc(mid,32,10,0,7);cx.fill();cx.shadowBlur=0}
@@ -207,7 +208,7 @@ drag(cv,-1);drag(num,1);
 num.addEventListener('keydown',e=>{const s=e.shiftKey?.25:.05,d={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s}[e.key];if(e.key==='Home'){setT(2);e.preventDefault()}if(!d)return;e.preventDefault();stop();started=true;let n=u;const was=t;do{n+=d;setU(n)}while(t===was&&Math.abs(n)<700);u=n});
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{started=true;go(+b.dataset.t)}));
 addEventListener('resize',size);document.fonts?.addEventListener('loadingdone',draw);
-const h=location.hash.match(/^#(-?\d+(?:\.\d+)?)$/);if(h)t=+h[1],u=Math.asinh(t-2);
+const h=location.hash.match(/^#(-?\d+(?:\.\d+)?(?:e[+-]?\d{1,3})?)$/);if(h)t=+h[1],u=Math.asinh(t-2);
 size();render();
 /* one small nudge shows that the ruler moves */
 if(!still&&!h)setTimeout(()=>{if(started)return;aim=2;const s=performance.now(),n=q=>{if(started)return;const p=(q-s)/1500;if(p<1){setU(.42*Math.sin(Math.PI*p)**2);glide=requestAnimationFrame(n)}else{glide=0;aim=null;setT(2)}};glide=requestAnimationFrame(n)},900);
