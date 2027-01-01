@@ -11,13 +11,13 @@ const AT=window.ATLAS,TC=['#4fe3a3','#5bbcff','#a9b8ff','#7f9c92','#ff9f40','#d5
  ED=AT.E.map((e,i)=>({i,a:e[0],b:e[1],t:e[2],ty:e[3],note:e[4],rec:e[5],st:e[6]}));
 ED.forEach(e=>{ND[e.a].adj.push(e);ND[e.b].adj.push(e)});
 const CORNER=Array.from({length:16},(_,b)=>ND.findIndex(n=>n.kind==='theory'&&n.own===b));
-const TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TAU=Math.PI*2,turn=a=>{a%=TAU;return a>Math.PI?a-TAU:a<-Math.PI?a+TAU:a},mix=(a,b,t)=>a+(b-a)*t,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 ND.forEach(n=>{let v;do v=[rnd()*2-1,rnd()*2-1,rnd()*2-1];while(Math.hypot(...v)>1);n.D=n.kind==='theory'?[0,0,0]:v.map(x=>x*.46)});
 const glow=c=>{const k=document.createElement('canvas');k.width=k.height=64;const g=k.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.16,c);r.addColorStop(.3,c+'66');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return k};
 const SP={gold:glow('#ffd23f'),ice:glow('#bff5dc'),dim:glow('#4a8f76'),blue:glow('#5bbcff')};
 class Atlas{
- constructor(cv,o){Object.assign(this,{cv,c:cv.getContext('2d'),view:'wheel',m:[1,0,0],ry:.4,rx:-.25,rw:.35,spin:0,zoom:1,sel:-1,type:-1,path:null,live:false,drift:!calm,mx:.5,my:.5,sc:1,...o});this.m=['wheel','space','tess'].map(v=>+(v===this.view));
+ constructor(cv,o){Object.assign(this,{cv,c:cv.getContext('2d'),view:'wheel',m:[1,0,0],ry:.4,rx:-.25,rw:.35,spin:0,vel:0,held:false,zoom:1,sel:-1,type:-1,path:null,live:false,drift:!calm,mx:.5,my:.5,sc:1,...o});this.m=['wheel','space','tess'].map(v=>+(v===this.view));
   new ResizeObserver(()=>this.size()).observe(cv);document.fonts?.addEventListener('loadingdone',()=>this.size());if(o.touch)this.bind();this.loop=this.loop.bind(this)}
  size(){const r=this.cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);this.W=r.width;this.H=r.height;this.cv.width=r.width*d;this.cv.height=r.height*d;this.d=d;this.dirty=true;
   /* on the front page the cloud keeps to the right of the words beside it */
@@ -26,8 +26,9 @@ class Atlas{
  start(){if(!this.live){this.live=true;this.size();this.last=performance.now();requestAnimationFrame(this.loop)}}
  stop(){this.live=false}
  loop(t){if(!this.live)return;const dt=Math.min(.05,(t-this.last)/1000);this.last=t;const g=['wheel','space','tess'].map(v=>+(v===this.view));let mv=false;this.m=this.m.map((x,i)=>{const d=g[i]-x;if(Math.abs(d)<.002)return g[i];mv=true;return x+d*(calm?1:Math.min(1,dt*4.2))});
-  if(this.drift){this.ry+=dt*.09;this.rw+=dt*.16;this.spin+=dt*(this.hero?.02:0);if(this.view!=='wheel'||this.hero)mv=true}
-  if(this.aim!=null&&this.view==='wheel'){const q=((this.aim-this.spin+Math.PI*3)%TAU)-Math.PI;if(Math.abs(q)<.004)this.aim=null;this.spin+=q*(calm?1:Math.min(1,dt*4));mv=true}if(mv||this.dirty){this.dirty=false;this.draw()}requestAnimationFrame(this.loop)}
+  if(this.drift){this.ry+=dt*.09;this.rw+=dt*.16;this.spin+=dt*(this.hero?.02:this.touch&&this.view==='wheel'&&!this.held&&!this.vel&&this.aim==null&&this.sel<0?-.07:0);if(this.view!=='wheel'||this.hero)mv=true;else if(this.touch&&this.sel<0&&(this.wait=(this.wait||0)+dt)>.03){this.wait=0;mv=true}}
+  if(this.vel&&!this.held){this.spin+=this.vel*dt;this.vel*=Math.exp(-dt*1.5);if(Math.abs(this.vel)<.06)this.vel=0;mv=true}
+  if(this.aim!=null&&this.view==='wheel'){const q=turn(this.aim-this.spin);if(Math.abs(q)<.004)this.aim=null;this.spin+=q*(calm?1:Math.min(1,dt*4));mv=true}if(mv||this.dirty){this.dirty=false;this.draw()}requestAnimationFrame(this.loop)}
  lay(){if(this.hero){const w=this.W>700;this.mx=w?.73:.5;this.my=w?.54:.53;this.sc=this.tx?.98:.94}else if(this.W<600){const g=this.sel>=0&&this.view==='wheel'?.37:.5;this.mx+=(g-this.mx)*(calm?1:.14);if(Math.abs(g-this.mx)>.002)this.dirty=true}const {W,H,m}=this;let S=Math.min(W*(this.wide||.5),H*.5),cx=W*this.mx;if(this.tx&&cx-S<this.tx){S=Math.min(S,(W-this.tx)/2);cx=this.tx+S}const cy=H*this.my,Rw=S*(this.hero?.95:W<600?.62:.72)*this.zoom,Rs=S*.86*this.zoom*this.sc,Rt=S*.9*this.zoom*this.sc;
   const cy1=Math.cos(this.ry),sy1=Math.sin(this.ry),cx1=Math.cos(this.rx),sx1=Math.sin(this.rx),cw=Math.cos(this.rw),sw=Math.sin(this.rw);
   const sp=(x,y,z)=>{const X=x*cy1+z*sy1,Z=-x*sy1+z*cy1,Y=y*cx1-Z*sx1,Z2=y*sx1+Z*cx1,k=2.6/(2.6-Z2);return[X*k,Y*k,Z2]};
@@ -62,10 +63,26 @@ class Atlas{
    else if(!on){ND.forEach(n=>{if(n.prob>=0)this.box.push([P[n.i].x+2,P[n.i].y-19,P[n.i].x+24,P[n.i].y+3])});this.probs(ls);AT.R.forEach((r,g)=>{const q=ND.filter(n=>n.g===g),x=q.reduce((a,n)=>a+P[n.i].x,0)/q.length,y=q.reduce((a,n)=>a+P[n.i].y,0)/q.length,z=q.reduce((a,n)=>a+P[n.i].z,0)/q.length;c.globalAlpha=.45+.55*Math.max(0,Math.min(1,(z+.5)));put(x,y,r[1],'#e9fff6',600,s)});c.globalAlpha=1}}
   if(m[0]>.6&&!on)this.probs(ls)}
  probs(){const {P,m}=this,{cx,cy}=this.geo,put=[];ND.forEach(n=>{if(n.prob<0)return;const p=P[n.i],a=p.a,w=m[0]>.6;let k=w?-15:0,x,y;do{x=p.x+(w?Math.cos(a)*k:12);y=p.y+(w?Math.sin(a)*k:-9-2*k);k-=7}while(k>-60&&put.some(q=>Math.abs(q[0]-x)<18&&Math.abs(q[1]-y)<15));put.push([x,y]);this.say(x,y,n.prob+1,'center','#ffd23f',"700 14px 'Schibsted Grotesk',sans-serif")})}
- hit(x,y){let b=-1,d=26;this.P.forEach((p,i)=>{if(ND[i].own<0&&this.m[2]>.5)return;const q=Math.hypot(p.x-x,p.y-y)-(ND[i].prob>=0||(this.m[2]>.5&&ND[i].kind==='theory')?7:0);if(q<d){d=q;b=i}});return b}
- bind(){const cv=this.cv;let s=null;cv.addEventListener('pointerdown',e=>{s={x:e.clientX,y:e.clientY,mv:0};cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(!s){cv.style.cursor=this.P&&this.hit(e.clientX-r.left,e.clientY-r.top)>=0?'pointer':'grab';return}const dx=e.clientX-s.x,dy=e.clientY-s.y;s.mv+=Math.abs(dx)+Math.abs(dy);if(s.mv<6)return;this.drift=false;this.aim=null;if(this.view==='wheel'){const g=this.geo,a=Math.atan2(s.y-r.top-g.cy,s.x-r.left-g.cx),b=Math.atan2(e.clientY-r.top-g.cy,e.clientX-r.left-g.cx);this.spin+=((b-a+Math.PI*3)%TAU)-Math.PI}else{if(this.view==='tess')this.rw+=dx*.004;this.ry+=dx*.007;this.rx=Math.max(-1.4,Math.min(1.4,this.rx-dy*.006))}s.x=e.clientX;s.y=e.clientY;this.dirty=true;this.moved&&this.moved()});
-  const up=e=>{if(s&&s.mv<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),i=this.hit(e.clientX-r.left,e.clientY-r.top);this.pick(i)}s=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+ hit(x,y){let b=-1,d=26;this.P?.forEach((p,i)=>{if(ND[i].own<0&&this.m[2]>.5)return;const q=Math.hypot(p.x-x,p.y-y)-(ND[i].prob>=0||(this.m[2]>.5&&ND[i].kind==='theory')?7:0);if(q<d){d=q;b=i}});return b}
+ bind(){const cv=this.cv;let s=null;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  /* a finger that lands on the wheel turns it, and a finger that lands beside it scrolls the page */
+  cv.addEventListener('touchstart',e=>{const g=this.geo;if(this.view!=='wheel'||!g||e.touches.length!==1||!e.cancelable||window.visualViewport?.scale>1.01)return;const[x,y]=at(e.touches[0]);if(Math.hypot(x-g.cx,y-g.cy)>g.Rw+34)return;e.preventDefault();const f=document.activeElement;if(f?.tagName==='INPUT')f.blur()},{passive:false});
+  cv.addEventListener('pointerdown',e=>{if(e.button||e.isPrimary===false)return;s={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:e.timeStamp,on:false,stop:Math.abs(this.vel)>.3};this.held=true;this.vel=0;cv.setPointerCapture(e.pointerId)});
+  const up=e=>{if(!s||e.pointerId!==s.id)return;const w=s;s=null;this.held=false;if(calm||!w.on||e.type!=='pointerup'||e.timeStamp-w.t>90)this.vel=0;
+   /* a tap that only stops a spinning wheel chooses nothing */
+   if(!w.on&&!w.stop&&e.type==='pointerup')this.pick(this.hit(...at(e)))};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointermove',e=>{const[x,y]=at(e);if(!s){cv.style.cursor=this.P&&this.hit(x,y)>=0?'pointer':'grab';return}if(e.pointerId!==s.id||!this.geo)return;if(e.pointerType==='mouse'&&!e.buttons)return up(e);
+   const dx=e.clientX-s.x,dy=e.clientY-s.y,g=this.geo,px=x-dx-g.cx,py=y-dy-g.cy,lo=g.Rw*.45;
+   if(!s.on){if(Math.hypot(e.clientX-s.x0,e.clientY-s.y0)<(e.pointerType==='touch'?10:6))return;s.on=true;const r=Math.hypot(px,py);
+    /* a pull that starts in the middle, or heads straight across it, rolls the wheel along one direction, chosen once */
+    s.mid=r<lo||-(px*dx+py*dy)>.9*r*Math.hypot(dx,dy);s.flat=Math.abs(dx)>Math.abs(dy)}
+   /* once the finger follows the rim, so does the wheel */
+   if(s.mid&&Math.hypot(px,py)>lo&&Math.abs(px*dy-py*dx)>.7*Math.hypot(px,py)*Math.hypot(dx,dy))s.mid=false;
+   this.aim=null;if(this.view==='wheel'){const d=s.mid?(s.flat?dx:dy)/g.Rw:(px*dy-py*dx)/Math.max(px*px+py*py,lo*lo);this.spin+=d;
+    const dt=Math.max(.004,(e.timeStamp-s.t)/1000);this.vel=mix(this.vel,Math.max(-9,Math.min(9,d/dt)),.4);s.t=e.timeStamp}
+   else{this.drift=false;if(this.view==='tess')this.rw+=dx*.004;this.ry+=dx*.007;this.rx=Math.max(-1.4,Math.min(1.4,this.rx-dy*.006))}s.x=e.clientX;s.y=e.clientY;this.dirty=true;this.moved&&this.moved()});
+  cv.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k||this.view!=='wheel'||e.altKey||e.ctrlKey||e.metaKey)return;e.preventDefault();this.aim=null;if(calm)this.spin+=k*.12;else this.vel=k*Math.min(3,Math.abs(this.vel)+.7);this.dirty=true})}
 }
 
 /* front page: the slow cloud behind the title. It rests when it is off the screen. */
@@ -79,6 +96,8 @@ document.querySelectorAll('canvas[data-node]').forEach(cv=>{const a=new Atlas(cv
 if($('acv')){
 const big=new Atlas($('acv'),{touch:true,pick:i=>choose(i),moved:()=>drawMotion()});
 let from1=-1;
+/* the group that stands at the top when the page opens. Change the name to change the first thing seen. */
+const FIRST='Black holes';big.spin=-(AT.R.find(r=>r[0]===FIRST)||AT.R[0])[2];
 const cap=s=>s[0].toUpperCase()+s.slice(1),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const route=(a,b)=>{const pv={[a]:null},q=[a];while(q.length){const u=q.shift();if(u===b)break;ND[u].adj.forEach(e=>{const v=e.a===u?e.b:e.a;if(!(v in pv)){pv[v]=[u,e];q.push(v)}})}if(!(b in pv))return null;const n=[b],es=[];let v=b;while(pv[v]){es.unshift(pv[v][1]);v=pv[v][0];n.unshift(v)}return{n,e:es.map(e=>e.i),es}};
 const rel=(e,i)=>{const o=e.a===i?e.b:e.a,s=TS[e.ty][e.a===i?0:1];return`<li><button data-n="${o}"><i style="background:${TC[e.t]}"></i><span>${cap(s)} <b>${esc(ND[o].label)}</b></span></button><details><summary>How it is known</summary><p>${esc(e.note)}</p><p>${cap(e.st)}. Source is ${esc(e.rec||'not given')}.</p></details></li>`};
@@ -86,18 +105,18 @@ const home=()=>`<h2>Tap any light</h2><p>Each point is an equation, a theory, an
 const drawPanel=()=>{const i=big.sel,p=$('apn');p.scrollTop=0;if(big.path){const r=big.path;p.innerHTML=`<button class="bk" data-n="-1">Clear</button><h2>A path of ${r.es.length} ${r.es.length===1?'link':'links'}</h2><p>From ${esc(ND[r.n[0]].label)} to ${esc(ND[r.n.at(-1)].label)}. This is a shortest path through the atlas, and a chain of links is not a proof.</p><ul>${r.es.map((e,k)=>rel(e,r.n[k])).join('')}</ul>`;return}
  if(i<0){p.innerHTML=home();return}const n=ND[i],A=n.adj.filter(e=>big.type<0||e.t===big.type),sh=A.slice(0,8);
  p.innerHTML=`<button class="bk" data-n="-1">Clear</button><h2>${esc(n.label)}</h2><p class="kd">${n.prob>=0?`Problem ${n.prob+1}. `:''}${cap(n.kind)}${n.st===n.kind?'':', '+n.st}.</p>${n.f?`<div class="fm">${esc(n.f)}</div>`:''}<p>${esc(n.plain)}</p><div class="ac">${n.prob>=0?`<a class="g" href="${plate(n.page||PROBS[n.prob])}">Open problem ${n.prob+1}</a>`:n.page?`<a href="${plate(n.page)}">Read conjecture ${pad(n.page)}</a>`:''}<button data-from="${i}">Find a path from here</button></div><h3>${A.length} ${A.length===1?'relation':'relations'}</h3><ul>${sh.map(e=>rel(e,i)).join('')}</ul>${A.length>8?`<button data-more="${i}">Show all ${A.length}</button>`:''}`};
-const choose=i=>{if(from1>=0&&i>=0&&i!==from1){big.path=route(from1,i);big.sel=i;if(!big.path)$('hint').textContent='No path joins those two.';from1=-1;$('hint').textContent=big.path?'':'No path joins those two.'}else{big.path=null;big.sel=i;from1=-1;$('hint').textContent=''}if(big.sel>=0)big.aim=(Math.PI/2-ND[big.sel].th+TAU*3)%TAU;const ch=$('chip');ch.hidden=big.sel<0;if(big.sel>=0)ch.textContent='Read about '+ND[big.sel].label;big.dirty=true;drawPanel();if(!big.path)try{history.replaceState(null,'','#'+(i>=0?slug(i):big.view))}catch{}};
+const choose=i=>{big.vel=0;if(from1>=0&&i>=0&&i!==from1){big.path=route(from1,i);big.sel=i;if(!big.path)$('hint').textContent='No path joins those two.';from1=-1;$('hint').textContent=big.path?'':'No path joins those two.'}else{big.path=null;big.sel=i;from1=-1;$('hint').textContent=''}if(big.sel>=0)big.aim=(Math.PI/2-ND[big.sel].th+TAU*3)%TAU;const ch=$('chip');ch.hidden=big.sel<0;if(big.sel>=0)ch.textContent='Read about '+ND[big.sel].label;big.dirty=true;drawPanel();drawMotion();if(!big.path)try{history.replaceState(null,'','#'+(i>=0?slug(i):big.view))}catch{}};
 const slug=i=>ND[i].label.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const drawMotion=()=>{const b=$('mot');b.hidden=big.view==='wheel';b.textContent=big.drift?'Pause':'Let it turn'};
-const drawBar=()=>{document.querySelectorAll('[data-av]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.av===big.view));$('leg').innerHTML=TN.map((t,i)=>`<button data-ty="${i}" aria-pressed="${big.type===i}"><i style="background:${TC[i]}"></i>${t}</button>`).join('');$('vh').textContent={wheel:'The rim holds every idea, grouped by subject, and the strands are the relations. Drag to spin it.',space:'Ideas with many relations in common sit close together. Drag to turn it.',tess:'The sixteen corners are the theories you get by switching c, G, ħ and k_B on or off. Every other idea floats by the theory it is fewest links from. Drag to turn it.'}[big.view];drawMotion()};
+const drawMotion=()=>{const b=$('mot');b.hidden=big.view==='wheel'&&big.sel>=0;b.textContent=big.drift?'Pause':'Let it turn'};
+const drawBar=()=>{document.querySelectorAll('[data-av]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.av===big.view));$('leg').innerHTML=TN.map((t,i)=>`<button data-ty="${i}" aria-pressed="${big.type===i}"><i style="background:${TC[i]}"></i>${t}</button>`).join('');$('vh').textContent={wheel:'The rim holds every idea, grouped by subject, and the strands are the relations. '+(calm?'':'It turns by itself. ')+'Drag or flick it, or use the arrow keys.',space:'Ideas with many relations in common sit close together. Drag to turn it.',tess:'The sixteen corners are the theories you get by switching c, G, ħ and k_B on or off. Every other idea floats by the theory it is fewest links from. Drag to turn it.'}[big.view];drawMotion()};
 $('afind').innerHTML=ND.map(n=>`<option value="${esc(n.label).replace(/"/g,'&quot;')}">`).join('');
 $('aq').onchange=e=>{const v=e.target.value.toLowerCase().trim();if(!v)return;const n=ND.find(n=>n.label.toLowerCase()===v)||ND.find(n=>n.label.toLowerCase().includes(v));if(n){choose(n.i);e.target.value=''}else $('hint').textContent='No idea has that name.'};
 $('aq').oninput=()=>{if(from1<0)$('hint').textContent=''};
 $('acount').textContent=`${ND.length} ideas and ${ED.length} relations between them. Open any relation to see how it is known.`;
 drawPanel();drawBar();
-const atlasClick=(b,d)=>{if(d.av){big.view=d.av;big.zoom=1;if(!calm)big.drift=true;drawBar();if(big.sel<0)try{history.replaceState(null,'','#'+d.av)}catch{}}else if(d.ty){big.type=big.type===+d.ty?-1:+d.ty;drawBar();drawPanel()}else if(d.n)choose(+d.n);else if(d.pn)choose(ND.findIndex(n=>n.prob===+d.pn));else if(d.from){from1=+d.from;$('hint').textContent='Now tap the idea you want to reach.';const t=document.querySelector('.tl');if(t.getBoundingClientRect().top<0||$('acv').getBoundingClientRect().bottom>innerHeight)t.scrollIntoView()}else if(d.more){const i=+d.more;b.previousElementSibling.innerHTML=ND[i].adj.filter(e=>big.type<0||e.t===big.type).map(e=>rel(e,i)).join('');b.remove()}else if(d.zm)big.zoom=Math.max(.7,Math.min(3,big.zoom*+d.zm));else if('read'in d)$('apn').scrollIntoView();else if('mot'in d){big.drift=!big.drift;drawMotion()}else return false;big.dirty=true;return true};
+const atlasClick=(b,d)=>{if(d.av){big.view=d.av;big.vel=0;big.zoom=1;if(!calm)big.drift=true;drawBar();if(big.sel<0)try{history.replaceState(null,'','#'+d.av)}catch{}}else if(d.ty){big.type=big.type===+d.ty?-1:+d.ty;drawBar();drawPanel()}else if(d.n)choose(+d.n);else if(d.pn)choose(ND.findIndex(n=>n.prob===+d.pn));else if(d.from){from1=+d.from;$('hint').textContent='Now tap the idea you want to reach.';const t=document.querySelector('.tl');if(t.getBoundingClientRect().top<0||$('acv').getBoundingClientRect().bottom>innerHeight)t.scrollIntoView()}else if(d.more){const i=+d.more;b.previousElementSibling.innerHTML=ND[i].adj.filter(e=>big.type<0||e.t===big.type).map(e=>rel(e,i)).join('');b.remove()}else if(d.zm)big.zoom=Math.max(.7,Math.min(3,big.zoom*+d.zm));else if('read'in d)$('apn').scrollIntoView();else if('mot'in d){big.drift=!big.drift;if(!big.drift){big.vel=0;if(big.sel<0)big.aim=null}drawMotion()}else return false;big.dirty=true;return true};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(from1<0&&(b||e.target===$('hint')))$('hint').textContent='';if(b)atlasClick(b,b.dataset)});
 const fromHash=()=>{const h=location.hash.slice(1).replace('tesseract','tess');if(['wheel','space','tess'].includes(h)){big.view=h;drawBar();big.dirty=true}else if(h){const n=ND.find(n=>slug(n.i)===h);if(n&&n.i!==big.sel)choose(n.i)}};
-fromHash();addEventListener('hashchange',fromHash);big.start();
+fromHash();addEventListener('hashchange',fromHash);seen(big,$('acv'));
 }
 }
