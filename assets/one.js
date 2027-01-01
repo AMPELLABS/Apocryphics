@@ -9,11 +9,18 @@ function sci(x){const e=Math.floor(Math.log10(Math.abs(x)));let m=Math.round(x/1
   const s=m<0?'−':'';m=Math.abs(m);if(m===10)return s+'10'+sup(e+1);return s+(m===1?'':m+' × ')+'10'+sup(e)}
 function f(x,d=3){ if(!isFinite(x))return '∞'; if(Math.abs(x)<5e-10)return '0'; if(Math.abs(x)>=1e9)return sci(x);
   if(Math.abs(x)>=1000)d=Math.min(d,1);
-  return x.toLocaleString('en-US',{maximumFractionDigits:d}).replace('-','−')}
+  return x.toLocaleString('en-US',{maximumFractionDigits:d}).replace(/^-0$/,'0').replace('-','−')}
 /* n + g, with enough digits that the gap g from the whole number n is never rounded away */
 function near(n,g){const a=Math.abs(g);if(a<1e-9)return f(n)+(g<0?' − ':' + ')+sci(a);if(a>=1e9)return sci(g)+(n<0?' − ':' + ')+Math.abs(n);
   const x=n+g,e=.005*Math.min(a,Math.abs(x));let d=3;while(d<15&&Math.abs(+x.toFixed(d)-x)>e)d++;
   return x.toLocaleString('en-US',{maximumFractionDigits:d}).replace('-','−')}
+/* an answer that is not a whole number is never shown as one: 0.0001 stays 0.0001 and 2.0000001 stays 2.0000001 */
+function full(x){const n=Math.round(x);if(x===n||Math.abs(x)>=1e9||Math.abs(x-n)>=(Math.abs(x)>=1000?.05:5e-4))return f(x);return n===0&&Math.abs(x)<1e-9?sci(x):near(n,x-n)}
+/* the same care for a number worked out from the answer, where the last few digits are only rounding in the machine */
+function calc(x){const n=Math.round(x);return Math.abs(x-n)<=4e-15*Math.max(1,Math.abs(n))&&(n!==0||x===0)?f(n):full(x)}
+/* the turn that gives the answer t, never rounded to the turn of another answer (0° gives 2, 120° gives 1, 180° gives 0) */
+function turn(d){const a=2*Math.acos(t/2)*180/Math.PI,at=[2,1,0].includes(t),hit=()=>[0,120,180].includes(+a.toFixed(d));
+  if(at)return f(Math.round(a));while(d<12&&hit())d++;return(hit()?'almost ':'')+f(a,d)}
 const b=x=>'<b>'+x+'</b>';
 function niceCeil(x){const p=10**Math.floor(Math.log10(x));for(const m of[1,2,5,10])if(m*p>=x)return m*p;return 10*p}
 function snap(v){const ppu=PX/Math.hypot(1,v-2);
@@ -30,9 +37,9 @@ function lead(){
   if(t===1)return 'Subtraction is given up. One raindrop poured into another is one raindrop, and nobody can take the first raindrop back out.';
   if(t===3)return 'The single answer is given up. Two electrons settle into an arrangement with three states or an arrangement with one, so this 3 always arrives with a 1 beside it.';
   if(t===0)return 'Counting onward is given up. Two ripples that meet exactly out of step leave the water flat, and a clock with two hours comes back round to nothing.';
-  if(t>0&&t<2)return 'The single answer is given up. Two ripples of height one leave the water at height '+f(t)+' when their timing differs by '+f(2*Math.acos(t/2)*180/Math.PI,1)+'°, and a different timing gives a different answer.';
-  if(t>2)return 'No law of arithmetic is given up, and the price is paid in the ruler. On a slide rule whose marks sit '+f(h)+' apart, one length laid after another reads '+f(t)+', and the answer now depends on the unit.';
-  return 'The pull toward the larger number is given up. On a ruler whose spacing is '+f(h)+', which is below zero, the sum comes out lower than both of the numbers added, and one plus one reads '+f(t)+'.';
+  if(t>0&&t<2)return 'The single answer is given up. Two ripples of height one leave the water at height '+full(t)+' when their timing differs by '+turn(1)+'°, and a different timing gives a different answer.';
+  if(t>2)return 'No law of arithmetic is given up, and the price is paid in the ruler. On a slide rule whose marks sit '+calc(h)+' apart, one length laid after another reads '+full(t)+', and the answer now depends on the unit.';
+  return 'The pull toward the larger number is given up. On a ruler whose spacing is '+calc(h)+', which is below zero, the sum comes out lower than both of the numbers added, and one plus one reads '+full(t)+'.';
 }
 
 /* ---------- the roads ---------- */
@@ -43,52 +50,51 @@ const ROADS=[
     for(let x=8;x<72;x+=g)s+='<line x1="'+x+'" y1="16" x2="'+x+'" y2="28" stroke="var(--paper)" stroke-width="1.5"/>';return s},
   say(){const h=(t-1)/LN2;
     if(t===1)return{open:1,p:'At a spacing of exactly zero, one plus one is 1.',c:'The price is subtraction, which is lost at this setting.'};
-    if(t>1)return{open:1,p:'A ruler whose marks sit '+b(f(h))+' apart reads one plus one as '+b(f(t))+'.',c:'This costs no law, because every setting above zero is ordinary arithmetic on another ruler.'};
-    return{open:1,p:'A ruler whose spacing is '+b(f(h))+' reads one plus one as '+b(f(t))+'.',c:'Below zero the sum comes out lower than both of the numbers added. Grouping still holds.'}}},
+    if(t>1)return{open:1,p:'A ruler whose marks sit '+b(calc(h))+' apart reads one plus one as '+b(full(t))+'.',c:'This costs no law, because every setting above zero is ordinary arithmetic on another ruler.'};
+    return{open:1,p:'A ruler whose spacing is '+b(calc(h))+' reads one plus one as '+b(full(t))+'.',c:'Below zero the sum comes out lower than both of the numbers added. Grouping still holds.'}}},
  {name:'A turn in space',plate:'Conjectures 041 and 005',
   glyph(){const a=(t>=0&&t<=2)?2*Math.acos(t/2):(t>2?0:Math.PI);const x2=38+26*Math.cos(a),y2=42-26*Math.sin(a);
     return '<line x1="12" y1="42" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="1" stroke-dasharray="3 3"/><polyline points="12,42 38,42 '+x2+','+y2+'" fill="none" stroke="'+RED+'" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'},
-  say(){if(t<0||t>2)return{open:0,p:'This road does not reach '+f(t)+'.',c:'A turn in space can only take away from 2, and it stops at 0.'};
-    const a=2*Math.acos(t/2)*180/Math.PI;
+  say(){if(t<0||t>2)return{open:0,p:'This road does not reach '+full(t)+'.',c:'A turn in space can only take away from 2, and it stops at 0.'};
     if(t===2)return{open:1,p:'A walker who goes one mile and then one more mile without turning ends 2 miles from the start.',c:'No turn, no price.'};
-    return{open:1,p:'A walker who goes one mile, turns '+b(f(a,1)+'°')+' and goes one more mile ends '+b(f(t))+(t===1?' mile':' miles')+' from the start. Two ripples whose timing differs by that angle leave the water at the same height.',c:'The price is the single answer, because the sum now depends on the turn.'}}},
+    return{open:1,p:'A walker who goes one mile, turns '+b(turn(1)+'°')+' and goes one more mile ends '+b(full(t))+(t===1?' mile':' miles')+' from the start. Two ripples whose timing differs by that angle leave the water at the same height.',c:'The price is the single answer, because the sum now depends on the turn.'}}},
  {name:'A turn in time',plate:'Conjecture 041',
   glyph(){let be=0;if(t>2){const x=4/(t*t);be=Math.sqrt(1-x)}const kx=20+44*be;
     return '<line x1="20" y1="52" x2="20" y2="4" stroke="'+INK+'" stroke-width="1.5"/><polyline points="20,52 '+kx+',28 20,4" fill="none" stroke="'+YEL+'" stroke-width="3.5" stroke-linejoin="round"/>'},
-  say(){if(t<2)return{open:0,p:'This road does not reach '+f(t)+'.',c:'A turn in time can only add to 2.'};
+  say(){if(t<2)return{open:0,p:'This road does not reach '+full(t)+'.',c:'A turn in time can only add to 2.'};
     if(t===2)return{open:1,p:'A traveller whose ship never moves finds 2 years gone at home after 2 years on board.',c:'No turn, no price.'};
     const x=4/(t*t),om=x/(1+Math.sqrt(1-x));let sp;
     if(om===0)sp='a speed so close to the speed of light that this page cannot print the gap';
     else if(om<1e-9)sp='a speed within one part in '+b('10'+sup(Math.floor(-Math.log10(om))))+' of the speed of light';
-    else{const d=Math.max(2,Math.min(12,Math.ceil(-Math.log10(om))+1));sp=b(String(Number((1-om).toFixed(d))))+' of the speed of light'}
-    return{open:1,p:'A traveller who flies out for one year and back for one year at '+sp+' finds '+b(f(t))+' years gone at home.',c:'No law of arithmetic is lost. The turn happens in time, and a turn in time has no largest size.'}}},
+    else{const d=Math.max(2,Math.min(12,Math.ceil(-Math.log10(om))+1));sp=b(1-om<.01?(1-om).toLocaleString('en-US',{maximumSignificantDigits:2}):String(Number((1-om).toFixed(d))))+' of the speed of light'}
+    return{open:1,p:'A traveller who flies out for one year and back for one year at '+sp+' finds '+b(full(t))+' years gone at home.',c:'No law of arithmetic is lost. The turn happens in time, and a turn in time has no largest size.'}}},
  {name:'The dimension',plate:'Conjecture 040',
   glyph(){return '<rect x="8" y="14" width="18" height="18" fill="'+INK+'"/><rect x="34" y="6" width="34" height="34" fill="none" stroke="'+INK+'" stroke-width="2"/><rect x="34" y="6" width="17" height="17" fill="'+INK+'"/>'},
-  say(){if(t<=0)return{open:0,p:'This road does not reach '+f(t)+'.',c:'Two copies of a shape add to 2 to the power of their dimension, which is always above zero.'};
+  say(){if(t<=0)return{open:0,p:'This road does not reach '+full(t)+'.',c:'Two copies of a shape add to 2 to the power of their dimension, which is always above zero.'};
     const d=Math.log2(t);
-    return{open:1,p:'Two copies of one shape add to 2 to the power of their dimension, and that is '+b(f(t))+' in dimension '+b(f(d))+'.',c:t===2?'This is the line, where two stretches of length 1 have nothing to disagree about.':'The price is the idea that the ones have no shape. Shapes that are not copies of each other add to more.'}}},
+    return{open:1,p:'Two copies of one shape add to 2 to the power of their dimension, and that is '+b(full(t))+' in dimension '+b(calc(d))+'.',c:t===2?'This is the line, where two stretches of length 1 have nothing to disagree about.':'The price is the idea that the ones have no shape. Shapes that are not copies of each other add to more.'}}},
  {name:'The speed rule',plate:'Conjecture 005',
   glyph(){return '<circle cx="24" cy="28" r="14" fill="none" stroke="'+BLUE+'" stroke-width="3"/><circle cx="50" cy="28" r="14" fill="none" stroke="'+BLUE+'" stroke-width="3"/>'},
   say(){if(t===0)return{open:0,p:'This road does not reach 0.',c:'The rule (x + y)/(1 + κxy) gives every answer except zero.'};
-    const k=2/t-1;
+    const k=2/t-1,kap=Math.abs(k-1)<5e-4?near(1,2*(1-t)/t):near(-1,2/t);
     if(t===2)return{open:1,p:'With κ = 0 the rule (x + y)/(1 + κxy) is plain addition.',c:'No price at this setting.'};
     if(t===1)return{open:1,p:'With '+b('κ = 1')+' the rule (x + y)/(1 + κxy) is Einstein\'s rule for adding speeds, with the speed of light as the unit. One plus one is 1, so merging is how light adds.',c:'The price is that sums can no longer grow past 1. Order and grouping still hold.'};
-    if(k>0)return{open:1,p:'With '+b('κ = '+near(-1,2/t))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'The price is that sums can no longer grow past '+f(1/Math.sqrt(k))+'. Order and grouping still hold.'};
-    return{open:1,p:'With '+b('κ = '+near(-1,2/t))+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(f(t))+'.',c:'Order and grouping still hold. At this setting two numbers whose product is '+near(1,2/(t-2))+' add to infinity.'}}},
+    if(k>0)return{open:1,p:'With '+b('κ = '+kap)+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(full(t))+'.',c:'The price is that sums can no longer grow past '+calc(1/Math.sqrt(k))+'. Order and grouping still hold.'};
+    return{open:1,p:'With '+b('κ = '+kap)+' the rule (x + y)/(1 + κxy) gives one plus one as '+b(full(t))+'.',c:'Order and grouping still hold. At this setting two numbers whose product is '+near(1,2/(t-2))+' add to infinity.'}}},
  {name:'The ladder toward 3',plate:'Conjecture 005',
   glyph(){let s='';[0,1,PHI,2,2.247,2.414,2.532,2.618,2.732,2.802,2.85,2.9,2.95].forEach(r=>{const y=50-r*15;s+='<line x1="18" y1="'+y+'" x2="58" y2="'+y+'" stroke="'+RED+'" stroke-width="2"/>'});return s+'<line x1="18" y1="5" x2="58" y2="5" stroke="'+INK+'" stroke-width="1" stroke-dasharray="2 3"/>'},
-  say(){if(t<0)return{open:0,p:'This road does not reach '+f(t)+'.',c:'The ladder of fusion rules starts at 0 and climbs toward 3.'};
-    if(t>=3)return{open:1,p:'The ladder climbs toward 3 without arriving, and '+b(f(t))+' lies past its top, where Jones\'s theorem forbids nothing and every size occurs.',c:'The price is that sizes stop being whole numbers.'};
+  say(){if(t<0)return{open:0,p:'This road does not reach '+full(t)+'.',c:'The ladder of fusion rules starts at 0 and climbs toward 3.'};
+    if(t>=3)return{open:1,p:'The ladder climbs toward 3 without arriving, and '+b(full(t))+' lies past its top, where Jones\'s theorem forbids nothing and every size occurs.',c:'The price is that sizes stop being whole numbers.'};
     const n=Math.PI/Math.acos(Math.sqrt((t+1)/4)),k=Math.round(n)-2;
-    if(Math.abs(t-rung(k))<1e-6){const nm={1:', where the pair simply cancels',2:', which is the Ising rule',3:', which is the Fibonacci anyon, whose size is the golden ratio'}[k]||'';
-      return{open:1,p:'This is rung '+b(k)+' of the ladder'+nm+'. Two weakened electrons fuse to nothing or to a second answer of size '+b(f(t))+'.',c:'The price is that sizes stop being whole numbers.'}}
+    if(Math.abs(t-rung(k))<([1,2,4].includes(k)?1e-13:1e-6)){const nm={1:', where the pair simply cancels',2:', which is the Ising rule',3:', which is the Fibonacci anyon, whose size is the golden ratio'}[k]||'';
+      return{open:1,p:'This is rung '+b(k)+' of the ladder'+nm+'. Two weakened electrons fuse to nothing or to a second answer of size '+b(full(t))+'.',c:'The price is that sizes stop being whole numbers.'}}
     const k0=Math.floor(n)-2;
-    return{open:0,p:'The answer '+f(t)+' falls between rung '+k0+' at '+f(rung(k0))+' and rung '+(k0+1)+' at '+f(rung(k0+1))+'.',c:'Jones proved in 1983 that the sizes between the rungs cannot be built. This is the one rule the project has found that forbids answers.'}}},
+    return{open:0,p:'The answer '+full(t)+' falls between rung '+k0+' at '+f(rung(k0))+' and rung '+(k0+1)+' at '+f(rung(k0+1))+'.',c:'Jones proved in 1983 that the sizes between the rungs cannot be built. This is the one rule the project has found that forbids answers.'}}},
  {name:'Ones with an inside',plate:'Conjecture 005',
   glyph(){return '<circle cx="22" cy="28" r="15" fill="'+YEL+'"/><circle cx="17" cy="28" r="3" fill="'+INK+'"/><circle cx="27" cy="28" r="3" fill="'+INK+'"/><circle cx="54" cy="28" r="15" fill="'+YEL+'"/><circle cx="49" cy="28" r="3" fill="'+INK+'"/><circle cx="59" cy="28" r="3" fill="'+INK+'"/>'},
-  say(){if(t<-0.125)return{open:0,p:'This road does not reach '+f(t)+'.',c:'Its answers start at −0.125.'};
-    const s=(-1+Math.sqrt(1+8*t))/2,whole=Math.abs(s-Math.round(s))<1e-9;
-    return{open:1,p:'Two things with '+b(f(s))+' inner states each combine in a symmetric arrangement of size '+b(f(t))+' and an antisymmetric one of size '+b(t<1e9?f(t-s):f(t)+' − '+f(s))+'. The two sizes add back to '+f(s)+' × '+f(s)+'.',c:'The price is that the answer becomes a list. '+(whole?'This is established for whole numbers of inner states.':'Deligne built the mathematics in which the number of inner states can be any number.')}}},
+  say(){if(t<-0.125)return{open:0,p:'This road does not reach '+full(t)+'.',c:'Its answers start at −0.125.'};
+    const s=4*t/(1+Math.sqrt(1+8*t)),whole=Math.abs(s-Math.round(s))<=4e-15*Math.max(1,Math.abs(s))&&(Math.round(s)!==0||t===0);
+    return{open:1,p:'Two things with '+b(calc(s))+' inner states each combine in a symmetric arrangement of size '+b(full(t))+' and an antisymmetric one of size '+b(t<1e9?calc(t-s):full(t)+' − '+f(s))+'. The two sizes add back to '+calc(s)+' × '+calc(s)+'.',c:'The price is that the answer becomes a list. '+(whole?'This is established for whole numbers of inner states.':'Deligne built the mathematics in which the number of inner states can be any number.')}}},
  {name:'Crossings',plate:'Conjectures 005, 040 and 041',
   glyph(){return '<line x1="10" y1="10" x2="66" y2="46" stroke="'+INK+'" stroke-width="2"/><line x1="10" y1="46" x2="66" y2="10" stroke="'+INK+'" stroke-width="2"/><circle cx="38" cy="28" r="5" fill="'+RED+'"/>'},
   say(){const m={
@@ -130,19 +136,19 @@ square:{once:2600,h:()=>'Yes, if a square grows both ways.',
   d:p=>{const s=92,x0=148,y0=212,w=s*(1+Math.min(1,p*2)),h=s*(1+Math.max(0,p*2-1)),R=(x,y,a,b,c)=>a<1||b<1?'':`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${c}" stroke="${C.ink}" stroke-width="4"/>`;
     return R(x0,y0-s,s,s,'#ff9a82')+R(x0+s,y0-s,w-s,s,C.gold)+R(x0,y0-h,s,h-s,C.gold)+R(x0+s,y0-h,w-s,h-s,C.gold)}},
 walk:{h:()=>'Yes, if you turn a corner.',
-  p:()=>`Walk one mile, turn ${f(2*Math.acos(t/2)*180/Math.PI,0)}° and walk one more mile. You are now ${f(t)} miles from where you started. Every answer between 0 and 2 is a walk with its own turn.`,
+  p:()=>`Walk one mile, turn ${turn(0)}° and walk one more mile. You are now ${full(t)} miles from where you started. Every answer between 0 and 2 is a walk with its own turn.`,
   c:'You give up having a single answer, because it now depends on the turn.',
   d:()=>{const a=2*Math.acos(t/2),L=160,mx=240-L*(1+Math.cos(a))/2+0,x0=Math.max(40,mx),y0=204,x1=x0+L,x2=x1+L*Math.cos(a),y2=y0-L*Math.sin(a);return line(x0,y0,x2,y2,C.ink,4,'stroke-dasharray="2 11"')+line(x0,y0,x1,y0,C.ac,9)+line(x1,y0,x2,y2,C.blue,9)+`<circle cx="${x0}" cy="${y0}" r="10" fill="${C.ink}"/><circle cx="${x2}" cy="${y2}" r="13" fill="${C.gold}" stroke="${C.ink}" stroke-width="4"/>`}},
 rocket:{loop:5200,h:()=>'Yes, on a fast enough rocket.',
-  p:()=>`Fly away from Earth for one year by your own clock, turn round, and fly home for one more year. At ${speed()}, ${f(t)} years have gone by at home. Go faster and the answer grows, and it has no largest value.`,
+  p:()=>`Fly away from Earth for one year by your own clock, turn round, and fly home for one more year. At ${speed()}, ${full(t)} years have gone by at home. Go faster and the answer grows, and it has no largest value.`,
   c:'You give up the idea that every clock agrees. This is Einstein’s relativity, and it has been measured with real clocks.',
-  d:p=>{const be=Math.sqrt(1-Math.min(1,4/(t*t))),out=p<.5,q=out?p*2:2-p*2,x=112+290*q*Math.max(.15,be),y=out?70:104;return`<path d="M96 70H${112+290*Math.max(.15,be)}a17 17 0 0 1 0 34H96" fill="none" stroke="${C.mute}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="66" cy="87" r="36" fill="${C.blue}"/><path d="M40 74q15-14 30-4t22-6M36 98q18 12 30 2t26 6" stroke="${C.gold}" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(${x} ${y}) scale(${out?.85:-.85} .85)"><path d="M-24-13H8Q30-10 38 0 30 10 8 13H-24Z" fill="${C.ink}"/><path d="M-24-13L-36-24V24L-24 13Z" fill="${C.ac}"/><circle cx="8" cy="0" r="5" fill="${C.gold}"/></g>`+label(120,184,f(t),34)+label(120,214,'years at home')+label(370,184,'2',34)+label(370,214,'years on board')}},
+  d:p=>{const be=Math.sqrt(1-Math.min(1,4/(t*t))),out=p<.5,q=out?p*2:2-p*2,x=112+290*q*Math.max(.15,be),y=out?70:104;return`<path d="M96 70H${112+290*Math.max(.15,be)}a17 17 0 0 1 0 34H96" fill="none" stroke="${C.mute}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="66" cy="87" r="36" fill="${C.blue}"/><path d="M40 74q15-14 30-4t22-6M36 98q18 12 30 2t26 6" stroke="${C.gold}" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(${x} ${y}) scale(${out?.85:-.85} .85)"><path d="M-24-13H8Q30-10 38 0 30 10 8 13H-24Z" fill="${C.ink}"/><path d="M-24-13L-36-24V24L-24 13Z" fill="${C.ac}"/><circle cx="8" cy="0" r="5" fill="${C.gold}"/></g>`+label(120,184,full(t),Math.min(34,370/full(t).length))+label(120,214,'years at home')+label(370,184,'2',34)+label(370,214,'years on board')}},
 lean:{h:()=>'Yes, if adding leans the other way.',
   p:()=>'Adding can be bent so that the answer comes out lower than both of the numbers you add. The further it is bent, the lower one plus one falls, and it has no lowest value.',
   c:'You give up the pull toward the larger number, so adding something can leave you with less.',
-  d:()=>{const k=Math.min(1,Math.asinh(-t)/6),y=78+112*k;return line(40,78,440,78,C.mute,3,'stroke-dasharray="2 10"')+`<path d="M40 78Q240 ${2*y-78} 440 78" fill="none" stroke="${C.ac}" stroke-width="9" stroke-linecap="round"/>`+[150,330].map(x=>{const q=(x-40)/400,by=78+4*q*(1-q)*(y-78);return`<circle cx="${x}" cy="${by-32}" r="27" fill="${C.ink}"/><text x="${x}" y="${by-23}" fill="#fff" text-anchor="middle" font-size="27">1</text>`}).join('')+label(240,Math.min(232,y+32),f(t),26)}}
+  d:()=>{const k=Math.min(1,Math.asinh(-t)/6),y=78+112*k;return line(40,78,440,78,C.mute,3,'stroke-dasharray="2 10"')+`<path d="M40 78Q240 ${2*y-78} 440 78" fill="none" stroke="${C.ac}" stroke-width="9" stroke-linecap="round"/>`+[150,330].map(x=>{const q=(x-40)/400,by=78+4*q*(1-q)*(y-78);return`<circle cx="${x}" cy="${by-32}" r="27" fill="${C.ink}"/><text x="${x}" y="${by-23}" fill="#fff" text-anchor="middle" font-size="27">1</text>`}).join('')+label(240,Math.min(232,y+32),full(t),26)}}
 };
-function speed(){const x=4/(t*t),om=x/(1+Math.sqrt(1-x));if(om===0)return'a hair under the speed of light';if(om<1e-9)return'a speed within one part in 10'+sup(Math.floor(-Math.log10(om)))+' of the speed of light';return Number(((1-om)*100).toFixed(Math.max(0,Math.min(10,Math.ceil(-Math.log10(om))-1))))+'% of the speed of light'}
+function speed(){const x=4/(t*t),om=x/(1+Math.sqrt(1-x));if(om===0)return'a hair under the speed of light';if(om<1e-9)return'a speed within one part in 10'+sup(Math.floor(-Math.log10(om)))+' of the speed of light';const pc=(1-om)*100;if(pc===0)return'a speed too small to print';if(pc<1)return Number(pc.toPrecision(2)).toLocaleString('en-US',{maximumFractionDigits:12})+'% of the speed of light';return Number((pc).toFixed(Math.max(0,Math.min(10,Math.ceil(-Math.log10(om))-1))))+'% of the speed of light'}
 const which=()=>t===2?'pebbles':t===1?'drops':t===0?'ripples':t===4?'square':t<0?'lean':t<2?'walk':'rocket';
 
 /* ---------- the ruler ---------- */
@@ -178,18 +184,39 @@ function draw(){if(!W)return;const mid=W/2,half=mid/PX,top=66,bot=H-18,X=v=>mid+
   glow('#ffd23f',26);cx.fillRect(mid-2,34,4,bot-66);cx.beginPath();cx.arc(mid,32,10,0,7);cx.fill();cx.shadowBlur=0}
 
 /* ---------- putting it together ---------- */
-const num=$('num'),pic=$('pic');let key='',t0=0,run=0;
-function render(){const s=f(t);num.textContent=s;num.className=s.length>9?'xl':s.length>5?'l':'';num.setAttribute('aria-valuenow',t);num.setAttribute('aria-valuetext',s);
+const num=$('num'),pic=$('pic');let key='',t0=0,run=0,shown='';
+function render(){const s=full(t);if(s!==shown){shown=s;$('ms').textContent=''}num.textContent=s;num.className=s.length>9?'xl':s.length>5?'l':'';num.style.fontSize=s.length>9?'min('+(180/(s.length+4)).toFixed(2)+'vw,.8em)':'';num.setAttribute('aria-valuenow',t);num.setAttribute('aria-valuetext',s);
   const k=which(),S=SCENE[k];$('sh').textContent=S.h();$('sp').textContent=S.p();$('sc').textContent=S.c;
   if(k!==key){key=k;t0=performance.now();if(!still&&!glide&&started)$('yes').animate([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:340,easing:'ease-out'})}
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t));
   $('lead').textContent=lead();let open=0;ROADS.forEach((r,i)=>{const o=r.say(),el=$('road'+i);el.classList.toggle('shut',!o.open);if(o.open)open++;el.querySelector('svg').innerHTML=r.glyph();el.querySelector('.say').innerHTML=o.p;el.querySelector('.cost').textContent=o.c;el.querySelector('.cost').hidden=!o.c});
   $('count').textContent=open+' of the '+ROADS.length+' roads below reach '+s+'.';
-  draw();paint()}
+  draw();paint();keep()}
 function paint(now=performance.now()){const S=SCENE[key];cancelAnimationFrame(run);let p=1,more=false;
   if(still)p=S.loop?.3:1;else if(S.once){p=Math.min(1,(now-t0)/S.once);more=p<1;p=p<.5?2*p*p:1-(2-2*p)**2/2}else if(S.loop){p=((now-t0)%S.loop)/S.loop;more=seen}
   pic.innerHTML=S.d(p);if(more)run=requestAnimationFrame(paint)}
 let seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&key)paint()}).observe(pic);
+
+/* ---------- the address, your own number and the copy button ---------- */
+const LINK=/^#(-?\d+(?:\.\d+)?(?:e[+-]?\d{1,3})?)$/,page=()=>location.href.split('#')[0]+'#'+(t||0);let kt=0;
+/* the address follows the ruler once it comes to rest, so the address is always a link to this answer */
+function keep(){clearTimeout(kt);if(started)kt=setTimeout(()=>{if(!glide&&(location.hash||t!==2))try{history.replaceState(null,'','#'+(t||0))}catch{}},300)}
+function read(s){const n='(?:\\d+\\.?\\d*|\\.\\d+)';let m;
+  s=s.replace(/\s+/g,' ').replace(/[−–]/g,'-').replace(/½/g,' 1/2').replace(/¼/g,' 1/4').replace(/¾/g,' 3/4').replace(/\s*\/\s*/g,'/').trim().replace(/^\+\s*/,'').replace(/^-\s+/,'-');
+  if(/^-?\d{1,3}([, ])\d{3}(\1\d{3})*(\.\d+)?$/.test(s))s=s.replace(/[, ]/g,'');   /* 1,000,000 but never 1,5 */
+  if(m=s.match(/^(-?)(\d+) +(\d+)\/(\d+)$/))return +m[4]?(m[1]?-1:1)*(+m[2]+m[3]/m[4]):NaN;   /* 1 1/2 is one and a half */
+  if(m=s.match(RegExp('^(-?'+n+')/('+n+')$')))return +m[2]?m[1]/m[2]:NaN;
+  return RegExp('^-?'+n+'(?:e[+-]?\\d{1,3})?$','i').test(s)?+s:NaN}
+const tell=s=>{$('ms').textContent=s};
+const halt=()=>{if(glide){const a=aim;stop();a===null?settle():setT(a)}started=true};   /* the ruler goes straight to where it was running to */
+$('own').addEventListener('submit',e=>{e.preventDefault();const v=read($('ty').value);
+  if(Number.isNaN(v)){halt();tell('Type a number, such as 42, −5 or 1/2.');return}
+  if(Math.abs(v)>1e300){halt();tell('That one is true too, but this page can only draw up to 10³⁰⁰.');return}
+  tell('');started=true;$('ty').value='';$('ty').blur();go(v||0)});
+$('cp').addEventListener('click',async()=>{halt();keep();
+  const s='1 + 1 = '+full(t)+'? '+SCENE[key].h()+' '+page();let ok=false;
+  try{await navigator.clipboard.writeText(s);ok=true}catch{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove();$('cp').focus()}
+  tell(ok?'Copied. Paste it anywhere.':s)});
 
 /* ---------- moving it ---------- */
 let glide=0,started=false,aim=null;   /* aim is the answer the ruler is running to by itself */
@@ -205,10 +232,11 @@ function drag(el,dir){let x0=null,y0=0,on=false,was=2,u0=0,lx=0,lt=0,vel=0;
     let last=performance.now();const slide=n=>{const dt=Math.min(40,n-last);last=n;setU(u+vel*dt);vel*=Math.exp(-dt/260);if(Math.abs(vel)>.00015)glide=requestAnimationFrame(slide);else settle()};glide=requestAnimationFrame(slide)};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>{if(x0===null)return;x0=null;t===was?settle():go(was)})}
 drag(cv,-1);drag(num,1);
-num.addEventListener('keydown',e=>{const s=e.shiftKey?.25:.05,d={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s}[e.key];if(e.key==='Home'){setT(2);e.preventDefault()}if(!d)return;e.preventDefault();stop();started=true;let n=u;const was=t;do{n+=d;setU(n)}while(t===was&&Math.abs(n)<700);u=n});
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{started=true;go(+b.dataset.t)}));
+num.addEventListener('keydown',e=>{const s=e.shiftKey?.25:.05,d={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s}[e.key];if(e.key==='Home'){stop();started=true;setT(2);e.preventDefault()}if(!d)return;e.preventDefault();stop();started=true;let n=u;const was=t;do{n+=d;setU(n)}while(t===was&&Math.abs(n)<700);u=n});
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{started=true;tell('');go(+b.dataset.t)}));
 addEventListener('resize',size);document.fonts?.addEventListener('loadingdone',draw);
-const h=location.hash.match(/^#(-?\d+(?:\.\d+)?(?:e[+-]?\d{1,3})?)$/);if(h)t=+h[1],u=Math.asinh(t-2);
+const h=location.hash.match(LINK);if(h&&Math.abs(+h[1])<=1e300)t=+h[1]||0,u=Math.asinh(t-2);
+addEventListener('hashchange',()=>{const m=location.hash.match(LINK);if(m&&Math.abs(+m[1])<=1e300&&+m[1]!==t){started=true;go(+m[1]||0)}});
 size();render();
 /* one small nudge shows that the ruler moves */
 if(!still&&!h)setTimeout(()=>{if(started)return;aim=2;const s=performance.now(),n=q=>{if(started)return;const p=(q-s)/1500;if(p<1){setU(.42*Math.sin(Math.PI*p)**2);glide=requestAnimationFrame(n)}else{glide=0;aim=null;setT(2)}};glide=requestAnimationFrame(n)},900);
