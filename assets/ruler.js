@@ -66,8 +66,10 @@ function drawC(){const [g,w,h]=fit($('rc')),mid=w/2;if(!w)return;const sw=wide(w
 /* one drop of water, standing on 0,0; q runs from a round bead to a falling drop */
 function drop(g,q){const h=49+30*q;g.beginPath();g.moveTo(0,-h);g.bezierCurveTo(14-8*q,-h+22*q,25,-38-6*q,25,-24);g.arc(0,-24,25,0,Math.PI);g.bezierCurveTo(-25,-38-6*q,-14+8*q,-h+22*q,0,-h);const c=g.createRadialGradient(-7,-32,2,0,-26,46);c.addColorStop(0,'#cfe2ff');c.addColorStop(.5,'#7fb4ff');c.addColorStop(1,'#1f56b8');g.fillStyle=c;g.fill();g.strokeStyle='#ffffffd0';g.lineWidth=4;g.lineCap='round';g.beginPath();g.arc(0,-24,16,2.3,3.3);g.stroke()}
 /* two drops fall, run together and become one, which then stands beside the needle */
+/* on a phone or a small tablet the falling drops appear just below the line How to use this site, never over it */
+let clear=0;
 function drops(g,mid,y,Z,w){const s=O.rain,S=1.32*Z,far=Math.min(150*Z,w*.3),near=18*S,meet=1.65;
-  const at=(x,y0,sx,sy,q)=>{g.save();g.translate(x,y0);g.scale(sx,sy);drop(g,q);g.restore()};
+  const at=(x,y0,sx,sy,q)=>{g.save();if(w<820&&q===1)g.globalAlpha=part(y0-79*sy,clear,clear+40);g.translate(x,y0);g.scale(sx,sy);drop(g,q);g.restore()};
   if(s<meet){const run=part(s,1.15,meet)**2,x=far+(near-far)*run;
     if(x<46*S){const n=1-(x-near)/(46*S-near);g.fillStyle='#5b97ee';g.beginPath();g.moveTo(mid-x,y-40*S*n-4);g.quadraticCurveTo(mid,y-26*S*n,mid+x,y-40*S*n-4);g.lineTo(mid+x,y-2);g.quadraticCurveTo(mid,y-2-10*S*(1-n),mid-x,y-2);g.fill()}
     [[-1,.15],[1,.4]].forEach(([d,t0])=>{const f=part(s,t0,t0+.5),l=s-t0-.5;if(f<=0)return;if(f<1){at(mid+d*x,y-(y+60)*(1-f*f),S*.94,S*1.08,1);return}
@@ -102,7 +104,7 @@ const along=(s,from,stops)=>{let a=from;for(const [t0,t1,b] of stops){if(s<t0)br
 /* two drops become one, then the ruler visits 2, 3, 4 and 0 and comes home to 1 */
 const OPEN={drops:{end:1,secs:15.2,at(s){O.rain=s<3.2?s:-1;O.need=smooth(part(s,2.5,3));show(s>1.65);along(s,1,[[4.4,5.2,2],[6.6,7.4,3],[8.8,9.6,4],[11.6,12.5,0],[14.1,14.9,1]])}}};
 function finish(){if(!run)return;cancelAnimationFrame(run);run=0;all();render()}
-function play(k){stop();finish();const o=OPEN[k];if(!o)return;if(still){all();setT(o.end);return}let last=performance.now(),s=0;/* the clock only runs while frames are drawn, so a tab opened in the background waits for its visitor */const step=n=>{s+=Math.max(0,Math.min(.05,(n-last)/1000));last=n;if(s>=o.secs){run=0;all();setT(o.end);return}o.at(s);run=requestAnimationFrame(step)};run=1;o.at(0);run=requestAnimationFrame(step)}
+function play(k){stop();finish();const o=OPEN[k];if(!o)return;if(still){all();setT(o.end);return}let last=performance.now(),s=0;/* the clock only runs while frames are drawn, so a tab opened in the background waits for its visitor */const step=n=>{s+=Math.max(0,Math.min(.05,(n-last)/1000));last=n;if(s>=o.secs){run=0;all();setT(o.end);return}o.at(s);run=requestAnimationFrame(step)};const gd=document.querySelector('.guide');if(gd)clear=gd.getBoundingClientRect().bottom-$('rc').getBoundingClientRect().top;run=1;o.at(0);run=requestAnimationFrame(step)}
 /* a visitor who touches the ruler, the number or a button takes over at once */
 for(const k of['pointerdown','keydown','click'])$('one').addEventListener(k,finish,{capture:true});
 setT(1);play('drops')

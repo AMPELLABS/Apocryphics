@@ -185,7 +185,14 @@ function draw(){if(!W)return;const mid=W/2,half=mid/PX,top=66,bot=H-18,X=v=>mid+
 
 /* ---------- putting it together ---------- */
 const num=$('num'),pic=$('pic');let key='',t0=0,run=0,shown='';
+/* The story under the ruler gets longer and shorter with the answer. Once the ruler has been moved, the longest wording of every story
+   lies unseen behind the one being told, so the browser keeps room for the tallest and nothing below it hops. */
+const told=$('sh').parentNode,hold=document.createElement('div');hold.className='hold';told.replaceWith(hold);hold.append(told);
+for(const v of [-5,0,1,1.000000556937931,2,4,313354.0004551947]){const now=t;t=v;const S=SCENE[which()],g=document.createElement('div');g.className='room';g.setAttribute('aria-hidden','true');
+  for(const [tag,words,c] of [['h2',S.h(),''],['p',S.p(),''],['p',S.c,'cost']]){const e=document.createElement(tag);e.textContent=words;e.className=c;g.append(e)}hold.append(g);t=now}
 function render(){const s=full(t);if(s!==shown){shown=s;$('ms').textContent=''}num.textContent=s;num.className=s.length>9?'xl':s.length>5?'l':'';num.style.fontSize=s.length>9?'min('+(180/(s.length+4)).toFixed(2)+'vw,.8em)':'';num.setAttribute('aria-valuenow',t);num.setAttribute('aria-valuetext',s);
+  if(hint&&!started){draw();return}   /* the opening nudge moves the ruler and its number, and the story waits */
+  hold.classList.toggle('on',started||t!==2);
   const k=which(),S=SCENE[k];$('sh').textContent=S.h();$('sp').textContent=S.p();$('sc').textContent=S.c;
   if(k!==key){key=k;t0=performance.now();if(!still&&!glide&&started)$('yes').animate([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:340,easing:'ease-out'})}
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t));
@@ -219,7 +226,7 @@ $('cp').addEventListener('click',async()=>{halt();keep();
   tell(ok?'Copied. Paste it anywhere.':s)});
 
 /* ---------- moving it ---------- */
-let glide=0,started=false,aim=null;   /* aim is the answer the ruler is running to by itself */
+let glide=0,started=false,hint=false,aim=null;   /* aim is the answer the ruler is running to by itself */
 const stop=()=>{cancelAnimationFrame(glide);glide=0;aim=null};
 const settle=()=>{glide=0;u=Math.asinh(t-2);render()};
 function go(target,ms=750){stop();if(still){setT(target);return}aim=target;const a=u,b=Math.asinh(target-2),s=performance.now(),step=n=>{const p=Math.min(1,(n-s)/ms),e=1-(1-p)**3;if(p<1){setU(a+(b-a)*e);glide=requestAnimationFrame(step)}else{glide=0;aim=null;setT(target)}};glide=requestAnimationFrame(step)}
@@ -239,5 +246,5 @@ const h=location.hash.match(LINK);if(h&&Math.abs(+h[1])<=1e300)t=+h[1]||0,u=Math
 addEventListener('hashchange',()=>{const m=location.hash.match(LINK);if(m&&Math.abs(+m[1])<=1e300&&+m[1]!==t){started=true;go(+m[1]||0)}});
 size();render();
 /* one small nudge shows that the ruler moves */
-if(!still&&!h)setTimeout(()=>{if(started)return;aim=2;const s=performance.now(),n=q=>{if(started)return;const p=(q-s)/1500;if(p<1){setU(.42*Math.sin(Math.PI*p)**2);glide=requestAnimationFrame(n)}else{glide=0;aim=null;setT(2)}};glide=requestAnimationFrame(n)},900);
+if(!still&&!h)setTimeout(()=>{if(started||cv.getBoundingClientRect().bottom<0)return;aim=2;hint=true;const s=performance.now(),n=q=>{if(started)return;const p=(q-s)/1500;if(p<1){setU(.42*Math.sin(Math.PI*p)**2);glide=requestAnimationFrame(n)}else{glide=0;aim=null;hint=false;setT(2)}};glide=requestAnimationFrame(n)},900);
 })();

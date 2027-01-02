@@ -22,7 +22,9 @@ class Atlas{
  size(){const r=this.cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);this.W=r.width;this.H=r.height;this.cv.width=r.width*d;this.cv.height=r.height*d;this.d=d;this.dirty=true;
   /* on the front page the cloud keeps to the right of the words beside it */
   if(this.hero){const g=document.createRange(),words=e=>{g.selectNodeContents(e);return Math.max(g.getBoundingClientRect().right,e.matches('.btn')?e.getBoundingClientRect().right:0)};
-   this.tx=matchMedia('(min-width:820px)').matches?Math.max(...[...this.cv.parentNode.querySelectorAll('h1,p,.btn')].map(words))-r.left+12:0;if(this.W-this.tx<100)this.W=0}}
+   this.tx=matchMedia('(min-width:820px)').matches?Math.max(...[...this.cv.parentNode.querySelectorAll('h1,p,.btn')].map(words))-r.left+12:0;if(this.W-this.tx<100)this.W=0}
+  /* a new size wipes the canvas, so it is drawn again before anyone can see it empty */
+  if(this.live)this.draw()}
  start(){if(!this.live){this.live=true;this.size();this.last=performance.now();requestAnimationFrame(this.loop)}}
  stop(){this.live=false}
  loop(t){if(!this.live)return;const dt=Math.min(.05,(t-this.last)/1000);this.last=t;const g=['wheel','space','tess'].map(v=>+(v===this.view));let mv=false;this.m=this.m.map((x,i)=>{const d=g[i]-x;if(Math.abs(d)<.002)return g[i];mv=true;return x+d*(calm?1:Math.min(1,dt*4.2))});
@@ -65,16 +67,22 @@ class Atlas{
  probs(){const {P,m}=this,{cx,cy}=this.geo,put=[];ND.forEach(n=>{if(n.prob<0)return;const p=P[n.i],a=p.a,w=m[0]>.6;let k=w?-15:0,x,y;do{x=p.x+(w?Math.cos(a)*k:12);y=p.y+(w?Math.sin(a)*k:-9-2*k);k-=7}while(k>-60&&put.some(q=>Math.abs(q[0]-x)<18&&Math.abs(q[1]-y)<15));put.push([x,y]);this.say(x,y,n.prob+1,'center','#ffd23f',"700 14px 'Schibsted Grotesk',sans-serif")})}
  hit(x,y){let b=-1,d=26;this.P?.forEach((p,i)=>{if(ND[i].own<0&&this.m[2]>.5)return;const q=Math.hypot(p.x-x,p.y-y)-(ND[i].prob>=0||(this.m[2]>.5&&ND[i].kind==='theory')?7:0);if(q<d){d=q;b=i}});return b}
  bind(){const cv=this.cv;let s=null;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  /* a finger that lands on the wheel turns it, and a finger that lands beside it scrolls the page */
-  cv.addEventListener('touchstart',e=>{const g=this.geo;if(this.view!=='wheel'||!g||e.touches.length!==1||!e.cancelable||window.visualViewport?.scale>1.01)return;const[x,y]=at(e.touches[0]);if(Math.hypot(x-g.cx,y-g.cy)>g.Rw+34)return;e.preventDefault();const f=document.activeElement;if(f?.tagName==='INPUT')f.blur()},{passive:false});
+  /* a finger that lands on the left or right side of the rim turns the wheel, whichever way it goes.
+     Anywhere else a sideways finger turns the wheel, and a finger that moves up or down scrolls the page (touch-action in the style sheet). */
+  let rim=false;
+  cv.addEventListener('touchstart',e=>{const g=this.geo;rim=false;if(this.view!=='wheel'||!g||e.touches.length!==1||window.visualViewport?.scale>1.01)return;const[x,y]=at(e.touches[0]),px=x-g.cx,r=Math.hypot(px,y-g.cy);if(r>g.Rw+34)return;const a=document.activeElement;if(a?.tagName==='INPUT')a.blur();
+   if(r>g.Rw*.78&&r<g.Rw+24&&Math.abs(px)>.6*r&&e.cancelable){rim=true;e.preventDefault()}},{passive:false});
+  cv.addEventListener('touchmove',e=>{if(s?.on&&this.view==='wheel'&&e.cancelable)e.preventDefault()},{passive:false});
   cv.addEventListener('pointerdown',e=>{if(e.button||e.isPrimary===false)return;s={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:e.timeStamp,on:false,stop:Math.abs(this.vel)>.3};this.held=true;this.vel=0;cv.setPointerCapture(e.pointerId)});
   const up=e=>{if(!s||e.pointerId!==s.id)return;const w=s;s=null;this.held=false;if(calm||!w.on||e.type!=='pointerup'||e.timeStamp-w.t>90)this.vel=0;
-   /* a tap that only stops a spinning wheel chooses nothing */
-   if(!w.on&&!w.stop&&e.type==='pointerup')this.pick(this.hit(...at(e)))};
+   /* a tap that only stops a spinning wheel chooses nothing, and neither does a finger that moved */
+   if(!w.on&&!w.moved&&!w.stop&&e.type==='pointerup')this.pick(this.hit(...at(e)))};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('pointermove',e=>{const[x,y]=at(e);if(!s){cv.style.cursor=this.P&&this.hit(x,y)>=0?'pointer':'grab';return}if(e.pointerId!==s.id||!this.geo)return;if(e.pointerType==='mouse'&&!e.buttons)return up(e);
    const dx=e.clientX-s.x,dy=e.clientY-s.y,g=this.geo,px=x-dx-g.cx,py=y-dy-g.cy,lo=g.Rw*.45;
-   if(!s.on){if(Math.hypot(e.clientX-s.x0,e.clientY-s.y0)<(e.pointerType==='touch'?10:6))return;s.on=true;const r=Math.hypot(px,py);
+   if(!s.on){if(Math.hypot(e.clientX-s.x0,e.clientY-s.y0)<(e.pointerType==='touch'?10:6))return;
+    /* a finger on its way to a scroll never nudges the wheel */
+    if(e.pointerType==='touch'&&this.view==='wheel'&&!rim&&Math.abs(e.clientX-s.x0)<=Math.abs(e.clientY-s.y0)){s.moved=true;return}s.on=true;const r=Math.hypot(px,py);
     /* a pull that starts in the middle, or heads straight across it, rolls the wheel along one direction, chosen once */
     s.mid=r<lo||-(px*dx+py*dy)>.9*r*Math.hypot(dx,dy);s.flat=Math.abs(dx)>Math.abs(dy)}
    /* once the finger follows the rim, so does the wheel */

@@ -23,9 +23,17 @@ a{color:var(--ac);text-underline-offset:3px}
 .plt{display:inline-flex;align-items:center;gap:9px;min-height:44px;border:0;background:none;padding:0;font-weight:600;color:inherit}
 .plt i{width:38px;height:22px;border-radius:11px;border:2px solid currentColor;position:relative}.plt i::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:currentColor;top:3px;left:3px;transition:left .15s}
 .plt{text-align:left;line-height:1.15}.plt i{flex:none}.plain .plt{color:var(--gold)}.pon,.plain .poff{display:none}.plain .pon{display:inline}.plain .plt i::after{left:19px}
+.top a.gh{gap:7px}.gh svg{flex:none}@media(max-width:1119px){.top a.gh span{display:none}.top a.gh{min-width:44px;justify-content:center}}
 a.cof{background:var(--gold);color:#06251a!important;border-radius:7px;padding:0 14px;gap:8px;font-weight:700}a.cof svg{flex:none}
 @media(max-width:1099px){.top a.cof{padding:0 10px}.top a.cof span{display:none}}
+/* the header keeps to one row. Its room is 1180px less 4% of the window on each side, so it is tight on a small window and again on a very wide one, and a scrollbar can take 17px more. The atlas uses the whole width and is never tight. */
+@media(min-width:960px) and (max-width:1019px),(min-width:1100px) and (max-width:1189px),(min-width:1313px){body:not(.night) .top :is(.in,nav){column-gap:14px}}
+@media(min-width:2126px){body:not(.night) .top a.gh{min-width:44px;justify-content:center}body:not(.night) .top a.gh span{display:none}}
+@media(min-width:2651px){body:not(.night) .top a.cof{padding:0 10px}body:not(.night) .top a.cof span{display:none}}
 @media(max-width:480px){.top .plt span{max-width:7.4em}}
+/* on a phone the header row is full, so the GitHub link sits at the right of the line under it */
+@media(max-width:480px){.top .in{position:relative}.top a.gh{position:absolute;z-index:4;right:max(4vw,18px);top:calc(100% + 3px);min-height:44px;padding:0 12px;border-radius:7px;background:#04130d;border:1.5px solid #4f8a74}.top a.gh span{display:inline}}
+@media(max-width:379px){.top a.gh{padding:0 10px}.top a.gh span{display:none}}
 @media(max-width:959px){.top nav{order:5;flex-basis:100%;justify-content:space-between;gap:0 10px}.top .in{gap:0 10px}.top .mark{font-size:19px}.top .plt{gap:7px;font-size:16px}.top a.cof{padding:0 10px}.top a.cof span{display:none}}
 @media(max-width:380px){.top .in{gap:0 8px}.top .mark{font-size:17px}.top .plt{font-size:15px;gap:6px}.top a.cof{padding:0 8px}}
 @media(max-width:352px){.top .in{gap:0 6px}.top .mark{font-size:16px}.top .plt{font-size:14px;gap:5px}.top .plt span{max-width:6.7em}.top .plt i{width:32px}.plain .top .plt i::after{left:13px}}
@@ -151,6 +159,7 @@ article img{display:block;max-width:100%;height:auto;border:1px solid var(--line
 .bgn{padding-bottom:60px}.bgn h2{font-size:27px;line-height:1.12;letter-spacing:-.015em;margin-bottom:10px}
 .story{display:grid;gap:22px 48px;margin-top:34px}#pic{display:block;width:100%;background:var(--soft);border-radius:8px;font:600 21px var(--sans)}.story h2{font-size:34px}
 .story p{font-size:19px;max-width:52ch;margin-bottom:14px}.story .cost{font-weight:700;margin:0}
+.hold{display:grid;align-items:start}.hold>*{grid-area:1/1}.hold .room{display:none;visibility:hidden}.hold.on .room{display:block}
 .deep{margin-top:44px;border-top:1px solid var(--line)}.deep summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:700;font-size:19px;color:var(--ac)}.deep summary{list-style:none}.deep summary::-webkit-details-marker{display:none}.deep summary::after{content:"+";margin-left:12px;font-size:24px}.deep[open] summary::after{content:"\2212"}.deep p{max-width:66ch;margin-bottom:14px}.roads{display:grid;gap:0 48px;margin-bottom:18px}.road{--red:#c1121f;--blue:#0b4f8a;--yellowfill:#e2b100;--paper:#fff;display:grid;grid-template-columns:76px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}.road.shut{opacity:.62}.road h3{font-size:18px}.road h3 span{font:500 14px var(--mono);color:var(--mute);margin-left:6px}.road p{margin:4px 0 0}.road .cost{color:var(--mute);font-size:16px}
 @media(min-width:820px){.oh>.in:first-child{padding-block:44px 22px}#ruler{height:220px}.story{grid-template-columns:1.1fr 1fr;align-items:center}.roads{grid-template-columns:1fr 1fr}.nxt>div{grid-template-columns:repeat(4,1fr)}}
 .so,.nxt{margin-top:48px}.so p{font-size:18px;max-width:66ch;margin-bottom:14px}.nxt>div{display:grid;gap:12px}.nxt a{display:grid;gap:4px;border:1.5px solid var(--ac);border-radius:8px;padding:18px;text-decoration:none;align-content:start}.nxt a:hover{background:var(--soft)}.nxt b{font-size:18px}.nxt span{color:var(--ink)}
